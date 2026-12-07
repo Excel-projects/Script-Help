@@ -1,0 +1,65 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio and IDE state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.vbproj.user
+*.vcxproj.user
+
+# Visual Studio generated files
+*.VC.db
+*.VC.VC.opendb
+*.opensdf
+*.sdf
+*.cache
+*.pdb
+*.ilk
+*.aps
+
+# ClickOnce deployment output
+publish/
+publish/**
+Application Files/
+**/Application Files/
+
+# Signing certificates and secrets
+*.pfx
+*.p12
+*.snk
+*.cer
+*.pvk
+
+# NuGet caches and restore output
+packages/
+*.nupkg
+
+packages/**/lib
+*.xml
+
+# Installer and deployment artifacts
+*.vsto
+*.deploy
+*.manifest
+setup.exe
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Crash dumps and local logs
+*.log
+*.dmp
+
+# Test and coverage output
+TestResults/
+**/[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml

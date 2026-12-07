@@ -1,67 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui"
           onLoad="Ribbon_Load">
-	<ribbon startFromScratch="false">
-		<qat>
-			<sharedControls>
-				<button idMso="FileSave"/>
-				<button id="btnSaveVersion"
-				        label="Save Version"
-				        onAction="OnAction"
-				        imageMso="FileSaveAs"
-				        screentip="Save File As Version"
-				        supertip="This will save the current file as a version in the same directory."
-				        insertBeforeMso="Undo"/>
-				<button id="btnSaveCode"
-				        label="Save Code"
-				        onAction="OnAction"
-				        imageMso="ThemeSaveCurrent"
-				        screentip="Save VBA/XML Code"
-				        supertip="This will save the VBA and XML for the current file in the same directory. (Coming Soon!)"
-				        insertBeforeMso="Undo"
-				        enabled="false"/>
-				<control idMso="Undo"/>
-				<control idMso="Redo"/>
-				<button idMso="FileSendAsAttachment"
-				        label="Email"
-				        screentip="Email File As Attachment"
-				        supertip="This will email the current file as an attachment. "/>
-				<separator id="sepSc2"/>
-				<button idMso="Camera"
-				        label="Excel Camera"
-				        getImage="GetButtonImage"
-				        screentip="Microsoft Excel Camera"
-				        supertip="This tool allows you to take a snapshot of a selected datasheet portion, it also syncs the data with the image; whenever you make changes to the original data set, live image gets updated, showing you the latest cells values. "/>
-				<button id="btnSnippingTool1"
-				        label="Snipping Tool"
-				        onAction="OnAction"
-				        getImage="GetButtonImage"
-				        screentip="Microsoft Snipping Tool"
-				        supertip="Snipping Tool is a screenshot utility included in Microsoft Windows. It can take screenshots of an open window, rectangular areas, a free-form area, or the entire screen."/>
-				<button id="btnProblemStepRecorder1"
-				        label="Record Steps"
-				        onAction="OnAction"
-				        getImage="GetButtonImage"
-				        screentip="Microsoft Problem Steps Recorder"
-				        supertip="Problem Steps Recorder or PSR records the actions you take on your computer which you can then send to the person or group helping you with your computer problem."/>
-			</sharedControls>
-			<documentControls>
-				<button idMso="Cut"/>
-			</documentControls>
-		</qat>
+	<ribbon >
 		<tabs>
-			<!--<tab idMso="TabHome" visible="true" />
-			<tab idMso="TabInsert" visible="true" />
-			<tab idMso="TabReview" visible="true" />
-			<tab idMso="TabData" visible="true" />
-			<tab idMso="TabView" visible="true" />
-			<tab idMso="TabFormulas" visible="true" />
-			<tab idMso="TabPageLayoutExcel" visible="true" />-->
-			<tab idMso="TabDeveloper"
-			     visible="true"/>
-			<!--<tab idMso="TabPrintPreview" visible="true" />
-			<tab idMso="TabAddIns" visible="true" />
-			<tab idMso="TabSetTableToolsExcel" visible="true" />-->
 			<tab id="tabScriptHelp"
 			     getLabel="GetLabelText"
 			     insertAfterMso="TabHome"
@@ -86,6 +27,29 @@
 					        screentip="Copy Visible Cells"
 					        supertip="Copies only visible cells from a selection"
 					        keytip="CVC"/>
+				</group>
+
+				<group id="grpSheetOptions"
+				       label="Sheet Options"
+				       imageMso="WatchWindow"
+					   getVisible="GetVisible">
+					<button
+							idMso="CalculateNow"
+							size="normal"
+							/>
+					<toggleButton
+							idMso="ShowFormulas"
+							size="normal"
+							/>				
+					<button
+						id="btnSheetVisibility"
+						label="Worksheet List"
+						onAction="OnAction"
+						imageMso="WatchWindow"
+						size="normal"
+						screentip="Worksheet List Taskpane"
+						supertip="This opens a taskpane to view or update the each worksheet's visibility."
+						/>
 				</group>
 				<group id="grpFormatDataTable"
 				       label="Format Data Table"
@@ -463,58 +427,8 @@
 		</tabs>
 	</ribbon>
 	<backstage>
-		<tab id="grpAnnotation"
-		     label="Annotate"
-		     insertAfterMso="TabInfo"
-		     visible="true"
-		     firstColumnMaxWidth="500">
-			<firstColumn>
-				<group id="grpOne"
-				       label="Microsoft Snipping Tool">
-					<primaryItem>
-						<button id="btnSnippingTool"
-						        label="Snipping Tool"
-						        onAction="OnAction"
-						        getImage="GetButtonImage"
-						        screentip="Microsoft Snipping Tool"
-						        supertip="Snipping Tool is a screenshot utility included in Microsoft Windows. It can take screenshots of an open window, rectangular areas, a free-form area, or the entire screen."/>
-					</primaryItem>
-					<topItems>
-						<layoutContainer id="layoutOne"
-						                 layoutChildren="horizontal">
-							<labelControl id="ebox2"
-							              label="Snipping Tool is a screenshot utility included in Microsoft Windows. It can take screenshots of an open window, rectangular areas, a free-form area, or the entire screen."/>
-						</layoutContainer>
-					</topItems>
-				</group>
-				<group id="grpTwo"
-				       label="Microsoft Problem Steps Recorder">
-					<primaryItem>
-						<button id="btnProblemStepRecorder"
-						        label="Record Steps"
-						        onAction="OnAction"
-						        getImage="GetButtonImage"
-						        screentip="Microsoft Problem Steps Recorder"
-						        supertip="Problem Steps Recorder or PSR records the actions you take on your computer which you can then send to the person or group helping you with your computer problem."/>
-					</primaryItem>
-					<topItems>
-						<labelControl id="ebox3"
-						              label="Problem Steps Recorder or PSR records the actions you take on your computer which you can then send to the person or group helping you with your computer problem."/>
-					</topItems>
-				</group>
-			</firstColumn>
-			<secondColumn>
-				<group id="grpThree"
-				       label=" ">
-					<topItems>
-						<labelControl id="ebox4"
-						              label=" "/>
-					</topItems>
-				</group>
-			</secondColumn>
-		</tab>
-		<tab id="grpScriptHelp"
-		     label="Script Help"
+		<tab id="grpScriptTools"
+		     label="Script Tools"
 		     insertAfterMso="TabOptions"
 		     visible="true"
 		     firstColumnMaxWidth="500">
@@ -522,9 +436,9 @@
 				<group id="grp2One"
 				       label="Script Types">
 					<topItems>
-						<layoutContainer id="layout2One"
+						<layoutContainer id="layoutScriptTypes"
 						                 layoutChildren="vertical">
-							<labelControl id="ebox5"
+							<labelControl id="eboxScriptTypes"
 							              label="Select the script you would like to create with this Add-In"/>
 							<checkBox id="chkBackstageTsql"
 							          label="T-SQL"
@@ -547,15 +461,6 @@
 							          onAction="OnAction_Checkbox"
 							          getPressed="GetPressed"/>
 						</layoutContainer>
-					</topItems>
-				</group>
-				<group id="grp2Two"
-				       label=" ">
-					<primaryItem>
-
-					</primaryItem>
-					<topItems>
-
 					</topItems>
 				</group>
 			</firstColumn>
@@ -696,11 +601,6 @@
 				        getLabel="GetLabelText"
 				        onAction="OnAction"
 				        getVisible="GetVisible"/>
-				<menuSeparator id="separator24"/>
-				<button id="btn1Start"
-				        getImage="GetButtonImage"
-				        onAction="OnAction"
-				        label="Script Charting"/>
 			</menu>
 			<menuSeparator id="MySeparator"
 			               insertBeforeMso="Cut"/>

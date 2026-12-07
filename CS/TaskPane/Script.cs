@@ -95,36 +95,11 @@ namespace ScriptHelp.TaskPane
         {
             try
             {
-                SaveFileDialog s = new SaveFileDialog();
-                switch (Ribbon.AppVariables.FileType)
-                {
-                    case "SQL":
-                        s.FileName = "Update_" + Properties.Settings.Default.Table_ColumnTableAlias + ".sql";
-                        s.Filter = "Structured Query Language | *.sql";
-                        break;
-                    case "DQL":
-                        s.FileName = "Update_" + Ribbon.AppVariables.FirstColumnName + ".dql";
-                        s.Filter = "Documentum Query Language | *.dql";
-                        break;
-                    case "TXT":
-                        s.FileName = Properties.Settings.Default.Table_ColumnTableAlias + ".txt";
-                        s.Filter = "Text File | *.txt";
-                        break;
-                    case "XML":
-                        s.FileName = Properties.Settings.Default.Table_ColumnTableAlias + ".xml";
-                        s.Filter = "Extensible Markup Language | *.xml";
-                        break;
-                }
-                if (s.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-                {
-                    using (System.IO.StreamWriter sw = new System.IO.StreamWriter(s.FileName))
-                    {
-                        foreach (string line in txtScript.Lines)
-                        {
-                            sw.WriteLine(line);
-                        }
-                    }
-                }
+                ScriptFileExporter.Export(
+                    Ribbon.AppVariables.FileType,
+                    Properties.Settings.Default.Table_ColumnTableAlias,
+                    Ribbon.AppVariables.FirstColumnName,
+                    txtScript.Lines);
             }
             catch (Exception ex)
             {
@@ -173,6 +148,45 @@ namespace ScriptHelp.TaskPane
             {
                 ErrorHandler.DisplayMessage(ex);
 
+            }
+        }
+    }
+
+    internal static class ScriptFileExporter
+    {
+        public static void Export(string fileType, string tableAlias, string firstColumnName, System.Collections.Generic.IEnumerable<string> lines)
+        {
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                switch (fileType)
+                {
+                    case "SQL":
+                        dialog.FileName = "Update_" + tableAlias + ".sql";
+                        dialog.Filter = "Structured Query Language | *.sql";
+                        break;
+                    case "DQL":
+                        dialog.FileName = "Update_" + firstColumnName + ".dql";
+                        dialog.Filter = "Documentum Query Language | *.dql";
+                        break;
+                    case "TXT":
+                        dialog.FileName = tableAlias + ".txt";
+                        dialog.Filter = "Text File | *.txt";
+                        break;
+                    case "XML":
+                        dialog.FileName = tableAlias + ".xml";
+                        dialog.Filter = "Extensible Markup Language | *.xml";
+                        break;
+                }
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    using (System.IO.StreamWriter writer = new System.IO.StreamWriter(dialog.FileName))
+                    {
+                        foreach (string line in lines)
+                        {
+                            writer.WriteLine(line);
+                        }
+                    }
+                }
             }
         }
     }

@@ -33,7 +33,7 @@
       <Value Profile="(Default)">0</Value>
     </Setting>
     <Setting Name="Visible_grpClipboard" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="Table_ColumnName" Type="System.String" Scope="User">
       <Value Profile="(Default)">SCRIPT</Value>
@@ -72,16 +72,19 @@
       <Value Profile="(Default)">TableStyleMedium15</Value>
     </Setting>
     <Setting Name="App_ReleaseDate" Type="System.DateTime" Scope="User">
-      <Value Profile="(Default)">01/31/2021 13:05:00</Value>
+      <Value Profile="(Default)">12/07/2026 12:00:00</Value>
     </Setting>
     <Setting Name="App_PathNewIssue" Type="System.String" Scope="User">
       <Value Profile="(Default)">https://github.com/Excel-projects/Script-Help/issues/new</Value>
     </Setting>
     <Setting Name="Visible_grpAnnotation" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="Table_ColumnFormatDatePaste" Type="System.String" Scope="User">
       <Value Profile="(Default)">mm:ss.0</Value>
+    </Setting>
+    <Setting Name="Visible_grpSheetOptions" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
     </Setting>
   </Settings>
 </SettingsFile>

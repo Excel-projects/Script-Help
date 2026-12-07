@@ -921,10 +921,9 @@ namespace ScriptHelp.Scripts
                     sqlCol.Range.HorizontalAlignment = Excel.Constants.xlLeft;
                     sqlCol.DataBodyRange.Copy();
                     Ribbon.AppVariables.FileType = "TXT";
-					string headerColumn = Ribbon.ConcatenateColumnNames(tbl.Range, string.Empty, "|", string.Empty, string.Empty) + "|" + Environment.NewLine;
-                    string headerSeparator = "|:" + new String('-', 10);
-                    string headerLine = new System.Text.StringBuilder(headerSeparator.Length * lastColumnIndex).Insert(0, headerSeparator, lastColumnIndex).ToString().Substring(0, ((headerSeparator.Length * lastColumnIndex) - (headerSeparator.Length - 1))) + Environment.NewLine;
-                    Ribbon.AppVariables.ScriptRange = Ribbon.GetCommentHeader("Markdown table", "<!---" , "--->") + headerColumn + headerLine + (string)Clipboard.GetData(DataFormats.Text);
+                    string headerColumn = Ribbon.ConcatenateColumnNames(tbl.Range, string.Empty, "|", string.Empty, string.Empty);
+					string markdownHeader = ScriptGenerator.BuildMarkdownHeader(headerColumn, lastColumnIndex);
+					Ribbon.AppVariables.ScriptRange = Ribbon.GetCommentHeader("Markdown table", "<!---", "--->") + markdownHeader + (string)Clipboard.GetData(DataFormats.Text);
                     Ribbon.AppVariables.ScriptRange = Ribbon.AppVariables.ScriptRange.Replace(@"""", String.Empty);
                 }
                 catch (System.Runtime.InteropServices.COMException)
@@ -1040,7 +1039,10 @@ namespace ScriptHelp.Scripts
                     Ribbon.AppVariables.FileType = "XML";
                     Ribbon.AppVariables.ScriptRange = (string)Clipboard.GetData(DataFormats.Text);
                     Ribbon.AppVariables.ScriptRange = Ribbon.AppVariables.ScriptRange.Replace(@"""", String.Empty);
-                    Ribbon.AppVariables.ScriptRange = Ribbon.GetCommentHeader("HTML table", "<!---", "--->") + "<table>" + Environment.NewLine + "<tr>" + Environment.NewLine + Ribbon.ConcatenateColumnNames(tbl.Range, "", "<th>", "</th>", Environment.NewLine) + Environment.NewLine + "</tr>" + Environment.NewLine + Ribbon.AppVariables.ScriptRange + "</table>";
+                    string htmlColumns = Ribbon.ConcatenateColumnNames(tbl.Range, "", "<th>", "</th>", Environment.NewLine);
+                    string htmlHeader = ScriptGenerator.BuildHtmlTableHeader(htmlColumns);
+                    Ribbon.AppVariables.ScriptRange = Ribbon.GetCommentHeader("HTML table", "<!---", "--->") + htmlHeader + Ribbon.AppVariables.ScriptRange;
+                    Ribbon.AppVariables.ScriptRange = ScriptGenerator.BuildHtmlTable(Ribbon.AppVariables.ScriptRange);
                 }
                 catch (System.Runtime.InteropServices.COMException)
                 {
@@ -2520,7 +2522,7 @@ namespace ScriptHelp.Scripts
                 }
                 catch (System.Runtime.InteropServices.COMException)
                 {
-                    Ribbon.AppVariables.ScriptRange = "There was an issue creating the Excel formula." + Environment.NewLine + Environment.NewLine + "Formula: " + Environment.NewLine + formula;
+                    Ribbon.AppVariables.ScriptRange = ScriptGenerator.BuildFormulaErrorMessage(formula);
                 }
 
             }
@@ -2543,5 +2545,49 @@ namespace ScriptHelp.Scripts
             }
         }
 
+    }
+
+    internal static class ScriptGenerator
+    {
+        public static string BuildCommentHeader(string purposeLine = "", string prefix = "/*", string suffix = "*/")
+        {
+            string noteLine = string.Concat("Generated from ", AssemblyInfo.Title, " ", AssemblyInfo.FileVersion, "  ", DateTime.Now.ToString("yyyy.MM.dd HH.mm.ss"));
+            string dividerLine = string.Concat(System.Linq.Enumerable.Repeat("-", 75));
+            System.Text.StringBuilder header = new System.Text.StringBuilder()
+                .Append(prefix).Append(dividerLine).Append(Environment.NewLine)
+                .Append(" Purpose:  ").Append(purposeLine).Append(Environment.NewLine)
+                .Append(" Note:     ").Append(noteLine).Append(Environment.NewLine)
+                .Append(" Author:   ").Append(Environment.UserName).Append(Environment.NewLine)
+                .Append(" Created:  ").Append(DateTime.Now.ToString("dd-MMM-yyyy")).Append(Environment.NewLine)
+                .Append(dividerLine).Append(suffix).Append(Environment.NewLine).Append(Environment.NewLine);
+            return header.ToString();
+        }
+
+        public static string BuildFormulaErrorMessage(string formula)
+        {
+            return "There was an issue creating the Excel formula." + Environment.NewLine + Environment.NewLine +
+                "Formula: " + Environment.NewLine + formula;
+        }
+
+        public static string BuildMarkdownHeader(string columnNames, int columnCount)
+        {
+            string separator = "|:" + new string('-', 10);
+            string headerLine = new System.Text.StringBuilder(separator.Length * columnCount)
+                .Insert(0, separator, columnCount)
+                .ToString()
+                .Substring(0, (separator.Length * columnCount) - (separator.Length - 1));
+            return columnNames + "|" + Environment.NewLine + headerLine + Environment.NewLine;
+        }
+
+        public static string BuildHtmlTableHeader(string columnNames)
+        {
+            return "<table>" + Environment.NewLine + "<tr>" + Environment.NewLine + columnNames +
+                Environment.NewLine + "</tr>" + Environment.NewLine;
+        }
+
+        public static string BuildHtmlTable(string generatedRows)
+        {
+            return generatedRows + "</table>";
+        }
     }
 }

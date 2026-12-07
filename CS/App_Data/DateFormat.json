@@ -1,0 +1,9 @@
+[
+  {"FormatString":"d-mmm"},
+  {"FormatString":"d-mmm-yy"},
+  {"FormatString":"d/mm/yyyy"},
+  {"FormatString":"dd-mmm-yyyy"},
+  {"FormatString":"dd-mmm-yyyy hh:mm"},
+  {"FormatString":"mmm-yy"},
+  {"FormatString":"yyyy-mm-dd"}
+]

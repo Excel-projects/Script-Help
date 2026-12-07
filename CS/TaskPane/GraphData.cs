@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Data;
-using System.Data.SqlServerCe;
-using System.Linq;
 using System.Windows.Forms;
 using ScriptHelp.Scripts;
 
@@ -100,31 +98,13 @@ namespace ScriptHelp.TaskPane
 		{
 			try
 			{
-				//TODO: should be querying from the GraphData table instead of from the control
 				string number = this.Rpie.Series[0].Points[MyRandomNumber].AxisLabel.ToString();
 				string color = System.Drawing.ColorTranslator.ToHtml(this.Rpie.Series[0].Points[MyRandomNumber].Color);
-				string connection = Scripts.Data.Connection();
-				string query = ("INSERT INTO GraphDataResults (NBR_VALUE, COLOR_ID) Values(@yourNumber, @yourColor)");
-				using (SqlCeConnection cn = new SqlCeConnection(connection))
-				{
-					using (SqlCeCommand cmd = new SqlCeCommand(query, cn))
-					{
-						cmd.CommandType = CommandType.Text;
-						cmd.Parameters.AddWithValue("@yourNumber", number);
-						cmd.Parameters.AddWithValue("@yourColor", color);
-						cn.Open();
-						cmd.ExecuteNonQuery();
-					}
-				}
+				Data.AddGraphDataResult(number, color);
 			}
-
 			catch (Exception ex)
 			{
 				ErrorHandler.DisplayMessage(ex);
-			}
-			finally
-			{
-
 			}
 		}
 
@@ -132,14 +112,8 @@ namespace ScriptHelp.TaskPane
 		{
 			try
 			{
-				string sql = "SELECT NBR_VALUE, COLOR_ID, RESULT_ID FROM GraphDataResults";
-				System.Data.DataTable dt = new System.Data.DataTable();
-				using (var da = new SqlCeDataAdapter(sql, Scripts.Data.Connection()))
-				{
-					da.Fill(dt);
-				}
-				dt.DefaultView.Sort = "[RESULT_ID] DESC";
-				dgvGraphDataResults.DataSource = dt.DefaultView;
+				Data.GraphDataResultsTable.DefaultView.Sort = "[RESULT_ID] DESC";
+				dgvGraphDataResults.DataSource = Data.GraphDataResultsTable.DefaultView;
 				dgvGraphDataResults.AutoGenerateColumns = false;
 				dgvGraphDataResults.Columns.Clear();
 				dgvGraphDataResults.AllowUserToAddRows = false;

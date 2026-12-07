@@ -1,5 +1,7 @@
-﻿using System;
+﻿using ScriptHelp.TaskPane;
+using System;
 using System.IO;
+using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
@@ -35,6 +37,8 @@ namespace ScriptHelp.Scripts
         public static Microsoft.Office.Tools.CustomTaskPane myTaskPaneScript;
         public Microsoft.Office.Tools.CustomTaskPane myTaskPaneTableData;
         public Microsoft.Office.Tools.CustomTaskPane myTaskPaneGraphData;
+        public Microsoft.Office.Tools.CustomTaskPane myTaskPaneWorksheetList;
+        public TaskPane.WorksheetList myWorksheetList;
 
         #endregion
 
@@ -78,25 +82,9 @@ namespace ScriptHelp.Scripts
                 ThisAddIn.e_ribbon = ribbonUI;
                 AssemblyInfo.SetAddRemoveProgramsIcon("ExcelAddin.ico");
                 AssemblyInfo.SetAssemblyFolderVersion();
-                Data.SetServerPath();
-                Data.SetUserPath();
                 ErrorHandler.SetLogPath();
                 ErrorHandler.CreateLogRecord();
-
-                string destFilePath = Path.Combine(Properties.Settings.Default.App_PathLocalData, AssemblyInfo.Product + ".sdf");
-                if (!(File.Exists(destFilePath)))
-                {
-                    using (var client = new System.Net.WebClient())
-                    {
-                        client.DownloadFile(Properties.Settings.Default.App_PathDeployData + AssemblyInfo.Product + ".sdf.deploy", Path.Combine(Properties.Settings.Default.App_PathLocalData, AssemblyInfo.Product + ".sdf"));
-                    }
-
-                }
-
-                Data.CreateTableAliasTable();
-                Data.CreateDateFormatTable();
-                Data.CreateTimeFormatTable();
-                Data.CreateGraphDataTable();
+                Data.Initialize();
 
             }
             catch (Exception ex)
@@ -215,13 +203,14 @@ namespace ScriptHelp.Scripts
                 switch (control.Id)
                 {
                     case "tabScriptHelp":
+                        String Title = AssemblyInfo.Title;
                         if (Application.ProductVersion.Substring(0, 2) == "15") //for Excel 2013
                         {
-                            return AssemblyInfo.Title.ToUpper();
+                            return Title.ToUpper();
                         }
                         else
                         {
-                            return AssemblyInfo.Title;
+                            return Title;
                         }
                     case "txtCopyright":
                         return "© " + AssemblyInfo.Copyright;
@@ -311,11 +300,11 @@ namespace ScriptHelp.Scripts
                 switch (control.Id)
                 {
                     case "cboFormatDate":
-                        return Data.DateFormatTable.Rows.Count;
+                        return Data.DateFormatTable.DefaultView.Count;
                     case "cboFormatTime":
-                        return Data.TimeFormatTable.Rows.Count;
+                        return Data.TimeFormatTable.DefaultView.Count;
                     case "cboTableAlias":
-                        return Data.TableAliasTable.Rows.Count;
+                        return Data.TableAliasTable.DefaultView.Count;
                     default:
                         return 0;
                 }
@@ -415,6 +404,8 @@ namespace ScriptHelp.Scripts
                 {
                     case "grpClipboard":
                         return Properties.Settings.Default.Visible_grpClipboard;
+                    case "grpSheetOptions":
+                        return Properties.Settings.Default.Visible_grpSheetOptions;
                     case "grpAnnotation":
                         return Properties.Settings.Default.Visible_grpAnnotation;
                     case "btnScriptTypeTSqlCreateTable":
@@ -617,15 +608,8 @@ namespace ScriptHelp.Scripts
                     case "btnSnippingTool1":
                         OpenSnippingTool();
                         break;
-                    case "btnProblemStepRecorder":
-                    case "btnProblemStepRecorder1":
-                        OpenProblemStepRecorder();
-                        break;
-                    case "btnSaveVersion":
-                        Ribbon.SaveVersion();
-                        break;
-                    case "btnSaveCode":
-                        Ribbon.SaveCode();
+                    case "btnSheetVisibility":
+                        OpenSheetVisibility();
                         break;
                 }
             }
@@ -1197,7 +1181,7 @@ namespace ScriptHelp.Scripts
                     myTaskPaneGraphData = Globals.ThisAddIn.CustomTaskPanes.Add(myGraphData, "Graph Data for " + Scripts.AssemblyInfo.Title);
                     myTaskPaneGraphData.DockPosition = Office.MsoCTPDockPosition.msoCTPDockPositionRight;
                     myTaskPaneGraphData.DockPositionRestrict = Office.MsoCTPDockPositionRestrict.msoCTPDockPositionRestrictNoChange;
-                    myTaskPaneGraphData.Width = 450;
+                    myTaskPaneGraphData.Width = 300;
                     myTaskPaneGraphData.Visible = true;
                 }
 
@@ -1209,6 +1193,38 @@ namespace ScriptHelp.Scripts
 
         }
 
+        public void OpenSheetVisibility()
+        {
+            try
+            {
+                if (myTaskPaneWorksheetList != null)
+                {
+                    if (myTaskPaneWorksheetList.Visible == true)
+                    {
+                        myTaskPaneWorksheetList.Visible = false;
+                    }
+                    else
+                    {
+                        myTaskPaneWorksheetList.Visible = true;
+                    }
+                }
+                else
+                {
+                    myWorksheetList = new TaskPane.WorksheetList();
+                    myTaskPaneWorksheetList = Globals.ThisAddIn.CustomTaskPanes.Add(myWorksheetList, "Worksheet List");
+                    myTaskPaneWorksheetList.DockPosition = Office.MsoCTPDockPosition.msoCTPDockPositionRight;
+                    myTaskPaneWorksheetList.DockPositionRestrict = Office.MsoCTPDockPositionRestrict.msoCTPDockPositionRestrictNoChange;
+                    myTaskPaneWorksheetList.Width = 300;
+                    myTaskPaneWorksheetList.Visible = true;
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+            }
+        }
+
         public void OpenSnippingTool()
         {
             string filePath;
@@ -1216,7 +1232,7 @@ namespace ScriptHelp.Scripts
             {
                 if (System.Environment.Is64BitOperatingSystem)
                 {
-                    filePath = "C:\\Windows\\sysnative\\SnippingTool.exe";
+                    filePath = "SnippingTool.exe";
                 }
                 else
                 {
@@ -1231,188 +1247,35 @@ namespace ScriptHelp.Scripts
             }
         }
 
-        public void OpenProblemStepRecorder()
-        {
-            string filePath = @"C:\Windows\System32\psr.exe";
-            try
-            {
-                System.Diagnostics.Process.Start(filePath);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
-        public static void SaveVersion()
-        {
-            try
-            {
-                var filePath = Globals.ThisAddIn.Application.ActiveWorkbook.FullName; //AssemblyInfo.GetCurrentFileName();
-                filePath = string.Concat(
-                    Path.GetFileNameWithoutExtension(filePath),
-                    "_",
-                    DateTime.Now.ToString("yyyy.MM.dd_HH.mm.ss.fff"),
-                    "_",
-                    Environment.UserName,
-                    Path.GetExtension(filePath)
-                );
-                Globals.ThisAddIn.Application.ActiveWorkbook.SaveCopyAs(filePath);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
-        public static void SaveCode()
-        {
-            try
-            {
-                //update this for VBA and XML part of current file
-                var filePath = AssemblyInfo.GetCurrentFileName();
-                filePath = string.Concat(
-                    Path.GetFileNameWithoutExtension(filePath),
-                    "_",
-                    DateTime.Now.ToString("yyyy.MM.dd_HH.mm.ss.fff"),
-                    "_",
-                    Environment.UserName,
-                    Path.GetExtension(filePath)
-                );
-                Globals.ThisAddIn.Application.ActiveWorkbook.SaveCopyAs(filePath);
-
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
         #endregion
 
         #region | Subroutines |
 
         public static string ApplyTextQuotes(Excel.ListColumn col)
         {
-            Excel.Range cell = FirstNotNullCellInColumn(col.DataBodyRange);
-            string timeFormat = Properties.Settings.Default.Table_ColumnFormatTime;
-            try
-            {
-                if ((GetSqlDataType(col) != Properties.Settings.Default.Column_TypeNumeric))
-                {
-                    return Properties.Settings.Default.Table_ColumnScriptQuote;
-                }
-                else
-                {
-                    if (cell.NumberFormat.ToString() == timeFormat)
-                    {
-                        return Properties.Settings.Default.Table_ColumnScriptQuote;
-                    }
-                    else
-                    {
-                        return string.Empty;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-                return string.Empty;
-            }
+            return ExcelColumnFormatter.ApplyTextQuotes(col);
         }
 
         public static string ConcatenateColumnNames(Excel.Range rng, string tableAliasName = "", string prefixChar = "", string suffixChar = "", string selectionChar = ", ")
         {
-            try
-            {
-                string columnNames = string.Empty;
-                if (tableAliasName != string.Empty)
-                {
-                    tableAliasName = tableAliasName + ".";
-                }
-                for (int i = 1; i <= rng.Columns.Count - 1; i++)
-                {
-                    if (rng.Columns.EntireColumn[i].Hidden == false)
-                    {
-                        columnNames = columnNames + selectionChar + tableAliasName + prefixChar + ((Excel.Range)rng.Cells[1, i]).Value2 + suffixChar;
-                    }
-                }
-                if (columnNames.Substring(0, selectionChar.Length).Contains(selectionChar) && selectionChar.Length > 0)
-                {
-                    columnNames = columnNames.Substring(2, columnNames.Length - 2);
-                }
-                return columnNames;
-            }
-            catch (Exception)
-            {
-                return string.Empty;
-            }
+            return ExcelRangeParser.ConcatenateColumnNames(rng, tableAliasName, prefixChar, suffixChar, selectionChar);
         }
 
         public static string ConcatenateColumnNamesJoin(Excel.Range rng, string tableAliasNameTarget, string tableAliasNameSource, string joinPrefix)
         {
-            try
-            {
-                string columnNames = string.Empty;
-                for (int i = 1; i <= rng.Columns.Count - 1; i++)
-                {
-                    if (rng.Columns.EntireColumn[i].Hidden == false)
-                    {
-                        columnNames = columnNames + joinPrefix + tableAliasNameTarget + ".[" + ((Excel.Range)rng.Cells[1, i]).Value2 + "] = " + tableAliasNameSource + ".[" + ((Excel.Range)rng.Cells[1, i]).Value2 + "]" + Environment.NewLine;
-                    }
-                }
-                columnNames = new string(' ', joinPrefix.Length) + columnNames.Substring(joinPrefix.Length, columnNames.Length - joinPrefix.Length);
-                return columnNames;
-            }
-            catch (Exception)
-            {
-                return string.Empty;
-            }
+            return ExcelRangeParser.ConcatenateColumnNamesJoin(rng, tableAliasNameTarget, tableAliasNameSource, joinPrefix);
         }
 
         public static Excel.Range FirstNotNullCellInColumn(Excel.Range rng)
         {
-            try
-            {
-                if ((rng == null))
-                {
-                    return null;
-                }
-
-                foreach (Excel.Range row in rng.Rows)
-                {
-                    Excel.Range cell = row.Cells[1, 1];
-                    if ((cell.Value != null))
-                    {
-                        string cellValue = cell.Value2.ToString();
-                        if (String.Compare(cellValue, Properties.Settings.Default.Table_ColumnScriptNull, true) != 0)
-                        {
-                            return cell;
-                        }
-                    }
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-                return null;
-            }
+            return ExcelRangeParser.FirstNotNullCellInColumn(rng);
         }
 
         public static string FormatCellText(Excel.ListColumn col, string fmt)
         {
-            string functionReturnValue = null;
             try
             {
-                functionReturnValue = "[" + col.Name + "]";
-                if ((string.IsNullOrEmpty(fmt)))
-                {
-                    return functionReturnValue;
-                }
-                return "TEXT(" + functionReturnValue + ",\"" + fmt + "\")";
+                return ExcelColumnFormatter.FormatCellText(col.Name, fmt);
             }
             catch (Exception ex)
             {
@@ -1423,81 +1286,12 @@ namespace ScriptHelp.Scripts
 
         public static string GetColumnFormat(Excel.ListColumn col)
         {
-            try
-            {
-                string fmt = string.Empty;
-                string nFmt = string.Empty;
-
-                switch (GetSqlDataType(col))
-                {
-                    case 2:
-                        fmt = Properties.Settings.Default.Table_ColumnFormatDate;
-                        return FormatCellText(col, fmt);
-                    case 1:
-                        if ((col.DataBodyRange.NumberFormat != null))
-                        {
-                            nFmt = col.DataBodyRange.NumberFormat.ToString();
-                            if (!(nFmt == "General"))
-                            {
-                                fmt = nFmt;
-                            }
-                        }
-                        return FormatCellText(col, fmt);
-                }
-                return FormatCellText(col, fmt);
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-                return string.Empty;
-            }
+            return ExcelColumnFormatter.GetColumnFormat(col);
         }
 
         public static int GetSqlDataType(Excel.ListColumn col)
         {
-            try
-            {
-                // default to text
-                double numCnt = 0;
-                double notNullCnt = Globals.ThisAddIn.Application.WorksheetFunction.CountIf(col.DataBodyRange, "<>" + Properties.Settings.Default.Table_ColumnScriptNull);
-
-                // If all values are nulls then assume text
-                if ((notNullCnt == 0))
-                {
-                    return Properties.Settings.Default.Column_TypeText;
-                }
-
-                numCnt = Globals.ThisAddIn.Application.WorksheetFunction.Count(col.DataBodyRange);
-                // if no numbers then assume text
-                if ((numCnt == 0))
-                {
-                    return Properties.Settings.Default.Column_TypeText;
-                }
-
-                // if a mix of numbers and not numbers then assume text
-                if ((numCnt != notNullCnt))
-                {
-                    return Properties.Settings.Default.Column_TypeText;
-                }
-
-                //Excel changes the case of date formats on custom cell format types
-                bool result = Properties.Settings.Default.Table_ColumnFormatDate.Equals(col.DataBodyRange.NumberFormat.ToString(), StringComparison.OrdinalIgnoreCase);
-                // NOTE: next test relies consistent formatting on numerics in a column
-                // so we only have to test the first cell
-                if (ErrorHandler.IsDate(FirstNotNullCellInColumn(col.DataBodyRange)) | result == true)
-                {
-                    return Properties.Settings.Default.Column_TypeDate;
-                }
-                else
-                {
-                    return Properties.Settings.Default.Column_TypeNumeric;
-                }
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-                return Properties.Settings.Default.Column_TypeText;
-            }
+            return ExcelColumnFormatter.GetSqlDataType(col);
         }
 
         public int GetListItemCount(string valueList, string delimiter)
@@ -1570,7 +1364,7 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Data.DateFormatTable.Rows[itemIndex]["FormatString"].ToString();
+                return Data.DateFormatTable.DefaultView[itemIndex]["FormatString"].ToString();
             }
             catch (Exception ex)
             {
@@ -1583,7 +1377,7 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Data.TimeFormatTable.Rows[itemIndex]["FormatString"].ToString();
+                return Data.TimeFormatTable.DefaultView[itemIndex]["FormatString"].ToString();
             }
             catch (Exception ex)
             {
@@ -1596,7 +1390,7 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Data.TableAliasTable.Rows[itemIndex]["TableName"].ToString();
+                return Data.TableAliasTable.DefaultView[itemIndex]["TableName"].ToString();
             }
             catch (Exception ex)
             {
@@ -1608,16 +1402,197 @@ namespace ScriptHelp.Scripts
 
         public static string GetCommentHeader(string purposeLine = "", string prefix = "/*", string suffix = "*/")
         {
-            string noteLine = string.Concat("Generated from ", AssemblyInfo.Title, " ", AssemblyInfo.FileVersion, "  ", DateTime.Now.ToString("yyyy.MM.dd HH.mm.ss"));
-            string dividerLine = string.Concat(System.Linq.Enumerable.Repeat("*", 75));
-            string headerComment = prefix + dividerLine + Environment.NewLine;
-            headerComment += "** Purpose:  " + purposeLine + Environment.NewLine;
-            headerComment += "** Note:     " + noteLine + Environment.NewLine;
-            headerComment += dividerLine + suffix + Environment.NewLine + Environment.NewLine;
-            return headerComment;
+            return ScriptGenerator.BuildCommentHeader(purposeLine, prefix, suffix);
         }
 
         #endregion
 
+    }
+
+    internal static class ExcelRangeParser
+    {
+        public static string ConcatenateColumnNames(Excel.Range range, string tableAliasName = "", string prefixChar = "", string suffixChar = "", string selectionChar = ", ")
+        {
+            try
+            {
+                System.Text.StringBuilder columnNames = new System.Text.StringBuilder();
+                if (tableAliasName != string.Empty)
+                {
+                    tableAliasName += ".";
+                }
+                for (int i = 1; i <= range.Columns.Count - 1; i++)
+                {
+                    if (range.Columns.EntireColumn[i].Hidden == false)
+                    {
+                        columnNames.Append(selectionChar).Append(tableAliasName).Append(prefixChar)
+                            .Append(((Excel.Range)range.Cells[1, i]).Value2).Append(suffixChar);
+                    }
+                }
+                string result = columnNames.ToString();
+                if (selectionChar.Length > 0 && result.StartsWith(selectionChar, StringComparison.Ordinal))
+                {
+                    result = result.Substring(selectionChar.Length);
+                }
+                return result;
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        public static string ConcatenateColumnNamesJoin(Excel.Range range, string tableAliasNameTarget, string tableAliasNameSource, string joinPrefix)
+        {
+            try
+            {
+                System.Text.StringBuilder columnNames = new System.Text.StringBuilder();
+                for (int i = 1; i <= range.Columns.Count - 1; i++)
+                {
+                    if (range.Columns.EntireColumn[i].Hidden == false)
+                    {
+                        columnNames.Append(joinPrefix).Append(tableAliasNameTarget).Append(".[")
+                            .Append(((Excel.Range)range.Cells[1, i]).Value2).Append("] = ")
+                            .Append(tableAliasNameSource).Append(".[")
+                            .Append(((Excel.Range)range.Cells[1, i]).Value2).Append("]")
+                            .Append(Environment.NewLine);
+                    }
+                }
+                string result = columnNames.ToString();
+                if (result.Length < joinPrefix.Length)
+                {
+                    return string.Empty;
+                }
+                return new string(' ', joinPrefix.Length) + result.Substring(joinPrefix.Length);
+            }
+            catch (Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        public static Excel.Range FirstNotNullCellInColumn(Excel.Range range)
+        {
+            try
+            {
+                if (range == null)
+                {
+                    return null;
+                }
+                foreach (Excel.Range row in range.Rows)
+                {
+                    Excel.Range cell = row.Cells[1, 1];
+                    if (cell.Value != null)
+                    {
+                        string cellValue = cell.Value2.ToString();
+                        if (String.Compare(cellValue, Properties.Settings.Default.Table_ColumnScriptNull, true) != 0)
+                        {
+                            return cell;
+                        }
+                    }
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+                return null;
+            }
+        }
+    }
+
+    internal static class ExcelColumnFormatter
+    {
+        public static string ApplyTextQuotes(Excel.ListColumn column)
+        {
+            Excel.Range cell = ExcelRangeParser.FirstNotNullCellInColumn(column.DataBodyRange);
+            string timeFormat = Properties.Settings.Default.Table_ColumnFormatTime;
+            try
+            {
+                if (GetSqlDataType(column) != Properties.Settings.Default.Column_TypeNumeric)
+                {
+                    return Properties.Settings.Default.Table_ColumnScriptQuote;
+                }
+                if (cell.NumberFormat.ToString() == timeFormat)
+                {
+                    return Properties.Settings.Default.Table_ColumnScriptQuote;
+                }
+                return string.Empty;
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+                return string.Empty;
+            }
+        }
+
+        public static string FormatCellText(string columnName, string format)
+        {
+            string cellReference = "[" + columnName + "]";
+            if (string.IsNullOrEmpty(format))
+            {
+                return cellReference;
+            }
+            return "TEXT(" + cellReference + ",\"" + format + "\")";
+        }
+
+        public static string GetColumnFormat(Excel.ListColumn column)
+        {
+            try
+            {
+                string format = string.Empty;
+                switch (GetSqlDataType(column))
+                {
+                    case 2:
+                        format = Properties.Settings.Default.Table_ColumnFormatDate;
+                        break;
+                    case 1:
+                        if (column.DataBodyRange.NumberFormat != null)
+                        {
+                            string numberFormat = column.DataBodyRange.NumberFormat.ToString();
+                            if (numberFormat != "General")
+                            {
+                                format = numberFormat;
+                            }
+                        }
+                        break;
+                }
+                return FormatCellText(column.Name, format);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+                return string.Empty;
+            }
+        }
+
+        public static int GetSqlDataType(Excel.ListColumn column)
+        {
+            try
+            {
+                double notNullCount = Globals.ThisAddIn.Application.WorksheetFunction.CountIf(
+                    column.DataBodyRange, "<>" + Properties.Settings.Default.Table_ColumnScriptNull);
+                if (notNullCount == 0)
+                {
+                    return Properties.Settings.Default.Column_TypeText;
+                }
+                double numberCount = Globals.ThisAddIn.Application.WorksheetFunction.Count(column.DataBodyRange);
+                if (numberCount == 0 || numberCount != notNullCount)
+                {
+                    return Properties.Settings.Default.Column_TypeText;
+                }
+                bool usesDateFormat = Properties.Settings.Default.Table_ColumnFormatDate.Equals(
+                    column.DataBodyRange.NumberFormat.ToString(), StringComparison.OrdinalIgnoreCase);
+                if (ErrorHandler.IsDate(ExcelRangeParser.FirstNotNullCellInColumn(column.DataBodyRange)) || usesDateFormat)
+                {
+                    return Properties.Settings.Default.Column_TypeDate;
+                }
+                return Properties.Settings.Default.Column_TypeNumeric;
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+                return Properties.Settings.Default.Column_TypeText;
+            }
+        }
     }
 }

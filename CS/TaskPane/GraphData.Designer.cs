@@ -31,6 +31,7 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.dgvGraphData = new System.Windows.Forms.DataGridView();
             this.mnuToolbar = new System.Windows.Forms.ToolStrip();
             this.btnStart = new System.Windows.Forms.ToolStripButton();
@@ -52,6 +53,7 @@
             this.dgvGraphData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvGraphData.Location = new System.Drawing.Point(186, 728);
             this.dgvGraphData.Name = "dgvGraphData";
+            this.dgvGraphData.RowHeadersWidth = 62;
             this.dgvGraphData.Size = new System.Drawing.Size(94, 22);
             this.dgvGraphData.TabIndex = 1;
             this.dgvGraphData.Visible = false;
@@ -59,20 +61,23 @@
             // mnuToolbar
             // 
             this.mnuToolbar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.mnuToolbar.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.mnuToolbar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnStart});
             this.mnuToolbar.Location = new System.Drawing.Point(0, 0);
             this.mnuToolbar.Name = "mnuToolbar";
-            this.mnuToolbar.Size = new System.Drawing.Size(300, 25);
+            this.mnuToolbar.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            this.mnuToolbar.Size = new System.Drawing.Size(300, 31);
             this.mnuToolbar.TabIndex = 2;
             this.mnuToolbar.Text = "Toolbar";
             // 
             // btnStart
             // 
+            this.btnStart.ForeColor = System.Drawing.Color.Black;
             this.btnStart.Image = global::ScriptHelp.Properties.Resources.Play;
             this.btnStart.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnStart.Name = "btnStart";
-            this.btnStart.Size = new System.Drawing.Size(51, 22);
+            this.btnStart.Size = new System.Drawing.Size(59, 28);
             this.btnStart.Text = "Start";
             this.btnStart.ToolTipText = "Would you like to play a game?";
             this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
@@ -112,12 +117,21 @@
             this.dgvGraphDataResults.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvGraphDataResults.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvGraphDataResults.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvGraphDataResults.ColumnHeadersVisible = false;
             this.dgvGraphDataResults.Enabled = false;
             this.dgvGraphDataResults.Location = new System.Drawing.Point(186, 327);
             this.dgvGraphDataResults.Name = "dgvGraphDataResults";
             this.dgvGraphDataResults.RowHeadersVisible = false;
+            this.dgvGraphDataResults.RowHeadersWidth = 62;
             this.dgvGraphDataResults.ScrollBars = System.Windows.Forms.ScrollBars.None;
             this.dgvGraphDataResults.Size = new System.Drawing.Size(94, 400);
             this.dgvGraphDataResults.TabIndex = 4;

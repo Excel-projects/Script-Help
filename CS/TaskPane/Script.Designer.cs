@@ -68,6 +68,7 @@
             // 
             // btnSave
             // 
+            this.btnSave.ForeColor = System.Drawing.Color.Black;
             this.btnSave.Image = global::ScriptHelp.Properties.Resources.Save;
             this.btnSave.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnSave.Name = "btnSave";
@@ -78,6 +79,7 @@
             // 
             // btnCopy
             // 
+            this.btnCopy.ForeColor = System.Drawing.Color.Black;
             this.btnCopy.Image = global::ScriptHelp.Properties.Resources.Copy;
             this.btnCopy.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnCopy.Name = "btnCopy";
@@ -94,6 +96,7 @@
             // 
             // lblFontSize
             // 
+            this.lblFontSize.ForeColor = System.Drawing.Color.Black;
             this.lblFontSize.Name = "lblFontSize";
             this.lblFontSize.Size = new System.Drawing.Size(54, 22);
             this.lblFontSize.Text = "Font Size";
@@ -102,6 +105,7 @@
             // nudFontSize
             // 
             this.nudFontSize.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nudFontSize.ForeColor = System.Drawing.Color.Black;
             this.nudFontSize.Location = new System.Drawing.Point(165, 3);
             this.nudFontSize.Maximum = new decimal(new int[] {
             20,

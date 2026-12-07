@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Data;
-using System.Data.SqlServerCe;
 using System.Linq;
 using System.Security.AccessControl;
 using System.Windows.Forms;
@@ -13,164 +12,169 @@ namespace ScriptHelp.Scripts
 
         const string dataFolder = "App_Data";
 
-        public static string Connection()
-        {
-            Data.SetUserPath();
-            string databaseFile = "Data Source=" + Path.Combine(Properties.Settings.Default.App_PathLocalData, AssemblyInfo.Product + ".sdf");
-            return databaseFile;
-        }
-
-
         public static DataTable TableAliasTable = new DataTable();
         public static DataTable DateFormatTable = new DataTable();
         public static DataTable TimeFormatTable = new DataTable();
         public static DataTable GraphDataTable = new DataTable();
+        public static DataTable GraphDataResultsTable = new DataTable();
+
+        public static void Initialize()
+        {
+            SetUserPath();
+            Directory.CreateDirectory(Properties.Settings.Default.App_PathLocalData);
+
+            string[] dataFiles = { "TableAlias.json", "DateFormat.json", "TimeFormat.json", "GraphData.json", "GraphDataResults.json" };
+            foreach (string fileName in dataFiles)
+            {
+                string targetPath = Path.Combine(Properties.Settings.Default.App_PathLocalData, fileName);
+                if (!File.Exists(targetPath))
+                {
+                    string sourcePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dataFolder, fileName);
+                    if (!File.Exists(sourcePath))
+                    {
+                        throw new FileNotFoundException("The default JSON data file was not found.", sourcePath);
+                    }
+                    if (!string.Equals(sourcePath, targetPath, StringComparison.OrdinalIgnoreCase))
+                    {
+                        File.Copy(sourcePath, targetPath);
+                    }
+                }
+            }
+
+            CreateTableAliasTable();
+            CreateDateFormatTable();
+            CreateTimeFormatTable();
+            CreateGraphDataTable();
+            CreateGraphDataResultsTable();
+        }
+
+        public static void SaveTable(DataTable table)
+        {
+            if (table == null || string.IsNullOrEmpty(table.TableName))
+            {
+                throw new ArgumentException("A named data table is required.", "table");
+            }
+
+            string json;
+            switch (table.TableName)
+            {
+                case "TableAlias":
+                    json = JsonTableData.Serialize<TableAliasRow>(table);
+                    break;
+                case "DateFormat":
+                case "TimeFormat":
+                    json = JsonTableData.Serialize<FormatRow>(table);
+                    break;
+                case "GraphData":
+                    json = JsonTableData.Serialize<GraphDataRow>(table);
+                    break;
+                case "GraphDataResults":
+                    json = JsonTableData.Serialize<GraphDataResultRow>(table);
+                    break;
+                default:
+                    throw new InvalidDataException("Unknown data table: " + table.TableName);
+            }
+
+            string filePath = Path.Combine(Properties.Settings.Default.App_PathLocalData, table.TableName + ".json");
+            string temporaryPath = filePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporaryPath, json);
+                if (File.Exists(filePath))
+                {
+                    File.Replace(temporaryPath, filePath, null);
+                }
+                else
+                {
+                    File.Move(temporaryPath, filePath);
+                }
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath))
+                {
+                    File.Delete(temporaryPath);
+                }
+            }
+        }
+
+        private static void LoadTable<T>(DataTable table, string tableName) where T : new()
+        {
+            string filePath = Path.Combine(Properties.Settings.Default.App_PathLocalData, tableName + ".json");
+            JsonTableData.Load<T>(table, tableName, filePath);
+        }
 
         public static void CreateTableAliasTable()
         {
             try
             {
-                string tableName = "TableAlias";
-                string columnName = "TableName";
-                string sql = "SELECT * FROM " + tableName + " ORDER BY " + columnName;
-                dynamic dcTableName = new DataColumn(columnName, typeof(string));
-                TableAliasTable.Rows.Clear();
-                DataColumnCollection columns = TableAliasTable.Columns;
-                if (columns.Contains(columnName) == false)
-                {
-                    TableAliasTable.Columns.Add(dcTableName);
-                }
-
-                using (var da = new SqlCeDataAdapter(sql, Connection()))
-                {
-                    da.Fill(TableAliasTable);
-                }
-                TableAliasTable.DefaultView.Sort = columnName + " asc";
-                TableAliasTable.TableName = tableName;
-
+                LoadTable<TableAliasRow>(TableAliasTable, "TableAlias");
+                TableAliasTable.DefaultView.Sort = "TableName asc";
             }
             catch (Exception ex)
             {
                 ErrorHandler.DisplayMessage(ex);
-
             }
-
         }
 
         public static void CreateDateFormatTable()
         {
             try
             {
-                string tableName = "DateFormat";
-                string columnName = "FormatString";
-                string sql = "SELECT * FROM " + tableName + " ORDER BY " + columnName;
-                dynamic dcFormatString = new DataColumn(columnName, typeof(string));
-                DateFormatTable.Rows.Clear();
-                DataColumnCollection columns = DateFormatTable.Columns;
-                if (columns.Contains(columnName) == false)
-                {
-                    DateFormatTable.Columns.Add(dcFormatString);
-                }
-
-                using (var da = new SqlCeDataAdapter(sql, Connection()))
-                {
-                    da.Fill(DateFormatTable);
-                }
-                DateFormatTable.DefaultView.Sort = columnName + " asc";
-                DateFormatTable.TableName = tableName;
-
+                LoadTable<FormatRow>(DateFormatTable, "DateFormat");
+                DateFormatTable.DefaultView.Sort = "FormatString asc";
             }
             catch (Exception ex)
             {
                 ErrorHandler.DisplayMessage(ex);
-
             }
-
         }
 
         public static void CreateTimeFormatTable()
         {
             try
             {
-                string tableName = "TimeFormat";
-                string columnName = "FormatString";
-                string sql = "SELECT * FROM " + tableName + " ORDER BY " + columnName;
-                dynamic dcFormatString = new DataColumn(columnName, typeof(string));
-                TimeFormatTable.Rows.Clear();
-                DataColumnCollection columns = TimeFormatTable.Columns;
-                if (columns.Contains(columnName) == false)
-                {
-                    TimeFormatTable.Columns.Add(dcFormatString);
-                }
-
-                using (var da = new SqlCeDataAdapter(sql, Connection()))
-                {
-                    da.Fill(TimeFormatTable);
-                }
-                TimeFormatTable.DefaultView.Sort = columnName + " asc";
-                TimeFormatTable.TableName = tableName;
-
+                LoadTable<FormatRow>(TimeFormatTable, "TimeFormat");
+                TimeFormatTable.DefaultView.Sort = "FormatString asc";
             }
             catch (Exception ex)
             {
                 ErrorHandler.DisplayMessage(ex);
-
             }
-
         }
 
         public static void CreateGraphDataTable()
         {
             try
             {
-                string columnName = "ORDR_NBR";
-                dynamic dcFormatString = new DataColumn(columnName, typeof(string));
-                GraphDataTable.Rows.Clear();
-                DataColumnCollection columns = GraphDataTable.Columns;
-                if (columns.Contains(columnName) == false)
-                {
-                    GraphDataTable.Columns.Add(dcFormatString);
-                }
-
-                string tableName = "GraphData";
-                string sql = "SELECT * FROM " + tableName + " ORDER BY " + columnName;
-
-                using (var da = new SqlCeDataAdapter(sql, Connection()))
-                {
-                    da.Fill(GraphDataTable);
-                }
-                GraphDataTable.DefaultView.Sort = columnName + " asc";
-
+                LoadTable<GraphDataRow>(GraphDataTable, "GraphData");
+                GraphDataTable.DefaultView.Sort = "ORDR_NBR asc";
             }
             catch (Exception ex)
             {
                 ErrorHandler.DisplayMessage(ex);
-
             }
-            finally
-            {
-
-            }
-
         }
 
-        public static void SetServerPath()
+        public static void CreateGraphDataResultsTable()
         {
             try
             {
-                string versionNumber = AssemblyInfo.versionFolderNumber;
-                //return Path.Combine(Properties.Settings.Default.App_PathDeploy, "Application Files", AssemblyInfo.Product + versionNumber, dataFolder, AssemblyInfo.Product + ".sdf.deploy"); //for internal server
-                Uri baseUrl = new Uri(Properties.Settings.Default.App_PathDeploy);
-                string relativeUrl = "Application Files/" + AssemblyInfo.Product + versionNumber + "/" + dataFolder + "/";
-                Uri combined = new Uri(baseUrl, relativeUrl);
-                Properties.Settings.Default.App_PathDeployData = combined.ToString();
-
+                LoadTable<GraphDataResultRow>(GraphDataResultsTable, "GraphDataResults");
             }
             catch (Exception ex)
             {
                 ErrorHandler.DisplayMessage(ex);
-
             }
+        }
+
+        public static void AddGraphDataResult(string number, string color)
+        {
+            int nextResultId = GraphDataResultsTable.Rows.Count == 0
+                ? 1
+                : GraphDataResultsTable.AsEnumerable().Max(row => row.Field<int>("RESULT_ID")) + 1;
+            GraphDataResultsTable.Rows.Add(nextResultId, number, color);
+            SaveTable(GraphDataResultsTable);
         }
 
         public static void SetUserPath()
@@ -180,7 +184,6 @@ namespace ScriptHelp.Scripts
             {
                 if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
                 {
-                    string versionNumber = AssemblyInfo.versionFolderNumber;
                     string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
                     userFilePath = Path.Combine(localAppData, AssemblyInfo.Copyright.Replace(" ", "_"), AssemblyInfo.Product, dataFolder);
                     System.IO.Directory.CreateDirectory(userFilePath);
@@ -194,6 +197,8 @@ namespace ScriptHelp.Scripts
                 else
                 {
                     userFilePath = System.IO.Path.Combine(AssemblyInfo.GetClickOnceLocation(), dataFolder);
+                    //userFilePath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
                 }
                 Properties.Settings.Default.App_PathLocalData = userFilePath;
 
@@ -208,41 +213,15 @@ namespace ScriptHelp.Scripts
 
         public static void InsertRecord(DataTable tbl, string text)
         {
-            string tableName = tbl.TableName.ToString();
-            string columnName = tbl.Columns[0].ColumnName.ToString();
-            string sql = "SELECT * FROM " + tableName + " ORDER BY " + columnName;
-            if (tbl.Select(columnName + " = '" + text.Replace("'", "''") + "'").Length == 0)
+            string columnName = tbl.Columns[0].ColumnName;
+            if (tbl.Select("[" + columnName + "] = '" + text.Replace("'", "''") + "'").Length == 0)
             {
                 DialogResult dr = MessageBox.Show("Would you like to add '" + text + "' to the list?", "Add New Value", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                switch (dr)
+                if (dr == DialogResult.Yes)
                 {
-                    case DialogResult.Yes:
-                        tbl.Rows.Add(new Object[] { text });
-                        SqlCeConnection cn = new SqlCeConnection(Data.Connection());
-                        SqlCeCommandBuilder scb = default(SqlCeCommandBuilder);
-                        SqlCeDataAdapter sda = new SqlCeDataAdapter(sql, cn);
-                        sda.TableMappings.Add("Table", tableName);
-                        scb = new SqlCeCommandBuilder(sda);
-                        sda.Update(tbl);
-
-                        dynamic dcFormatString = new DataColumn(columnName, typeof(string));
-                        tbl.Rows.Clear();
-                        DataColumnCollection columns = tbl.Columns;
-                        if (columns.Contains(columnName) == false)
-                        {
-                            tbl.Columns.Add(dcFormatString);
-                        }
-
-                        using (var da = new SqlCeDataAdapter(sql, Connection()))
-                        {
-                            da.Fill(tbl);
-                        }
-                        tbl.DefaultView.Sort = columnName + " asc";
-
-                        break;
-
-                    case DialogResult.No:
-                        break;
+                    tbl.Rows.Add(new object[] { text });
+                    SaveTable(tbl);
+                    tbl.DefaultView.Sort = columnName + " asc";
                 }
             }
         }
