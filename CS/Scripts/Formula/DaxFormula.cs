@@ -19,17 +19,19 @@ namespace ScriptHelp.Scripts
                 if (!ErrorHandler.IsValidListObject(true)) { return; }
                 Cursor.Current = Cursors.WaitCursor;
                 tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                if (tbl.DataBodyRange == null)
+                Excel.Range dataBodyRange = tbl.DataBodyRange;
+                if (dataBodyRange == null)
                 {
                     MessageBox.Show("The table must contain at least one data row.", "No action taken.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                int columnCount = tbl.ListColumns.Count;
+                Excel.ListColumns listColumns = tbl.ListColumns;
+                int columnCount = listColumns.Count;
                 Excel.ListColumn existingScriptColumn = null;
                 for (int i = 1; i <= columnCount; i++)
                 {
-                    Excel.ListColumn col = tbl.ListColumns[i];
+                    Excel.ListColumn col = listColumns[i];
                     if (!string.Equals(col.Name, scriptColumnName, StringComparison.OrdinalIgnoreCase)) { continue; }
                     bool foundFormula = false;
                     foreach (Excel.Range cell in col.DataBodyRange.Cells)
@@ -58,7 +60,7 @@ namespace ScriptHelp.Scripts
 
                 for (int i = 1; i <= columnCount; i++)
                 {
-                    Excel.ListColumn col = tbl.ListColumns[i];
+                    Excel.ListColumn col = listColumns[i];
                     if (existingScriptColumn != null && col.Index == existingScriptColumn.Index) { continue; }
                     if (col.Range.EntireColumn.Hidden) { continue; }
                     if (col.Name.IndexOfAny(new char[] { '[', ']', '"' }) != -1)
@@ -123,9 +125,11 @@ namespace ScriptHelp.Scripts
                 }
 
                 var visibleRows = new System.Collections.Generic.List<int>();
-                for (int i = 1; i <= tbl.DataBodyRange.Rows.Count; i++)
+                Excel.Range dataRows = dataBodyRange.Rows;
+                int rowCount = dataRows.Count;
+                for (int i = 1; i <= rowCount; i++)
                 {
-                    Excel.Range row = tbl.DataBodyRange.Rows[i];
+                    Excel.Range row = dataRows[i];
                     if (!row.EntireRow.Hidden) { visibleRows.Add(i); }
                 }
                 if (visibleRows.Count == 0)
@@ -134,16 +138,26 @@ namespace ScriptHelp.Scripts
                     return;
                 }
 
-                scriptColumn = existingScriptColumn ?? tbl.ListColumns.Add();
+                scriptColumn = existingScriptColumn ?? listColumns.Add();
                 if (existingScriptColumn == null) { scriptColumn.Name = scriptColumnName; }
-                scriptColumn.DataBodyRange.NumberFormat = "General";
+                Excel.Range scriptDataRange = scriptColumn.DataBodyRange;
+                scriptDataRange.NumberFormat = "General";
                 string formula = "=\"    { \"&" + string.Join("&\", \"&", expressions) + "&\" }\"";
                 if (dateColumns.Count == 0)
                 {
-                    scriptColumn.DataBodyRange.SpecialCells(Excel.XlCellType.xlCellTypeVisible).Formula = formula;
+                    scriptDataRange.SpecialCells(Excel.XlCellType.xlCellTypeVisible).Formula = formula;
                 }
                 else
                 {
+                    var dateCells = new System.Collections.Generic.Dictionary<int, Excel.Range>();
+                    var dateReferences = new System.Collections.Generic.Dictionary<int, string>();
+                    foreach (var dateColumn in dateColumns)
+                    {
+                        dateCells.Add(dateColumn.Key, dateColumn.Value.DataBodyRange.Cells);
+                        dateReferences.Add(dateColumn.Key, "[@[" + dateColumn.Value.Name.Replace("'", "''").Replace("#", "'#").Replace("@", "'@") + "]]");
+                    }
+                    Excel.Range scriptCells = scriptDataRange.Cells;
+                    Excel.WorksheetFunction worksheetFunction = Globals.ThisAddIn.Application.WorksheetFunction;
                     Excel.AutoCorrect autoCorrect = Globals.ThisAddIn.Application.AutoCorrect;
                     bool autoFillFormulas = autoCorrect.AutoFillFormulasInLists;
                     try
@@ -154,20 +168,20 @@ namespace ScriptHelp.Scripts
                             string[] rowExpressions = expressions.ToArray();
                             foreach (var dateColumn in dateColumns)
                             {
-                                Excel.Range cell = dateColumn.Value.DataBodyRange.Cells[rowIndex, 1];
+                                Excel.Range cell = dateCells[dateColumn.Key][rowIndex, 1];
                                 object value = cell.Value2;
                                 double day = value is double ? Math.Floor((double)value) : 45474;
                                 string format = Convert.ToString(cell.NumberFormat);
-                                string midnight = Globals.ThisAddIn.Application.WorksheetFunction.Text(day, format);
-                                string afternoon = Globals.ThisAddIn.Application.WorksheetFunction.Text(day + 0.524259259259, format);
+                                string midnight = worksheetFunction.Text(day, format);
+                                string afternoon = worksheetFunction.Text(day + 0.524259259259, format);
                                 if (string.Equals(midnight, afternoon, StringComparison.Ordinal))
                                 {
-                                    string reference = "[@[" + dateColumn.Value.Name.Replace("'", "''").Replace("#", "'#").Replace("@", "'@") + "]]";
+                                    string reference = dateReferences[dateColumn.Key];
                                     rowExpressions[dateColumn.Key] = rowExpressions[dateColumn.Key].Replace("&\"T\"&TEXT(" + reference + ",\"hh:mm:ss\")", string.Empty);
                                 }
                             }
                             formula = "=\"    { \"&" + string.Join("&\", \"&", rowExpressions) + "&\" }\"";
-                            ((Excel.Range)scriptColumn.DataBodyRange.Cells[rowIndex, 1]).Formula = formula;
+                            ((Excel.Range)scriptCells[rowIndex, 1]).Formula = formula;
                         }
                     }
                     finally
@@ -175,11 +189,12 @@ namespace ScriptHelp.Scripts
                         autoCorrect.AutoFillFormulasInLists = autoFillFormulas;
                     }
                 }
-                scriptColumn.DataBodyRange.Calculate();
+                scriptDataRange.Calculate();
                 var rows = new System.Collections.Generic.List<string>();
+                Excel.Range resultCells = scriptDataRange.Cells;
                 foreach (int rowIndex in visibleRows)
                 {
-                    Excel.Range scriptCell = scriptColumn.DataBodyRange.Cells[rowIndex, 1];
+                    Excel.Range scriptCell = resultCells[rowIndex, 1];
                     object value = scriptCell.Value2;
                     if (!(value is string))
                     {
@@ -187,8 +202,9 @@ namespace ScriptHelp.Scripts
                     }
                     rows.Add((string)value);
                 }
-                scriptColumn.Range.Columns.AutoFit();
-                scriptColumn.Range.HorizontalAlignment = Excel.Constants.xlLeft;
+                Excel.Range scriptRange = scriptColumn.Range;
+                scriptRange.Columns.AutoFit();
+                scriptRange.HorizontalAlignment = Excel.Constants.xlLeft;
                 Ribbon.AppVariables.FileType = "SQL";
                 Ribbon.AppVariables.ScriptRange = ScriptGenerationHelpers.BuildCommentHeader("DAX DATATABLE", "//", "", true) +
                     Properties.Settings.Default.Table_ColumnTableAlias + " =" + Environment.NewLine +

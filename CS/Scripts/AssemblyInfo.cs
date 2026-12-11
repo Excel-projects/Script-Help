@@ -176,7 +176,8 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Globals.ThisAddIn.Application.ActiveWorkbook.Path + @"\" + Globals.ThisAddIn.Application.ActiveWorkbook.Name;
+                var workbook = Globals.ThisAddIn.Application.ActiveWorkbook;
+                return workbook.Path + @"\" + workbook.Name;
             }
             catch (Exception)
             {

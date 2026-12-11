@@ -127,7 +127,8 @@ namespace ScriptHelp.TaskPane
             int x = 0;
             try
             {
-                foreach (Excel.Worksheet s in wb.Sheets)
+                Excel.Sheets sheets = wb.Sheets;
+                foreach (Excel.Worksheet s in sheets)
                 {
                     al.Add(s.Name);
                 }
@@ -135,9 +136,8 @@ namespace ScriptHelp.TaskPane
 
                 foreach (string item in al)
                 {
-                    Excel.Worksheet s = (Excel.Worksheet)wb.Sheets[item];
-                    //s.Move(wb.Sheets[wb.Sheets.Count]);
-                    s.Move(wb.Sheets[x += 1]);
+                    Excel.Worksheet s = (Excel.Worksheet)sheets[item];
+                    s.Move(sheets[x += 1]);
                 }
             }
             catch (Exception ex)
@@ -158,17 +158,19 @@ namespace ScriptHelp.TaskPane
             int x = 0;
             try
             {
-                foreach (Excel.Worksheet s in wb.Sheets)
+                Excel.Sheets sheets = wb.Sheets;
+                foreach (Excel.Worksheet s in sheets)
                 {
                     al.Add(s.Name);
                 }
                 al.Sort();
+                int sheetCount = sheets.Count;
 
                 foreach (string item in al)
                 {
-                    Excel.Worksheet s = (Excel.Worksheet)wb.Sheets[item];
-                    int y = wb.Sheets.Count - x;
-                    s.Move(wb.Sheets[y]);
+                    Excel.Worksheet s = (Excel.Worksheet)sheets[item];
+                    int y = sheetCount - x;
+                    s.Move(sheets[y]);
                     x += 1;
                 }
             }

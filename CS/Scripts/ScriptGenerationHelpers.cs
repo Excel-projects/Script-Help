@@ -74,9 +74,11 @@ namespace ScriptHelp.Scripts
             }
 
             List<int> visibleRows = new List<int>();
-            for (int index = 1; index <= dataBodyRange.Rows.Count; index++)
+            Excel.Range rows = dataBodyRange.Rows;
+            int rowCount = rows.Count;
+            for (int index = 1; index <= rowCount; index++)
             {
-                Excel.Range row = dataBodyRange.Rows[index];
+                Excel.Range row = rows[index];
                 try
                 {
                     if (!row.EntireRow.Hidden)

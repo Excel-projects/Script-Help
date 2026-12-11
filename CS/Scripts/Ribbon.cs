@@ -731,21 +731,24 @@ namespace ScriptHelp.Scripts
                 int cnt = 0;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
                 usedRange = tbl.Range;
+                Excel.WorksheetFunction worksheetFunction = Globals.ThisAddIn.Application.WorksheetFunction;
+                Excel.Range cells = usedRange.Cells;
                 int n = tbl.ListColumns.Count;
                 int m = tbl.ListRows.Count;
                 for (int i = 0; i <= m; i++) // by row
                 {
                     for (int j = 1; j <= n; j++) // by column
                     {
-                        if (usedRange[i + 1, j].Value2 != null)
+                        cell = cells[i + 1, j];
+                        object value = cell.Value2;
+                        if (value != null)
                         {
-                            c = usedRange[i + 1, j].Value2.ToString();  // can't convert null to string
-                            if (Globals.ThisAddIn.Application.WorksheetFunction.IsText(c))
+                            c = value.ToString();  // can't convert null to string
+                            if (worksheetFunction.IsText(c))
                             {
-                                cc = Globals.ThisAddIn.Application.WorksheetFunction.Clean(c.Trim());
+                                cc = worksheetFunction.Clean(c.Trim());
                                 if ((cc != c))
                                 {
-                                    cell = tbl.Range.Cells[i + 1, j];
                                     if (Convert.ToBoolean(cell.HasFormula) == false)
                                     {
                                         cell.Value = cc;
@@ -753,7 +756,6 @@ namespace ScriptHelp.Scripts
                                         cnt = cnt + 1;
                                     }
                                 }
-                                cell = tbl.Range.Cells[i + 1, j];
                                 string qt = Properties.Settings.Default.Table_ColumnScriptQuote;
                                 if (cell.PrefixCharacter == qt)  // show the leading apostrophe in the cell by doubling the value.
                                 {
@@ -799,15 +801,16 @@ namespace ScriptHelp.Scripts
                 int cnt = 0;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
                 usedRange = tbl.Range;
+                Excel.Range cells = usedRange.Cells;
                 int n = tbl.ListColumns.Count;
                 int m = tbl.ListRows.Count;
                 for (int i = 0; i <= m; i++) // by row
                 {
                     for (int j = 1; j <= n; j++) // by column
                     {
-                        if (usedRange[i + 1, j].Value2 == null)
+                        cell = cells[i + 1, j];
+                        if (cell.Value2 == null)
                         {
-                            cell = tbl.Range.Cells[i + 1, j];
                             cell.Value = Properties.Settings.Default.Table_ColumnScriptNull;
                             cell.Interior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
                             cnt = cnt + 1;
@@ -1019,16 +1022,21 @@ namespace ScriptHelp.Scripts
                 ErrorHandler.CreateLogRecord();
                 tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
-                tbl.DataBodyRange.Interior.ColorIndex = Excel.Constants.xlNone;
-                tbl.DataBodyRange.Font.ColorIndex = Excel.Constants.xlAutomatic;
+                Excel.Range dataBodyRange = tbl.DataBodyRange;
+                dataBodyRange.Interior.ColorIndex = Excel.Constants.xlNone;
+                dataBodyRange.Font.ColorIndex = Excel.Constants.xlAutomatic;
                 rng = tbl.Range;
-                for (int i = 1; i <= rng.Columns.Count; i++)
+                Excel.Range columns = rng.Columns;
+                Excel.Range entireColumns = columns.EntireColumn;
+                int columnCount = columns.Count;
+                for (int i = 1; i <= columnCount; i++)
                 {
-                    if (rng.Columns.EntireColumn[i].Hidden == false)
+                    if (entireColumns[i].Hidden == false)
                     {
-                        ((Excel.Range)rng.Cells[1, i]).Interior.ColorIndex = Excel.Constants.xlNone;
-                        ((Excel.Range)rng.Cells[1, i]).HorizontalAlignment = Excel.Constants.xlCenter;
-                        ((Excel.Range)rng.Cells[1, i]).VerticalAlignment = Excel.Constants.xlCenter;
+                        Excel.Range header = rng.Cells[1, i];
+                        header.Interior.ColorIndex = Excel.Constants.xlNone;
+                        header.HorizontalAlignment = Excel.Constants.xlCenter;
+                        header.VerticalAlignment = Excel.Constants.xlCenter;
                     }
                 }
             }
@@ -1067,12 +1075,15 @@ namespace ScriptHelp.Scripts
                 int m = tbl.ListRows.Count;
                 int a = m;
                 int columnIndex = cell.Column;
+                Excel.Range tableRange = tbl.Range;
 
                 for (int i = 1; i <= m + 1; i++) // by row
                 {
-                    if (tbl.Range.Cells[i, columnIndex].Value2 != null)
+                    Excel.Range currentCell = tableRange.Cells[i, columnIndex];
+                    object value = currentCell.Value2;
+                    if (value != null)
                     {
-                        string cellValue = tbl.Range.Cells[i, columnIndex].Value2.ToString();
+                        string cellValue = value.ToString();
                         string[] metadata = cellValue.Split(Properties.Settings.Default.Table_ColumnSeparateValuesDelimiter);
                         int countValues = metadata.Length - 1;
                         if (countValues > 0)
@@ -1081,10 +1092,11 @@ namespace ScriptHelp.Scripts
                             for (int j = 1; j <= countValues; j++) // by value 
                             {
                                 tbl.ListRows.Add(i);
-                                tbl.Range.Rows[i + 1].Value = tbl.Range.Rows[i].Value;
-                                tbl.Range.Cells[i + 1, columnIndex].Value2 = metadata[j - 1].Trim();  // get the next value in the string
+                                tableRange = tbl.Range;
+                                tableRange.Rows[i + 1].Value = tableRange.Rows[i].Value;
+                                tableRange.Cells[i + 1, columnIndex].Value2 = metadata[j - 1].Trim();  // get the next value in the string
                             }
-                            tbl.Range.Cells[i, columnIndex].Value2 = metadata[countValues].Trim(); // reset the first row value
+                            tableRange.Cells[i, columnIndex].Value2 = metadata[countValues].Trim(); // reset the first row value
                             m += countValues; //reset the total rows
                             i += countValues; //reset the current row
                         }
@@ -1413,9 +1425,12 @@ namespace ScriptHelp.Scripts
                 {
                     tableAliasName += ".";
                 }
-                for (int i = 1; i <= range.Columns.Count - 1; i++)
+                Excel.Range columns = range.Columns;
+                Excel.Range entireColumns = columns.EntireColumn;
+                int columnCount = columns.Count;
+                for (int i = 1; i <= columnCount - 1; i++)
                 {
-                    if (range.Columns.EntireColumn[i].Hidden == false)
+                    if (entireColumns[i].Hidden == false)
                     {
                         columnNames.Append(selectionChar).Append(tableAliasName).Append(prefixChar)
                             .Append(((Excel.Range)range.Cells[1, i]).Value2).Append(suffixChar);
@@ -1439,14 +1454,18 @@ namespace ScriptHelp.Scripts
             try
             {
                 System.Text.StringBuilder columnNames = new System.Text.StringBuilder();
-                for (int i = 1; i <= range.Columns.Count - 1; i++)
+                Excel.Range columns = range.Columns;
+                Excel.Range entireColumns = columns.EntireColumn;
+                int columnCount = columns.Count;
+                for (int i = 1; i <= columnCount - 1; i++)
                 {
-                    if (range.Columns.EntireColumn[i].Hidden == false)
+                    if (entireColumns[i].Hidden == false)
                     {
+                        object columnName = ((Excel.Range)range.Cells[1, i]).Value2;
                         columnNames.Append(joinPrefix).Append(tableAliasNameTarget).Append(".[")
-                            .Append(((Excel.Range)range.Cells[1, i]).Value2).Append("] = ")
+                            .Append(columnName).Append("] = ")
                             .Append(tableAliasNameSource).Append(".[")
-                            .Append(((Excel.Range)range.Cells[1, i]).Value2).Append("]")
+                            .Append(columnName).Append("]")
                             .Append(Environment.NewLine);
                     }
                 }
