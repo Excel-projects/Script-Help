@@ -147,10 +147,6 @@ namespace ScriptHelp.Scripts
                     case "btnScriptDaxDataTable":
                     case "btn1ScriptDaxDataTable":
                         return Properties.Resources.ScriptTypeCode;
-                    case "btnSaveCode":
-                        return Properties.Resources.SaveCode;
-                    case "btnCamera":
-                        return Properties.Resources.camera;
                     case "btn1Start":
                         return Properties.Resources.Play;
                     default:

@@ -293,8 +293,6 @@
     <None Include="Resources\Play.png" />
     <None Include="Resources\ScriptTypeGitHub.png" />
     <None Include="Resources\Table.png" />
-    <None Include="Resources\SaveCode.png" />
-    <None Include="Resources\camera.png" />
     <None Include="Resources\Save.png" />
     <None Include="Resources\ScriptTypeDql.png" />
     <EmbeddedResource Include="Properties\Resources.resx">
