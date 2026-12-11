@@ -213,8 +213,14 @@
     <Compile Include="Scripts\Data.cs" />
     <Compile Include="Scripts\ErrorHandler.cs" />
     <Compile Include="Scripts\AssemblyInfo.cs" />
-    <Compile Include="Scripts\Formula.cs" />
     <Compile Include="Scripts\JsonTableData.cs" />
+    <Compile Include="Scripts\ScriptGenerationHelpers.cs" />
+    <Compile Include="Scripts\Formula\DaxFormula.cs" />
+    <Compile Include="Scripts\Formula\DqlFormula.cs" />
+    <Compile Include="Scripts\Formula\MarkupFormula.cs" />
+    <Compile Include="Scripts\Formula\PlSqlFormula.cs" />
+    <Compile Include="Scripts\Formula\TSqlFormula.cs" />
+    <Compile Include="Scripts\DialectScriptGenerators.cs" />
     <Compile Include="Scripts\Syntax\CaseInsensitivePatternDefinition.cs">
       <SubType>Code</SubType>
     </Compile>

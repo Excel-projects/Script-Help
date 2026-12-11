@@ -508,87 +508,87 @@ namespace ScriptHelp.Scripts
                         break;
                     case "btnScriptTypeDqlAppend":
                     case "btn1ScriptTypeDqlAppend":
-                        Formula.DqlAppend();
+                        DqlScriptGenerator.Append();
                         break;
                     case "btnScriptTypeDqlAppendLocked":
                     case "btn1ScriptTypeDqlAppendLocked":
-                        Formula.DqlAppendLocked();
+                        DqlScriptGenerator.AppendLocked();
                         break;
                     case "btnScriptTypeDqlCreate":
                     case "btn1ScriptTypeDqlCreate":
-                        Formula.DqlCreate();
+                        DqlScriptGenerator.Create();
                         break;
                     case "btnScriptTypeDqlTruncateAppend":
                     case "btn1ScriptTypeDqlTruncateAppend":
-                        Formula.DqlTruncateAppend();
+                        DqlScriptGenerator.TruncateAppend();
                         break;
                     case "btnScriptTypeDqlUpdate":
                     case "btn1ScriptTypeDqlUpdate":
-                        Formula.DqlUpdate();
+                        DqlScriptGenerator.Update();
                         break;
                     case "btnScriptTypeDqlUpdateLocked":
                     case "btn1ScriptTypeDqlUpdateLocked":
-                        Formula.DqlUpdateLocked();
+                        DqlScriptGenerator.UpdateLocked();
                         break;
                     case "btnScriptTypeMarkdownTable":
                     case "btn1ScriptTypeMarkdownTable":
-                        Formula.MarkdownTable();
+                        MarkupScriptGenerator.MarkdownTable();
                         break;
                     case "btnScriptTypeHtmlTable":
                     case "btn1ScriptTypeHtmlTable":
-                        Formula.HtmlTable();
+                        MarkupScriptGenerator.HtmlTable();
                         break;
                     case "btnScriptTypePlSqlCreateTable":
                     case "btn1ScriptTypePlSqlCreateTable":
-                        Formula.PlSqlCreateTable();
+                        PlSqlScriptGenerator.CreateTable();
                         break;
                     case "btnScriptTypePlSqlInsertValues":
                     case "btn1ScriptTypePlSqlInsertValues":
-                        Formula.PlSqlInsertValues();
+                        PlSqlScriptGenerator.InsertValues();
                         break;
                     case "btnScriptTypePlSqlMergeValues":
                     case "btn1ScriptTypePlSqlMergeValues":
-                        Formula.PlSqlMergeValues();
+                        PlSqlScriptGenerator.MergeValues();
                         break;
                     case "btnScriptTypePlSqlSelectValues":
                     case "btn1ScriptTypePlSqlSelectValues":
-                        Formula.PlSqlSelectValues();
+                        PlSqlScriptGenerator.SelectValues();
                         break;
                     case "btnScriptTypePlSqlSelectUnion":
                     case "btn1ScriptTypePlSqlSelectUnion":
-                        Formula.PlSqlSelectUnion();
+                        PlSqlScriptGenerator.SelectUnion();
                         break;
                     case "btnScriptTypePlSqlUpdateValues":
                     case "btn1ScriptTypePlSqlUpdateValues":
-                        Formula.PlSqlUpdateValues();
+                        PlSqlScriptGenerator.UpdateValues();
                         break;
                     case "btnScriptTypeTSqlCreateTable":
                     case "btn1ScriptTypeTSqlCreateTable":
-                        Formula.TSqlCreateTable();
+                        TSqlScriptGenerator.CreateTable();
                         break;
                     case "btnScriptTypeTSqlInsertValues":
                     case "btn1ScriptTypeTSqlInsertValues":
-                        Formula.TSqlInsertValues();
+                        TSqlScriptGenerator.InsertValues();
                         break;
                     case "btnScriptTypeTSqlMergeValues":
                     case "btn1ScriptTypeTSqlMergeValues":
-                        Formula.TSqlMergeValues();
+                        TSqlScriptGenerator.MergeValues();
                         break;
                     case "btnScriptTypeTSqlSelectValues":
                     case "btn1ScriptTypeTSqlSelectValues":
-                        Formula.TSqlSelectValues();
+                        TSqlScriptGenerator.SelectValues();
                         break;
                     case "btnScriptTypeTSqlSelectUnion":
                     case "btn1ScriptTypeTSqlSelectUnion":
-                        Formula.TSqlSelectUnion();
+                        TSqlScriptGenerator.SelectUnion();
                         break;
                     case "btnScriptTypeTSqlUpdateValues":
                     case "btn1ScriptTypeTSqlUpdateValues":
-                        Formula.TSqlUpdateValues();
+                        TSqlScriptGenerator.UpdateValues();
                         break;
                     case "btnScriptTypeXmlValues":
                     case "btn1ScriptTypeXmlValues":
-                        Formula.XmlValues();
+                        MarkupScriptGenerator.XmlValues();
                         break;
                     case "btnFormatDate":
                     case "btnFormatTime":
@@ -605,7 +605,7 @@ namespace ScriptHelp.Scripts
                         break;
                     case "btnScriptDaxDataTable":
                     case "btn1ScriptDaxDataTable":
-                        Formula.DaxDataTable();
+                        DaxScriptGenerator.DataTable();
                         break;
                 }
             }
@@ -1395,7 +1395,7 @@ namespace ScriptHelp.Scripts
 
         public static string GetCommentHeader(string purposeLine = "", string prefix = "/*", string suffix = "*/")
         {
-            return ScriptGenerator.BuildCommentHeader(purposeLine, prefix, suffix);
+            return ScriptGenerationHelpers.BuildCommentHeader(purposeLine, prefix, suffix);
         }
 
         #endregion
