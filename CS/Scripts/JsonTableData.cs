@@ -37,6 +37,116 @@ namespace ScriptHelp.Scripts
         public string COLOR_ID { get; set; }
     }
 
+    internal sealed class JsonDataRepository
+    {
+        private readonly DataTable tableAlias = new DataTable();
+        private readonly DataTable dateFormat = new DataTable();
+        private readonly DataTable timeFormat = new DataTable();
+        private readonly DataTable graphData = new DataTable();
+        private readonly DataTable graphDataResults = new DataTable();
+
+        public void Initialize(string dataDirectory)
+        {
+            Load<TableAliasRow>(tableAlias, "TableAlias", dataDirectory);
+            tableAlias.DefaultView.Sort = "TableName asc";
+
+            Load<FormatRow>(dateFormat, "DateFormat", dataDirectory);
+            dateFormat.DefaultView.Sort = "FormatString asc";
+
+            Load<FormatRow>(timeFormat, "TimeFormat", dataDirectory);
+            timeFormat.DefaultView.Sort = "FormatString asc";
+
+            Load<GraphDataRow>(graphData, "GraphData", dataDirectory);
+            graphData.DefaultView.Sort = "ORDR_NBR asc";
+
+            Load<GraphDataResultRow>(graphDataResults, "GraphDataResults", dataDirectory);
+        }
+
+        public DataTable GetTable(string tableName)
+        {
+            switch (tableName)
+            {
+                case "TableAlias":
+                    return tableAlias;
+                case "DateFormat":
+                    return dateFormat;
+                case "TimeFormat":
+                    return timeFormat;
+                case "GraphData":
+                    return graphData;
+                case "GraphDataResults":
+                    return graphDataResults;
+                default:
+                    throw new InvalidDataException("Unknown data table: " + tableName);
+            }
+        }
+
+        public void Save(DataTable table, string dataDirectory)
+        {
+            if (table == null || string.IsNullOrEmpty(table.TableName))
+            {
+                throw new ArgumentException("A named data table is required.", "table");
+            }
+
+            string json;
+            switch (table.TableName)
+            {
+                case "TableAlias":
+                    json = JsonTableData.Serialize<TableAliasRow>(table);
+                    break;
+                case "DateFormat":
+                case "TimeFormat":
+                    json = JsonTableData.Serialize<FormatRow>(table);
+                    break;
+                case "GraphData":
+                    json = JsonTableData.Serialize<GraphDataRow>(table);
+                    break;
+                case "GraphDataResults":
+                    json = JsonTableData.Serialize<GraphDataResultRow>(table);
+                    break;
+                default:
+                    throw new InvalidDataException("Unknown data table: " + table.TableName);
+            }
+
+            string filePath = Path.Combine(dataDirectory, table.TableName + ".json");
+            string temporaryPath = filePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporaryPath, json);
+                if (File.Exists(filePath))
+                {
+                    File.Replace(temporaryPath, filePath, null);
+                }
+                else
+                {
+                    File.Move(temporaryPath, filePath);
+                }
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath))
+                {
+                    File.Delete(temporaryPath);
+                }
+            }
+        }
+
+        public void AddGraphDataResult(string number, string color, string dataDirectory)
+        {
+            int nextResultId = graphDataResults.Rows.Count == 0
+                ? 1
+                : graphDataResults.AsEnumerable().Max(row => row.Field<int>("RESULT_ID")) + 1;
+            graphDataResults.Rows.Add(nextResultId, number, color);
+            Save(graphDataResults, dataDirectory);
+        }
+
+        private static void Load<T>(DataTable table, string tableName, string dataDirectory) where T : new()
+        {
+            string filePath = Path.Combine(dataDirectory, tableName + ".json");
+            JsonTableData.Load<T>(table, tableName, filePath);
+        }
+    }
+
     internal static class JsonTableData
     {
         public static void Load<T>(DataTable table, string tableName, string filePath) where T : new()

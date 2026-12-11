@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Data;
-using System.Linq;
 using System.Security.AccessControl;
 using System.Windows.Forms;
 
@@ -12,11 +11,7 @@ namespace ScriptHelp.Scripts
 
         const string dataFolder = "App_Data";
 
-        public static DataTable TableAliasTable = new DataTable();
-        public static DataTable DateFormatTable = new DataTable();
-        public static DataTable TimeFormatTable = new DataTable();
-        public static DataTable GraphDataTable = new DataTable();
-        public static DataTable GraphDataResultsTable = new DataTable();
+        private static readonly JsonDataRepository repository = new JsonDataRepository();
 
         public static void Initialize()
         {
@@ -41,140 +36,29 @@ namespace ScriptHelp.Scripts
                 }
             }
 
-            CreateTableAliasTable();
-            CreateDateFormatTable();
-            CreateTimeFormatTable();
-            CreateGraphDataTable();
-            CreateGraphDataResultsTable();
+            try
+            {
+                repository.Initialize(Properties.Settings.Default.App_PathLocalData);
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+            }
+        }
+
+        public static DataTable GetTable(string tableName)
+        {
+            return repository.GetTable(tableName);
         }
 
         public static void SaveTable(DataTable table)
         {
-            if (table == null || string.IsNullOrEmpty(table.TableName))
-            {
-                throw new ArgumentException("A named data table is required.", "table");
-            }
-
-            string json;
-            switch (table.TableName)
-            {
-                case "TableAlias":
-                    json = JsonTableData.Serialize<TableAliasRow>(table);
-                    break;
-                case "DateFormat":
-                case "TimeFormat":
-                    json = JsonTableData.Serialize<FormatRow>(table);
-                    break;
-                case "GraphData":
-                    json = JsonTableData.Serialize<GraphDataRow>(table);
-                    break;
-                case "GraphDataResults":
-                    json = JsonTableData.Serialize<GraphDataResultRow>(table);
-                    break;
-                default:
-                    throw new InvalidDataException("Unknown data table: " + table.TableName);
-            }
-
-            string filePath = Path.Combine(Properties.Settings.Default.App_PathLocalData, table.TableName + ".json");
-            string temporaryPath = filePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
-            try
-            {
-                File.WriteAllText(temporaryPath, json);
-                if (File.Exists(filePath))
-                {
-                    File.Replace(temporaryPath, filePath, null);
-                }
-                else
-                {
-                    File.Move(temporaryPath, filePath);
-                }
-            }
-            finally
-            {
-                if (File.Exists(temporaryPath))
-                {
-                    File.Delete(temporaryPath);
-                }
-            }
-        }
-
-        private static void LoadTable<T>(DataTable table, string tableName) where T : new()
-        {
-            string filePath = Path.Combine(Properties.Settings.Default.App_PathLocalData, tableName + ".json");
-            JsonTableData.Load<T>(table, tableName, filePath);
-        }
-
-        public static void CreateTableAliasTable()
-        {
-            try
-            {
-                LoadTable<TableAliasRow>(TableAliasTable, "TableAlias");
-                TableAliasTable.DefaultView.Sort = "TableName asc";
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
-        public static void CreateDateFormatTable()
-        {
-            try
-            {
-                LoadTable<FormatRow>(DateFormatTable, "DateFormat");
-                DateFormatTable.DefaultView.Sort = "FormatString asc";
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
-        public static void CreateTimeFormatTable()
-        {
-            try
-            {
-                LoadTable<FormatRow>(TimeFormatTable, "TimeFormat");
-                TimeFormatTable.DefaultView.Sort = "FormatString asc";
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
-        public static void CreateGraphDataTable()
-        {
-            try
-            {
-                LoadTable<GraphDataRow>(GraphDataTable, "GraphData");
-                GraphDataTable.DefaultView.Sort = "ORDR_NBR asc";
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
-        }
-
-        public static void CreateGraphDataResultsTable()
-        {
-            try
-            {
-                LoadTable<GraphDataResultRow>(GraphDataResultsTable, "GraphDataResults");
-            }
-            catch (Exception ex)
-            {
-                ErrorHandler.DisplayMessage(ex);
-            }
+            repository.Save(table, Properties.Settings.Default.App_PathLocalData);
         }
 
         public static void AddGraphDataResult(string number, string color)
         {
-            int nextResultId = GraphDataResultsTable.Rows.Count == 0
-                ? 1
-                : GraphDataResultsTable.AsEnumerable().Max(row => row.Field<int>("RESULT_ID")) + 1;
-            GraphDataResultsTable.Rows.Add(nextResultId, number, color);
-            SaveTable(GraphDataResultsTable);
+            repository.AddGraphDataResult(number, color, Properties.Settings.Default.App_PathLocalData);
         }
 
         public static void SetUserPath()

@@ -17,10 +17,10 @@ namespace ScriptHelp.TaskPane
 			{
 				this.Rpie.Series[0].XValueMember = "NBR_VALUE";
 				this.Rpie.Series[0].YValueMembers = "VALUE";
-				this.Rpie.DataSource = Data.GraphDataTable;
+				this.Rpie.DataSource = Data.GetTable("GraphData");
 				this.Rpie.DataBind();
 
-				foreach (DataRow row in Data.GraphDataTable.Rows)
+				foreach (DataRow row in Data.GetTable("GraphData").Rows)
 				{
 					int orderNbr = orderNbr = Convert.ToInt32(row["ORDR_NBR"].ToString());
 					orderNbr = orderNbr - 1;
@@ -46,7 +46,7 @@ namespace ScriptHelp.TaskPane
 				this.btnStart.Enabled = false;
 				this.Rpie.Series[0].Points[MyRandomNumber]["Exploded"] = "False";
 				Random random = new Random();
-				int totalNbr = Data.GraphDataTable.Rows.Count;
+				int totalNbr = Data.GetTable("GraphData").Rows.Count;
 				MyRandomNumber = random.Next(1, totalNbr);
 				for (int i = 0; i < MyRandomNumber + 100; i++)
 				{
@@ -112,8 +112,9 @@ namespace ScriptHelp.TaskPane
 		{
 			try
 			{
-				Data.GraphDataResultsTable.DefaultView.Sort = "[RESULT_ID] DESC";
-				dgvGraphDataResults.DataSource = Data.GraphDataResultsTable.DefaultView;
+				DataTable graphResults = Data.GetTable("GraphDataResults");
+				graphResults.DefaultView.Sort = "[RESULT_ID] DESC";
+				dgvGraphDataResults.DataSource = graphResults.DefaultView;
 				dgvGraphDataResults.AutoGenerateColumns = false;
 				dgvGraphDataResults.Columns.Clear();
 				dgvGraphDataResults.AllowUserToAddRows = false;

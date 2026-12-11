@@ -292,11 +292,11 @@ namespace ScriptHelp.Scripts
                 switch (control.Id)
                 {
                     case "cboFormatDate":
-                        return Data.DateFormatTable.DefaultView.Count;
+                        return Data.GetTable("DateFormat").DefaultView.Count;
                     case "cboFormatTime":
-                        return Data.TimeFormatTable.DefaultView.Count;
+                        return Data.GetTable("TimeFormat").DefaultView.Count;
                     case "cboTableAlias":
-                        return Data.TableAliasTable.DefaultView.Count;
+                        return Data.GetTable("TableAlias").DefaultView.Count;
                     default:
                         return 0;
                 }
@@ -655,15 +655,15 @@ namespace ScriptHelp.Scripts
                 {
                     case "cboFormatDate":
                         Properties.Settings.Default.Table_ColumnFormatDate = text;
-                        Data.InsertRecord(Data.DateFormatTable, text);
+                        Data.InsertRecord(Data.GetTable("DateFormat"), text);
                         break;
                     case "cboFormatTime":
                         Properties.Settings.Default.Table_ColumnFormatTime = text;
-                        Data.InsertRecord(Data.TimeFormatTable, text);
+                        Data.InsertRecord(Data.GetTable("TimeFormat"), text);
                         break;
                     case "cboTableAlias":
                         Properties.Settings.Default.Table_ColumnTableAlias = text;
-                        Data.InsertRecord(Data.TableAliasTable, text);
+                        Data.InsertRecord(Data.GetTable("TableAlias"), text);
                         break;
                     case "txtColumnSeparateValuesDelimiter":
                         Properties.Settings.Default.Table_ColumnSeparateValuesDelimiter = Convert.ToChar(text);
@@ -1357,7 +1357,7 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Data.DateFormatTable.DefaultView[itemIndex]["FormatString"].ToString();
+                return Data.GetTable("DateFormat").DefaultView[itemIndex]["FormatString"].ToString();
             }
             catch (Exception ex)
             {
@@ -1370,7 +1370,7 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Data.TimeFormatTable.DefaultView[itemIndex]["FormatString"].ToString();
+                return Data.GetTable("TimeFormat").DefaultView[itemIndex]["FormatString"].ToString();
             }
             catch (Exception ex)
             {
@@ -1383,7 +1383,7 @@ namespace ScriptHelp.Scripts
         {
             try
             {
-                return Data.TableAliasTable.DefaultView[itemIndex]["TableName"].ToString();
+                return Data.GetTable("TableAlias").DefaultView[itemIndex]["TableName"].ToString();
             }
             catch (Exception ex)
             {

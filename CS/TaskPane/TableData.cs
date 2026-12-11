@@ -19,13 +19,9 @@ namespace ScriptHelp.TaskPane
                 switch (tableName)
                 {
                     case "TableAlias":
-                        dgvList.DataSource = Data.TableAliasTable;
-                        break;
                     case "DateFormat":
-                        dgvList.DataSource = Data.DateFormatTable;
-                        break;
                     case "TimeFormat":
-                        dgvList.DataSource = Data.TimeFormatTable;
+                        dgvList.DataSource = Data.GetTable(tableName);
                         break;
                 }
                 this.dgvList.Columns[0].Width = dgvList.Width - 75;
