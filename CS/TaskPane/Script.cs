@@ -72,6 +72,26 @@ namespace ScriptHelp.TaskPane
             }
         }
 
+        private void UpdateDaxSyntax()
+        {
+            try
+            {
+                var syntaxHighlighter = new SyntaxHighlighter(this.txtScript);
+                syntaxHighlighter.AddPattern(new PatternDefinition(@"""([^""]|"""")*"""), new SyntaxStyle(Color.Red));
+                syntaxHighlighter.AddPattern(new PatternDefinition(@"(/\*([^*]|[\r\n]|(\*+([^*/]|[\r\n])))*\*+/)|(//.*)"), new SyntaxStyle(Color.Green));
+                syntaxHighlighter.AddPattern(new PatternDefinition("DEFINE", "EVALUATE", "MEASURE", "VAR", "RETURN", "ORDER BY", "START AT", "ASC", "DESC", "TABLE", "COLUMN", "MPARAMETER", "FUNCTION"), new SyntaxStyle(Color.Blue));
+                syntaxHighlighter.AddPattern(new PatternDefinition("INTEGER", "DOUBLE", "CURRENCY", "DATETIME", "BOOLEAN", "STRING"), new SyntaxStyle(Color.Black));
+                syntaxHighlighter.AddPattern(new PatternDefinition("DATATABLE", "ROW", "SELECTCOLUMNS", "ADDCOLUMNS", "SUMMARIZE", "SUMMARIZECOLUMNS", "CALCULATE", "CALCULATETABLE", "FILTER", "ALL", "ALLEXCEPT", "ALLSELECTED", "REMOVEFILTERS", "KEEPFILTERS", "VALUES", "DISTINCT", "RELATED", "RELATEDTABLE", "USERELATIONSHIP", "CROSSFILTER", "COUNT", "COUNTA", "COUNTAX", "COUNTBLANK", "COUNTROWS", "DISTINCTCOUNT", "SUM", "SUMX", "AVERAGE", "AVERAGEX", "MIN", "MAX", "MINX", "MAXX", "DIVIDE", "IF", "IFERROR", "SWITCH", "AND", "OR", "NOT", "COALESCE", "ISBLANK", "ISERROR", "ISNUMBER", "ISTEXT", "CONTAINS", "CONTAINSROW", "TREATAS", "LOOKUPVALUE", "PATH", "PATHITEM", "DATE", "DATEDIFF", "DATEVALUE", "YEAR", "MONTH", "DAY", "TODAY", "NOW", "FORMAT", "VALUE", "CONVERT", "BLANK"), new SyntaxStyle(Color.Fuchsia));
+                syntaxHighlighter.AddPattern(new PatternDefinition("TRUE", "FALSE"), new SyntaxStyle(Color.Green));
+                syntaxHighlighter.AddPattern(new PatternDefinition("&&", "||", "=", "<>", ">=", "<=", ">", "<", "+", "-", "*", "/", "^", "&", "%", "IN", "NOT"), new SyntaxStyle(Color.Gray));
+            }
+            catch (Exception ex)
+            {
+                ErrorHandler.DisplayMessage(ex);
+
+            }
+        }
+
         private void Script_Load(object sender, EventArgs e)
         {
             UpdateScriptText();
@@ -125,6 +145,9 @@ namespace ScriptHelp.TaskPane
                         break;
                     case "XML":
                         UpdateSqlSyntax();
+                        break;
+                    case "DAX":
+                        UpdateDaxSyntax();
                         break;
                 }
                 this.txtScript.Text = Ribbon.AppVariables.ScriptRange;

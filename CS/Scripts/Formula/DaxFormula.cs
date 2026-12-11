@@ -205,7 +205,7 @@ namespace ScriptHelp.Scripts
                 Excel.Range scriptRange = scriptColumn.Range;
                 scriptRange.Columns.AutoFit();
                 scriptRange.HorizontalAlignment = Excel.Constants.xlLeft;
-                Ribbon.AppVariables.FileType = "SQL";
+                Ribbon.AppVariables.FileType = "DAX";
                 Ribbon.AppVariables.ScriptRange = ScriptGenerationHelpers.BuildCommentHeader("DAX DATATABLE", "//", "", true) +
                     Properties.Settings.Default.Table_ColumnTableAlias + " =" + Environment.NewLine +
                     "DATATABLE (" + Environment.NewLine + string.Join("," + Environment.NewLine, definitions) + "," + Environment.NewLine +
