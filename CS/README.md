@@ -1,14 +1,18 @@
 # Excel Script Tools
 
-Excel Script Tools is a Microsoft Office VSTO add-in that helps prepare and export SQL, DQL, Markdown, HTML, XML, and text scripts from Excel workbooks.
+**Current build:** 5.0.0.0  
+**Release date:** 7 December 2026
+
+Excel Script Tools is a Microsoft Office VSTO add-in that prepares SQL, DQL, Markdown, HTML, XML, code, and DAX scripts from Excel workbooks.
 
 ## Features
 
 - Clean worksheet data and format date/time columns
-- Build T-SQL, PL/SQL, DQL, Markdown, HTML, and XML scripts
+- Build T-SQL, PL/SQL, DQL, Markdown, HTML, XML, code, and DAX Data Table scripts
 - Generate table and worksheet lists
 - Create scripts from Excel tables or selected ranges
 - Maintain local lists for table aliases and date/time formats
+- Create DAX `DATATABLE` expressions with inferred DAX column types
 - Export script text and graph settings
 
 ## Prerequisites
@@ -22,7 +26,7 @@ Install or have access to the following:
 - Microsoft Visual Studio 2010 Tools for Office Runtime
 - .NET Framework 4.8
 
-The solution targets Excel/Office 15.0 VSTO APIs. NuGet PackageReference dependencies are restored by Visual Studio.
+The solution targets Excel/Office 15.0 VSTO APIs. Restore dependencies from `packages.config` through Visual Studio or NuGet before building.
 
 ## Building
 
@@ -43,6 +47,10 @@ The main project file is `ExcelScriptTools.csproj`. The debug output is written 
 5. Use the Script Help ribbon to run the available commands.
 
 Debug startup uses the add-in's generated VSTO manifest and requires the Visual Studio Tools for Office runtime and a valid Office development environment.
+
+### DAX DATATABLE
+
+Select a cell in an Excel table and run DAX DATATABLE to add or refresh the `DAX DATATABLE SCRIPT` formula column and display the complete expression in the script pane. The generated script starts with a `//` comment header. The configured table alias names the DAX table. Hidden columns and rows are excluded from the output; column types are inferred from all data rows as STRING, INTEGER, DOUBLE, BOOLEAN, or DATETIME. Date-only cell formats produce `dt"YYYY-MM-DD"`; formats displaying time produce `dt"YYYY-MM-DDThh:mm:ss"` with whole-second precision. These literals require a DAX engine that supports datetime literals. Empty cells and the configured null text become `BLANK()`, and empty columns default to STRING. Columns with incompatible value types or Excel errors must be corrected before generating the script. Run the command again after changing data, date formats, filtering rows, or changing column visibility to refresh the formulas, script pane, and inferred types.
 
 ## Configuration
 

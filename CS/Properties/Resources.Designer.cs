@@ -141,16 +141,6 @@ namespace ScriptHelp.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap download {
-            get {
-                object obj = ResourceManager.GetObject("download", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
         internal static System.Drawing.Icon ExcelAddin {
@@ -166,16 +156,6 @@ namespace ScriptHelp.Properties {
         internal static System.Drawing.Bitmap Play {
             get {
                 object obj = ResourceManager.GetObject("Play", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap problem_steps_recorder {
-            get {
-                object obj = ResourceManager.GetObject("problem_steps_recorder", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -203,9 +183,9 @@ namespace ScriptHelp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap SaveVersion {
+        internal static System.Drawing.Bitmap ScriptTypeCode {
             get {
-                object obj = ResourceManager.GetObject("SaveVersion", resourceCulture);
+                object obj = ResourceManager.GetObject("ScriptTypeCode", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -216,26 +196,6 @@ namespace ScriptHelp.Properties {
         internal static System.Drawing.Bitmap ScriptTypeDql {
             get {
                 object obj = ResourceManager.GetObject("ScriptTypeDql", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap ScriptTypeMarkdown {
-            get {
-                object obj = ResourceManager.GetObject("ScriptTypeMarkdown", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap ScriptTypeMarkup {
-            get {
-                object obj = ResourceManager.GetObject("ScriptTypeMarkup", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -256,16 +216,6 @@ namespace ScriptHelp.Properties {
         internal static System.Drawing.Bitmap ScriptTypeTSql {
             get {
                 object obj = ResourceManager.GetObject("ScriptTypeTSql", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap snipping_tool {
-            get {
-                object obj = ResourceManager.GetObject("snipping_tool", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

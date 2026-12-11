@@ -353,7 +353,6 @@
 						        getVisible="GetVisible"
 						        getScreentip="GetLabelText"
 						        supertip="This changes the query string to a Markdown table script (This is used for READ ME files in GitHub)."/>
-						<menuSeparator id="separator13"/>
 						<button id="btnScriptTypeHtmlTable"
 						        getImage="GetButtonImage"
 						        getLabel="GetLabelText"
@@ -368,6 +367,13 @@
 						        getVisible="GetVisible"
 						        getScreentip="GetLabelText"
 						        supertip="This changes the query string to a XML script."/>
+						<button id="btnScriptDaxDataTable"
+						        getImage="GetButtonImage"
+						        getLabel="GetLabelText"
+						        onAction="OnAction"
+						        getVisible="GetVisible"
+						        getScreentip="GetLabelText"
+						        supertip="This changes the query string to a DAX Data Table script."/>
 					</menu>
 				</group>
 				<group id="grpHelp"
@@ -452,12 +458,8 @@
 							          label="DQL"
 							          onAction="OnAction_Checkbox"
 							          getPressed="GetPressed"/>
-							<checkBox id="chkBackstageMarkdown"
-							          label="MARKDOWN"
-							          onAction="OnAction_Checkbox"
-							          getPressed="GetPressed"/>
-							<checkBox id="chkBackstageMarkup"
-							          label="MARKUP"
+							<checkBox id="chkBackstageCode"
+							          label="CODE"
 							          onAction="OnAction_Checkbox"
 							          getPressed="GetPressed"/>
 						</layoutContainer>
@@ -590,13 +592,17 @@
 				        getLabel="GetLabelText"
 				        onAction="OnAction"
 				        getVisible="GetVisible"/>
-				<menuSeparator id="separator23"/>
 				<button id="btn1ScriptTypeHtmlTable"
 				        getImage="GetButtonImage"
 				        getLabel="GetLabelText"
 				        onAction="OnAction"
 				        getVisible="GetVisible"/>
 				<button id="btn1ScriptTypeXmlValues"
+				        getImage="GetButtonImage"
+				        getLabel="GetLabelText"
+				        onAction="OnAction"
+				        getVisible="GetVisible"/>
+				<button id="btn1ScriptDaxDataTable"
 				        getImage="GetButtonImage"
 				        getLabel="GetLabelText"
 				        onAction="OnAction"

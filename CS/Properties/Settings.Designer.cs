@@ -239,24 +239,12 @@ namespace ScriptHelp.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool Visible_mnuScriptType_Markdown {
+        public bool Visible_mnuScriptType_Code {
             get {
-                return ((bool)(this["Visible_mnuScriptType_Markdown"]));
+                return ((bool)(this["Visible_mnuScriptType_Code"]));
             }
             set {
-                this["Visible_mnuScriptType_Markdown"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("True")]
-        public bool Visible_mnuScriptType_Markup {
-            get {
-                return ((bool)(this["Visible_mnuScriptType_Markup"]));
-            }
-            set {
-                this["Visible_mnuScriptType_Markup"] = value;
+                this["Visible_mnuScriptType_Code"] = value;
             }
         }
         

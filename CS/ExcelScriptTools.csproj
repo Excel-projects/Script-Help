@@ -251,6 +251,7 @@
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Content Include="Resources\ScriptTypeCode.png" />
     <EmbeddedResource Include="TaskPane\Script.resx">
       <DependentUpon>Script.cs</DependentUpon>
     </EmbeddedResource>
@@ -291,16 +292,9 @@
     <None Include="Resources\ScriptTypePlSql.png" />
     <None Include="Resources\Play.png" />
     <None Include="Resources\ScriptTypeGitHub.png" />
-    <None Include="Resources\ScriptTypeXML.png" />
     <None Include="Resources\Table.png" />
-    <None Include="Resources\Download.png" />
-    <None Include="Resources\problem_steps_recorder.png" />
-    <None Include="Resources\snipping_tool.png" />
     <None Include="Resources\SaveCode.png" />
-    <None Include="Resources\SaveVersion.png" />
     <None Include="Resources\camera.png" />
-    <None Include="Resources\ScriptTypeMarkdown.png" />
-    <None Include="Resources\ScriptTypeMarkup.png" />
     <None Include="Resources\Save.png" />
     <None Include="Resources\ScriptTypeDql.png" />
     <EmbeddedResource Include="Properties\Resources.resx">

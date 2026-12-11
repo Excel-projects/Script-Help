@@ -140,20 +140,13 @@ namespace ScriptHelp.Scripts
                         return Properties.Resources.ScriptTypePlSql;
                     case "btnScriptTypeMarkdownTable":
                     case "btn1ScriptTypeMarkdownTable":
-                        return Properties.Resources.ScriptTypeMarkdown;
                     case "btnScriptTypeHtmlTable":
                     case "btnScriptTypeXmlValues":
                     case "btn1ScriptTypeHtmlTable":
                     case "btn1ScriptTypeXmlValues":
-                        return Properties.Resources.ScriptTypeMarkup;
-                    case "btnProblemStepRecorder":
-                    case "btnProblemStepRecorder1":
-                        return Properties.Resources.problem_steps_recorder;
-                    case "btnSnippingTool":
-                    case "btnSnippingTool1":
-                        return Properties.Resources.snipping_tool;
-                    case "btnSaveVersion":
-                        return Properties.Resources.SaveVersion;
+                    case "btnScriptDaxDataTable":
+                    case "btn1ScriptDaxDataTable":
+                        return Properties.Resources.ScriptTypeCode;
                     case "btnSaveCode":
                         return Properties.Resources.SaveCode;
                     case "btnCamera":
@@ -282,6 +275,9 @@ namespace ScriptHelp.Scripts
                     case "btnScriptTypeXmlValues":
                     case "btn1ScriptTypeXmlValues":
                         return "XML Values";
+                    case "btnScriptDaxDataTable":
+                    case "btn1ScriptDaxDataTable":
+                        return "DAX Data Table";
                     default:
                         return string.Empty;
                 }
@@ -379,10 +375,8 @@ namespace ScriptHelp.Scripts
                         return Properties.Settings.Default.Visible_mnuScriptType_PLSQL;
                     case "chkBackstageDql":
                         return Properties.Settings.Default.Visible_mnuScriptType_DQL;
-                    case "chkBackstageMarkdown":
-                        return Properties.Settings.Default.Visible_mnuScriptType_Markdown;
-                    case "chkBackstageMarkup":
-                        return Properties.Settings.Default.Visible_mnuScriptType_Markup;
+                    case "chkBackstageCode":
+                        return Properties.Settings.Default.Visible_mnuScriptType_Code;
                     default:
                         return true;
                 }
@@ -449,12 +443,14 @@ namespace ScriptHelp.Scripts
                         return Properties.Settings.Default.Visible_mnuScriptType_DQL;
                     case "btnScriptTypeMarkdownTable":
                     case "btn1ScriptTypeMarkdownTable":
-                        return Properties.Settings.Default.Visible_mnuScriptType_Markdown;
+                        return Properties.Settings.Default.Visible_mnuScriptType_Code;
+                    case "btnScriptDaxDataTable":
+                    case "btn1ScriptDaxDataTable":
                     case "btnScriptTypeHtmlTable":
                     case "btnScriptTypeXmlValues":
                     case "btn1ScriptTypeHtmlTable":
                     case "btn1ScriptTypeXmlValues":
-                        return Properties.Settings.Default.Visible_mnuScriptType_Markup;
+                        return Properties.Settings.Default.Visible_mnuScriptType_Code;
                     default:
                         return false;
                 }
@@ -611,6 +607,10 @@ namespace ScriptHelp.Scripts
                     case "btnSheetVisibility":
                         OpenSheetVisibility();
                         break;
+                    case "btnScriptDaxDataTable":
+                    case "btn1ScriptDaxDataTable":
+                        Formula.DaxDataTable();
+                        break;
                 }
             }
             catch (Exception ex)
@@ -636,11 +636,8 @@ namespace ScriptHelp.Scripts
                     case "chkBackstageDql":
                         Properties.Settings.Default.Visible_mnuScriptType_DQL = pressed;
                         break;
-                    case "chkBackstageMarkdown":
-                        Properties.Settings.Default.Visible_mnuScriptType_Markdown = pressed;
-                        break;
-                    case "chkBackstageMarkup":
-                        Properties.Settings.Default.Visible_mnuScriptType_Markup = pressed;
+                    case "chkBackstageCode":
+                        Properties.Settings.Default.Visible_mnuScriptType_Code = pressed;
                         break;
                 }
 

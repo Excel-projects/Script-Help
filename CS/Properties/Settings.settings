@@ -56,10 +56,7 @@
     <Setting Name="Visible_mnuScriptType_PLSQL" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="Visible_mnuScriptType_Markdown" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">True</Value>
-    </Setting>
-    <Setting Name="Visible_mnuScriptType_Markup" Type="System.Boolean" Scope="User">
+    <Setting Name="Visible_mnuScriptType_Code" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="App_PathReadMe" Type="System.String" Scope="User">
