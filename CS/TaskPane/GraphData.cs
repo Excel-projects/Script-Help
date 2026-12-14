@@ -22,7 +22,7 @@ namespace ScriptHelp.TaskPane
 
 				foreach (DataRow row in Data.GetTable("GraphData").Rows)
 				{
-					int orderNbr = orderNbr = Convert.ToInt32(row["ORDR_NBR"].ToString());
+					int orderNbr = Convert.ToInt32(row["ORDR_NBR"].ToString());
 					orderNbr = orderNbr - 1;
 					System.Drawing.Color c = System.Drawing.ColorTranslator.FromHtml(row["COLOR_ID"].ToString());
 					this.Rpie.Series[0].Points[orderNbr].Color = c;
@@ -42,12 +42,17 @@ namespace ScriptHelp.TaskPane
 		{
 			try
 			{
+				int totalNbr = Data.GetTable("GraphData").Rows.Count;
+				if (totalNbr == 0)
+				{
+					return;
+				}
+
 				System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
 				this.btnStart.Enabled = false;
 				this.Rpie.Series[0].Points[MyRandomNumber]["Exploded"] = "False";
 				Random random = new Random();
-				int totalNbr = Data.GetTable("GraphData").Rows.Count;
-				MyRandomNumber = random.Next(1, totalNbr);
+				MyRandomNumber = random.Next(totalNbr);
 				for (int i = 0; i < MyRandomNumber + 100; i++)
 				{
 					this.Rpie.Series[0]["PieStartAngle"] = i.ToString();
@@ -65,7 +70,10 @@ namespace ScriptHelp.TaskPane
 			{
 				this.btnStart.Enabled = true;
 				System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.Default;
-				this.Rpie.Series[0].Points[MyRandomNumber]["Exploded"] = "True";
+				if (MyRandomNumber >= 0 && MyRandomNumber < this.Rpie.Series[0].Points.Count)
+				{
+					this.Rpie.Series[0].Points[MyRandomNumber]["Exploded"] = "True";
+				}
 
 			}
 
