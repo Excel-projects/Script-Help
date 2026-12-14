@@ -308,7 +308,6 @@
       <DependentUpon>TableData.cs</DependentUpon>
     </EmbeddedResource>
     <None Include=".editorconfig" />
-    <None Include="AnthonyDuguid.pfx" />
     <Content Include=".gitignore" />
     <Content Include="App_Data\DateFormat.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
