@@ -147,5 +147,5 @@ namespace ScriptHelp.TaskPane
 
 		}
 
-    }
+	}
 }
