@@ -715,8 +715,10 @@ namespace ScriptHelp.Scripts
         public void CleanData()
         {
             Excel.ListObject tbl = null;
-            Excel.Range cell = null;
+            Excel.Range activeCell = null;
             Excel.Range usedRange = null;
+            Excel.Range cells = null;
+            Excel.WorksheetFunction worksheetFunction = null;
             try
             {
                 if (ErrorHandler.IsAvailable(true) == false)
@@ -724,45 +726,63 @@ namespace ScriptHelp.Scripts
                     return;
                 }
                 ErrorHandler.CreateLogRecord();
-                tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                cell = default(Excel.Range);
+                activeCell = Globals.ThisAddIn.Application.ActiveCell;
+                tbl = activeCell.ListObject;
                 string c = string.Empty;
                 string cc = string.Empty;
                 int cnt = 0;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
                 usedRange = tbl.Range;
-                Excel.WorksheetFunction worksheetFunction = Globals.ThisAddIn.Application.WorksheetFunction;
-                Excel.Range cells = usedRange.Cells;
-                int n = tbl.ListColumns.Count;
-                int m = tbl.ListRows.Count;
+                worksheetFunction = Globals.ThisAddIn.Application.WorksheetFunction;
+                cells = usedRange.Cells;
+                Excel.ListColumns listColumns = tbl.ListColumns;
+                int n;
+                try { n = listColumns.Count; }
+                finally { Marshal.ReleaseComObject(listColumns); }
+                Excel.ListRows listRows = tbl.ListRows;
+                int m;
+                try { m = listRows.Count; }
+                finally { Marshal.ReleaseComObject(listRows); }
                 for (int i = 0; i <= m; i++) // by row
                 {
                     for (int j = 1; j <= n; j++) // by column
                     {
-                        cell = cells[i + 1, j];
-                        object value = cell.Value2;
-                        if (value != null)
+                        Excel.Range cell = null;
+                        Excel.Interior cellInterior = null;
+                        try
                         {
-                            c = value.ToString();  // can't convert null to string
-                            if (worksheetFunction.IsText(c))
+                            cell = cells[i + 1, j];
+                            object value = cell.Value2;
+                            if (value != null)
                             {
-                                cc = worksheetFunction.Clean(c.Trim());
-                                if ((cc != c))
+                                c = value.ToString();  // can't convert null to string
+                                if (worksheetFunction.IsText(c))
                                 {
-                                    if (Convert.ToBoolean(cell.HasFormula) == false)
+                                    cc = worksheetFunction.Clean(c.Trim());
+                                    if ((cc != c))
                                     {
-                                        cell.Value = cc;
-                                        cell.Interior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
-                                        cnt = cnt + 1;
+                                        if (Convert.ToBoolean(cell.HasFormula) == false)
+                                        {
+                                            cell.Value = cc;
+                                            cellInterior = cell.Interior;
+                                            cellInterior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
+                                            cnt = cnt + 1;
+                                        }
+                                    }
+                                    string qt = Properties.Settings.Default.Table_ColumnScriptQuote;
+                                    if (cell.PrefixCharacter == qt)  // show the leading apostrophe in the cell by doubling the value.
+                                    {
+                                        cell.Value = qt + qt + cell.Value;
+                                        if (cellInterior == null) { cellInterior = cell.Interior; }
+                                        cellInterior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
                                     }
                                 }
-                                string qt = Properties.Settings.Default.Table_ColumnScriptQuote;
-                                if (cell.PrefixCharacter == qt)  // show the leading apostrophe in the cell by doubling the value.
-                                {
-                                    cell.Value = qt + qt + cell.Value;
-                                    cell.Interior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
-                                }
                             }
+                        }
+                        finally
+                        {
+                            if (cellInterior != null) { Marshal.ReleaseComObject(cellInterior); }
+                            if (cell != null) { Marshal.ReleaseComObject(cell); }
                         }
                     }
                 }
@@ -775,20 +795,20 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (cell != null)
-                    Marshal.ReleaseComObject(cell);
-                if (usedRange != null)
-                    Marshal.ReleaseComObject(usedRange);
+                if (worksheetFunction != null) { Marshal.ReleaseComObject(worksheetFunction); }
+                if (cells != null) { Marshal.ReleaseComObject(cells); }
+                if (usedRange != null) { Marshal.ReleaseComObject(usedRange); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
+                if (activeCell != null) { Marshal.ReleaseComObject(activeCell); }
             }
         }
 
         public void ZeroStringToNull()
         {
             Excel.ListObject tbl = null;
-            Excel.Range cell = null;
+            Excel.Range activeCell = null;
             Excel.Range usedRange = null;
+            Excel.Range cells = null;
             try
             {
                 if (ErrorHandler.IsAvailable(true) == false)
@@ -796,24 +816,41 @@ namespace ScriptHelp.Scripts
                     return;
                 }
                 ErrorHandler.CreateLogRecord();
-                tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                cell = default(Excel.Range);
+                activeCell = Globals.ThisAddIn.Application.ActiveCell;
+                tbl = activeCell.ListObject;
                 int cnt = 0;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
                 usedRange = tbl.Range;
-                Excel.Range cells = usedRange.Cells;
-                int n = tbl.ListColumns.Count;
-                int m = tbl.ListRows.Count;
+                cells = usedRange.Cells;
+                Excel.ListColumns listColumns = tbl.ListColumns;
+                int n;
+                try { n = listColumns.Count; }
+                finally { Marshal.ReleaseComObject(listColumns); }
+                Excel.ListRows listRows = tbl.ListRows;
+                int m;
+                try { m = listRows.Count; }
+                finally { Marshal.ReleaseComObject(listRows); }
                 for (int i = 0; i <= m; i++) // by row
                 {
                     for (int j = 1; j <= n; j++) // by column
                     {
-                        cell = cells[i + 1, j];
-                        if (cell.Value2 == null)
+                        Excel.Range cell = null;
+                        Excel.Interior cellInterior = null;
+                        try
                         {
-                            cell.Value = Properties.Settings.Default.Table_ColumnScriptNull;
-                            cell.Interior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
-                            cnt = cnt + 1;
+                            cell = cells[i + 1, j];
+                            if (cell.Value2 == null)
+                            {
+                                cell.Value = Properties.Settings.Default.Table_ColumnScriptNull;
+                                cellInterior = cell.Interior;
+                                cellInterior.Color = Properties.Settings.Default.Table_ColumnCleanedColour;
+                                cnt = cnt + 1;
+                            }
+                        }
+                        finally
+                        {
+                            if (cellInterior != null) { Marshal.ReleaseComObject(cellInterior); }
+                            if (cell != null) { Marshal.ReleaseComObject(cell); }
                         }
                     }
                 }
@@ -826,19 +863,17 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (cell != null)
-                    Marshal.ReleaseComObject(cell);
-                if (usedRange != null)
-                    Marshal.ReleaseComObject(usedRange);
+                if (cells != null) { Marshal.ReleaseComObject(cells); }
+                if (usedRange != null) { Marshal.ReleaseComObject(usedRange); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
+                if (activeCell != null) { Marshal.ReleaseComObject(activeCell); }
             }
         }
 
         public void FormatDateColumns()
         {
             Excel.ListObject tbl = null;
-            Excel.Range cell = null;
+            Excel.ListColumns columns = null;
             Excel.Range cellCurrent = null;
             try
             {
@@ -848,17 +883,28 @@ namespace ScriptHelp.Scripts
                 }
                 ErrorHandler.CreateLogRecord();
                 tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                cell = default(Excel.Range);
                 cellCurrent = Globals.ThisAddIn.Application.ActiveCell;
                 int columnIndex = cellCurrent.Column;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
-                foreach (Excel.ListColumn col in tbl.ListColumns)
+                columns = tbl.ListColumns;
+                for (int index = 1; index <= columns.Count; index++)
                 {
-                    cell = FirstNotNullCellInColumn(col.DataBodyRange);
-                    if (((col.Index == columnIndex)))
+                    Excel.ListColumn column = null;
+                    Excel.Range dataBodyRange = null;
+                    try
                     {
-                        col.DataBodyRange.NumberFormat = Properties.Settings.Default.Table_ColumnFormatDate;
-                        col.DataBodyRange.HorizontalAlignment = Excel.Constants.xlCenter;
+                        column = columns[index];
+                        if (column.Index == columnIndex)
+                        {
+                            dataBodyRange = column.DataBodyRange;
+                            dataBodyRange.NumberFormat = Properties.Settings.Default.Table_ColumnFormatDate;
+                            dataBodyRange.HorizontalAlignment = Excel.Constants.xlCenter;
+                        }
+                    }
+                    finally
+                    {
+                        if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
+                        if (column != null) { Marshal.ReleaseComObject(column); }
                     }
                 }
             }
@@ -873,17 +919,16 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (cell != null)
-                    Marshal.ReleaseComObject(cell);
+                if (cellCurrent != null) { Marshal.ReleaseComObject(cellCurrent); }
+                if (columns != null) { Marshal.ReleaseComObject(columns); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
             }
         }
 
         public void FormatDateColumnsAll()
         {
             Excel.ListObject tbl = null;
-            Excel.Range cell = null;
+            Excel.ListColumns columns = null;
 
             try
             {
@@ -893,19 +938,30 @@ namespace ScriptHelp.Scripts
                 }
                 ErrorHandler.CreateLogRecord();
                 tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                cell = default(Excel.Range);
-
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
-                foreach (Excel.ListColumn col in tbl.ListColumns)
+                columns = tbl.ListColumns;
+                for (int index = 1; index <= columns.Count; index++)
                 {
-                    cell = FirstNotNullCellInColumn(col.DataBodyRange);
-                    if (((cell != null)))
+                    Excel.ListColumn column = null;
+                    Excel.Range cell = null;
+                    Excel.Range dataBodyRange = null;
+                    try
                     {
-                        if (cell.NumberFormat.ToString() == Properties.Settings.Default.Table_ColumnFormatDatePaste | ErrorHandler.IsDate(cell.Value))
+                        column = columns[index];
+                        dataBodyRange = column.DataBodyRange;
+                        cell = FirstNotNullCellInColumn(dataBodyRange);
+                        if (cell != null &&
+                            (cell.NumberFormat.ToString() == Properties.Settings.Default.Table_ColumnFormatDatePaste | ErrorHandler.IsDate(cell.Value)))
                         {
-                            col.DataBodyRange.NumberFormat = Properties.Settings.Default.Table_ColumnFormatDate;
-                            col.DataBodyRange.HorizontalAlignment = Excel.Constants.xlCenter;
+                            dataBodyRange.NumberFormat = Properties.Settings.Default.Table_ColumnFormatDate;
+                            dataBodyRange.HorizontalAlignment = Excel.Constants.xlCenter;
                         }
+                    }
+                    finally
+                    {
+                        if (cell != null) { Marshal.ReleaseComObject(cell); }
+                        if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
+                        if (column != null) { Marshal.ReleaseComObject(column); }
                     }
                 }
             }
@@ -920,17 +976,15 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (cell != null)
-                    Marshal.ReleaseComObject(cell);
+                if (columns != null) { Marshal.ReleaseComObject(columns); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
             }
         }
 
         public void FormatTimeColumns()
         {
             Excel.ListObject tbl = null;
-            Excel.Range cell = null;
+            Excel.ListColumns columns = null;
             Excel.Range cellCurrent = null;
             try
             {
@@ -940,17 +994,28 @@ namespace ScriptHelp.Scripts
                 }
                 ErrorHandler.CreateLogRecord();
                 tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                cell = default(Excel.Range);
                 cellCurrent = Globals.ThisAddIn.Application.ActiveCell;
                 int columnIndex = cellCurrent.Column;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
-                foreach (Excel.ListColumn col in tbl.ListColumns)
+                columns = tbl.ListColumns;
+                for (int index = 1; index <= columns.Count; index++)
                 {
-                    cell = FirstNotNullCellInColumn(col.DataBodyRange);
-                    if (((col.Index == columnIndex)))
+                    Excel.ListColumn column = null;
+                    Excel.Range dataBodyRange = null;
+                    try
                     {
-                        col.DataBodyRange.NumberFormat = Properties.Settings.Default.Table_ColumnFormatTime;
-                        col.DataBodyRange.HorizontalAlignment = Excel.Constants.xlCenter;
+                        column = columns[index];
+                        if (column.Index == columnIndex)
+                        {
+                            dataBodyRange = column.DataBodyRange;
+                            dataBodyRange.NumberFormat = Properties.Settings.Default.Table_ColumnFormatTime;
+                            dataBodyRange.HorizontalAlignment = Excel.Constants.xlCenter;
+                        }
+                    }
+                    finally
+                    {
+                        if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
+                        if (column != null) { Marshal.ReleaseComObject(column); }
                     }
                 }
             }
@@ -965,10 +1030,9 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (cell != null)
-                    Marshal.ReleaseComObject(cell);
+                if (cellCurrent != null) { Marshal.ReleaseComObject(cellCurrent); }
+                if (columns != null) { Marshal.ReleaseComObject(columns); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
             }
         }
 
@@ -1012,7 +1076,14 @@ namespace ScriptHelp.Scripts
         public void ClearInteriorColor()
         {
             Excel.ListObject tbl = null;
+            Excel.Range activeCell = null;
             Excel.Range rng = null;
+            Excel.Range dataBodyRange = null;
+            Excel.Interior dataBodyInterior = null;
+            Excel.Font dataBodyFont = null;
+            Excel.Range columns = null;
+            Excel.Range entireColumns = null;
+            Excel.Range cells = null;
             try
             {
                 if (ErrorHandler.IsAvailable(true) == false)
@@ -1020,23 +1091,41 @@ namespace ScriptHelp.Scripts
                     return;
                 }
                 ErrorHandler.CreateLogRecord();
-                tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
+                activeCell = Globals.ThisAddIn.Application.ActiveCell;
+                tbl = activeCell.ListObject;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
-                Excel.Range dataBodyRange = tbl.DataBodyRange;
-                dataBodyRange.Interior.ColorIndex = Excel.Constants.xlNone;
-                dataBodyRange.Font.ColorIndex = Excel.Constants.xlAutomatic;
+                dataBodyRange = tbl.DataBodyRange;
+                dataBodyInterior = dataBodyRange.Interior;
+                dataBodyInterior.ColorIndex = Excel.Constants.xlNone;
+                dataBodyFont = dataBodyRange.Font;
+                dataBodyFont.ColorIndex = Excel.Constants.xlAutomatic;
                 rng = tbl.Range;
-                Excel.Range columns = rng.Columns;
-                Excel.Range entireColumns = columns.EntireColumn;
+                columns = rng.Columns;
+                entireColumns = columns.EntireColumn;
+                cells = rng.Cells;
                 int columnCount = columns.Count;
                 for (int i = 1; i <= columnCount; i++)
                 {
-                    if (entireColumns[i].Hidden == false)
+                    Excel.Range entireColumn = null;
+                    Excel.Range header = null;
+                    Excel.Interior headerInterior = null;
+                    try
                     {
-                        Excel.Range header = rng.Cells[1, i];
-                        header.Interior.ColorIndex = Excel.Constants.xlNone;
-                        header.HorizontalAlignment = Excel.Constants.xlCenter;
-                        header.VerticalAlignment = Excel.Constants.xlCenter;
+                        entireColumn = entireColumns[i];
+                        if (entireColumn.Hidden == false)
+                        {
+                            header = cells[1, i];
+                            headerInterior = header.Interior;
+                            headerInterior.ColorIndex = Excel.Constants.xlNone;
+                            header.HorizontalAlignment = Excel.Constants.xlCenter;
+                            header.VerticalAlignment = Excel.Constants.xlCenter;
+                        }
+                    }
+                    finally
+                    {
+                        if (headerInterior != null) { Marshal.ReleaseComObject(headerInterior); }
+                        if (header != null) { Marshal.ReleaseComObject(header); }
+                        if (entireColumn != null) { Marshal.ReleaseComObject(entireColumn); }
                     }
                 }
             }
@@ -1051,17 +1140,26 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (rng != null)
-                    Marshal.ReleaseComObject(rng);
+                if (cells != null) { Marshal.ReleaseComObject(cells); }
+                if (entireColumns != null) { Marshal.ReleaseComObject(entireColumns); }
+                if (columns != null) { Marshal.ReleaseComObject(columns); }
+                if (dataBodyFont != null) { Marshal.ReleaseComObject(dataBodyFont); }
+                if (dataBodyInterior != null) { Marshal.ReleaseComObject(dataBodyInterior); }
+                if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
+                if (rng != null) { Marshal.ReleaseComObject(rng); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
+                if (activeCell != null) { Marshal.ReleaseComObject(activeCell); }
             }
         }
 
         public void SeparateValues()
         {
             Excel.ListObject tbl = null;
-            Excel.Range cell = null;
+            Excel.ListRows listRows = null;
+            Excel.Range activeCell = null;
+            Excel.Range tableRange = null;
+            Excel.Range tableRows = null;
+            Excel.Range tableCells = null;
             try
             {
                 if (ErrorHandler.IsAvailable(true) == false)
@@ -1069,39 +1167,91 @@ namespace ScriptHelp.Scripts
                     return;
                 }
                 ErrorHandler.CreateLogRecord();
-                tbl = Globals.ThisAddIn.Application.ActiveCell.ListObject;
-                cell = Globals.ThisAddIn.Application.ActiveCell;
+                activeCell = Globals.ThisAddIn.Application.ActiveCell;
+                tbl = activeCell.ListObject;
                 Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
-                int m = tbl.ListRows.Count;
+                listRows = tbl.ListRows;
+                int m = listRows.Count;
                 int a = m;
-                int columnIndex = cell.Column;
-                Excel.Range tableRange = tbl.Range;
+                int columnIndex = activeCell.Column;
+                tableRange = tbl.Range;
+                tableRows = tableRange.Rows;
+                tableCells = tableRange.Cells;
 
                 for (int i = 1; i <= m + 1; i++) // by row
                 {
-                    Excel.Range currentCell = tableRange.Cells[i, columnIndex];
-                    object value = currentCell.Value2;
-                    if (value != null)
+                    Excel.Range currentCell = null;
+                    try
                     {
-                        string cellValue = value.ToString();
-                        string[] metadata = cellValue.Split(Properties.Settings.Default.Table_ColumnSeparateValuesDelimiter);
-                        int countValues = metadata.Length - 1;
-                        if (countValues > 0)
+                        currentCell = tableCells[i, columnIndex];
+                        object value = currentCell.Value2;
+                        Marshal.ReleaseComObject(currentCell);
+                        currentCell = null;
+                        if (value != null)
                         {
-                            //if the column value has multiple values then create a new row per value
-                            for (int j = 1; j <= countValues; j++) // by value 
+                            string cellValue = value.ToString();
+                            string[] metadata = cellValue.Split(Properties.Settings.Default.Table_ColumnSeparateValuesDelimiter);
+                            int countValues = metadata.Length - 1;
+                            if (countValues > 0)
                             {
-                                tbl.ListRows.Add(i);
-                                tableRange = tbl.Range;
-                                tableRange.Rows[i + 1].Value = tableRange.Rows[i].Value;
-                                tableRange.Cells[i + 1, columnIndex].Value2 = metadata[j - 1].Trim();  // get the next value in the string
+                                //if the column value has multiple values then create a new row per value
+                                for (int j = 1; j <= countValues; j++) // by value
+                                {
+                                    Excel.ListRow insertedRow = null;
+                                    try
+                                    {
+                                        insertedRow = listRows.Add(i);
+                                    }
+                                    finally
+                                    {
+                                        if (insertedRow != null) { Marshal.ReleaseComObject(insertedRow); }
+                                    }
+
+                                    Marshal.ReleaseComObject(tableCells);
+                                    tableCells = null;
+                                    Marshal.ReleaseComObject(tableRows);
+                                    tableRows = null;
+                                    Marshal.ReleaseComObject(tableRange);
+                                    tableRange = tbl.Range;
+                                    tableRows = tableRange.Rows;
+                                    tableCells = tableRange.Cells;
+                                    Excel.Range sourceRow = null;
+                                    Excel.Range destinationRow = null;
+                                    Excel.Range destinationCell = null;
+                                    try
+                                    {
+                                        sourceRow = tableRows[i];
+                                        destinationRow = tableRows[i + 1];
+                                        destinationRow.Value = sourceRow.Value;
+                                        destinationCell = tableCells[i + 1, columnIndex];
+                                        destinationCell.Value2 = metadata[j - 1].Trim();  // get the next value in the string
+                                    }
+                                    finally
+                                    {
+                                        if (destinationCell != null) { Marshal.ReleaseComObject(destinationCell); }
+                                        if (destinationRow != null) { Marshal.ReleaseComObject(destinationRow); }
+                                        if (sourceRow != null) { Marshal.ReleaseComObject(sourceRow); }
+                                    }
+                                }
+                                Excel.Range firstCell = null;
+                                try
+                                {
+                                    firstCell = tableCells[i, columnIndex];
+                                    firstCell.Value2 = metadata[countValues].Trim(); // reset the first row value
+                                }
+                                finally
+                                {
+                                    if (firstCell != null) { Marshal.ReleaseComObject(firstCell); }
+                                }
+                                m += countValues; //reset the total rows
+                                i += countValues; //reset the current row
                             }
-                            tableRange.Cells[i, columnIndex].Value2 = metadata[countValues].Trim(); // reset the first row value
-                            m += countValues; //reset the total rows
-                            i += countValues; //reset the current row
                         }
                     }
-
+                    finally
+                    {
+                        if (currentCell != null) { Marshal.ReleaseComObject(currentCell); }
+                    }
                 }
                 MessageBox.Show("The number of row(s) added is " + (m - a).ToString(), "Finished Separating Values", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -1112,10 +1262,12 @@ namespace ScriptHelp.Scripts
             finally
             {
                 Cursor.Current = System.Windows.Forms.Cursors.Arrow;
-                if (tbl != null)
-                    Marshal.ReleaseComObject(tbl);
-                if (cell != null)
-                    Marshal.ReleaseComObject(cell);
+                if (tableCells != null) { Marshal.ReleaseComObject(tableCells); }
+                if (tableRows != null) { Marshal.ReleaseComObject(tableRows); }
+                if (tableRange != null) { Marshal.ReleaseComObject(tableRange); }
+                if (listRows != null) { Marshal.ReleaseComObject(listRows); }
+                if (tbl != null) { Marshal.ReleaseComObject(tbl); }
+                if (activeCell != null) { Marshal.ReleaseComObject(activeCell); }
             }
         }
 
@@ -1418,6 +1570,9 @@ namespace ScriptHelp.Scripts
     {
         public static string ConcatenateColumnNames(Excel.Range range, string tableAliasName = "", string prefixChar = "", string suffixChar = "", string selectionChar = ", ")
         {
+            Excel.Range columns = null;
+            Excel.Range entireColumns = null;
+            Excel.Range cells = null;
             try
             {
                 System.Text.StringBuilder columnNames = new System.Text.StringBuilder();
@@ -1425,15 +1580,28 @@ namespace ScriptHelp.Scripts
                 {
                     tableAliasName += ".";
                 }
-                Excel.Range columns = range.Columns;
-                Excel.Range entireColumns = columns.EntireColumn;
+                columns = range.Columns;
+                entireColumns = columns.EntireColumn;
+                cells = range.Cells;
                 int columnCount = columns.Count;
                 for (int i = 1; i <= columnCount - 1; i++)
                 {
-                    if (entireColumns[i].Hidden == false)
+                    Excel.Range entireColumn = null;
+                    Excel.Range headerCell = null;
+                    try
                     {
-                        columnNames.Append(selectionChar).Append(tableAliasName).Append(prefixChar)
-                            .Append(((Excel.Range)range.Cells[1, i]).Value2).Append(suffixChar);
+                        entireColumn = entireColumns[i];
+                        if (entireColumn.Hidden == false)
+                        {
+                            headerCell = cells[1, i];
+                            columnNames.Append(selectionChar).Append(tableAliasName).Append(prefixChar)
+                                .Append(headerCell.Value2).Append(suffixChar);
+                        }
+                    }
+                    finally
+                    {
+                        if (headerCell != null) { Marshal.ReleaseComObject(headerCell); }
+                        if (entireColumn != null) { Marshal.ReleaseComObject(entireColumn); }
                     }
                 }
                 string result = columnNames.ToString();
@@ -1447,26 +1615,48 @@ namespace ScriptHelp.Scripts
             {
                 return string.Empty;
             }
+            finally
+            {
+                if (cells != null) { Marshal.ReleaseComObject(cells); }
+                if (entireColumns != null) { Marshal.ReleaseComObject(entireColumns); }
+                if (columns != null) { Marshal.ReleaseComObject(columns); }
+            }
         }
 
         public static string ConcatenateColumnNamesJoin(Excel.Range range, string tableAliasNameTarget, string tableAliasNameSource, string joinPrefix)
         {
+            Excel.Range columns = null;
+            Excel.Range entireColumns = null;
+            Excel.Range cells = null;
             try
             {
                 System.Text.StringBuilder columnNames = new System.Text.StringBuilder();
-                Excel.Range columns = range.Columns;
-                Excel.Range entireColumns = columns.EntireColumn;
+                columns = range.Columns;
+                entireColumns = columns.EntireColumn;
+                cells = range.Cells;
                 int columnCount = columns.Count;
                 for (int i = 1; i <= columnCount - 1; i++)
                 {
-                    if (entireColumns[i].Hidden == false)
+                    Excel.Range entireColumn = null;
+                    Excel.Range headerCell = null;
+                    try
                     {
-                        object columnName = ((Excel.Range)range.Cells[1, i]).Value2;
-                        columnNames.Append(joinPrefix).Append(tableAliasNameTarget).Append(".[")
-                            .Append(columnName).Append("] = ")
-                            .Append(tableAliasNameSource).Append(".[")
-                            .Append(columnName).Append("]")
-                            .Append(Environment.NewLine);
+                        entireColumn = entireColumns[i];
+                        if (entireColumn.Hidden == false)
+                        {
+                            headerCell = cells[1, i];
+                            object columnName = headerCell.Value2;
+                            columnNames.Append(joinPrefix).Append(tableAliasNameTarget).Append(".[")
+                                .Append(columnName).Append("] = ")
+                                .Append(tableAliasNameSource).Append(".[")
+                                .Append(columnName).Append("]")
+                                .Append(Environment.NewLine);
+                        }
+                    }
+                    finally
+                    {
+                        if (headerCell != null) { Marshal.ReleaseComObject(headerCell); }
+                        if (entireColumn != null) { Marshal.ReleaseComObject(entireColumn); }
                     }
                 }
                 string result = columnNames.ToString();
@@ -1480,26 +1670,48 @@ namespace ScriptHelp.Scripts
             {
                 return string.Empty;
             }
+            finally
+            {
+                if (cells != null) { Marshal.ReleaseComObject(cells); }
+                if (entireColumns != null) { Marshal.ReleaseComObject(entireColumns); }
+                if (columns != null) { Marshal.ReleaseComObject(columns); }
+            }
         }
 
         public static Excel.Range FirstNotNullCellInColumn(Excel.Range range)
         {
+            Excel.Range rows = null;
             try
             {
                 if (range == null)
                 {
                     return null;
                 }
-                foreach (Excel.Range row in range.Rows)
+
+                rows = range.Rows;
+                for (int index = 1; index <= rows.Count; index++)
                 {
-                    Excel.Range cell = row.Cells[1, 1];
-                    if (cell.Value != null)
+                    Excel.Range row = null;
+                    Excel.Range rowCells = null;
+                    Excel.Range cell = null;
+                    try
                     {
-                        string cellValue = cell.Value2.ToString();
-                        if (String.Compare(cellValue, Properties.Settings.Default.Table_ColumnScriptNull, true) != 0)
+                        row = rows[index];
+                        rowCells = row.Cells;
+                        cell = rowCells[1, 1];
+                        object value = cell.Value2;
+                        if (value != null && String.Compare(Convert.ToString(value), Properties.Settings.Default.Table_ColumnScriptNull, true) != 0)
                         {
-                            return cell;
+                            Excel.Range result = cell;
+                            cell = null;
+                            return result;
                         }
+                    }
+                    finally
+                    {
+                        if (cell != null) { Marshal.ReleaseComObject(cell); }
+                        if (rowCells != null) { Marshal.ReleaseComObject(rowCells); }
+                        if (row != null) { Marshal.ReleaseComObject(row); }
                     }
                 }
                 return null;
@@ -1509,6 +1721,10 @@ namespace ScriptHelp.Scripts
                 ErrorHandler.DisplayMessage(ex);
                 return null;
             }
+            finally
+            {
+                if (rows != null) { Marshal.ReleaseComObject(rows); }
+            }
         }
     }
 
@@ -1516,10 +1732,13 @@ namespace ScriptHelp.Scripts
     {
         public static string ApplyTextQuotes(Excel.ListColumn column)
         {
-            Excel.Range cell = ExcelRangeParser.FirstNotNullCellInColumn(column.DataBodyRange);
-            string timeFormat = Properties.Settings.Default.Table_ColumnFormatTime;
+            Excel.Range dataBodyRange = null;
+            Excel.Range cell = null;
             try
             {
+                dataBodyRange = column.DataBodyRange;
+                cell = ExcelRangeParser.FirstNotNullCellInColumn(dataBodyRange);
+                string timeFormat = Properties.Settings.Default.Table_ColumnFormatTime;
                 if (GetSqlDataType(column) != Properties.Settings.Default.Column_TypeNumeric)
                 {
                     return Properties.Settings.Default.Table_ColumnScriptQuote;
@@ -1535,6 +1754,11 @@ namespace ScriptHelp.Scripts
                 ErrorHandler.DisplayMessage(ex);
                 return string.Empty;
             }
+            finally
+            {
+                if (cell != null) { Marshal.ReleaseComObject(cell); }
+                if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
+            }
         }
 
         public static string FormatCellText(string columnName, string format)
@@ -1549,6 +1773,7 @@ namespace ScriptHelp.Scripts
 
         public static string GetColumnFormat(Excel.ListColumn column)
         {
+            Excel.Range dataBodyRange = null;
             try
             {
                 string format = string.Empty;
@@ -1558,9 +1783,10 @@ namespace ScriptHelp.Scripts
                         format = Properties.Settings.Default.Table_ColumnFormatDate;
                         break;
                     case 1:
-                        if (column.DataBodyRange.NumberFormat != null)
+                        dataBodyRange = column.DataBodyRange;
+                        if (dataBodyRange.NumberFormat != null)
                         {
-                            string numberFormat = column.DataBodyRange.NumberFormat.ToString();
+                            string numberFormat = dataBodyRange.NumberFormat.ToString();
                             if (numberFormat != "General")
                             {
                                 format = numberFormat;
@@ -1575,26 +1801,36 @@ namespace ScriptHelp.Scripts
                 ErrorHandler.DisplayMessage(ex);
                 return string.Empty;
             }
+            finally
+            {
+                if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
+            }
         }
 
         public static int GetSqlDataType(Excel.ListColumn column)
         {
+            Excel.Range dataBodyRange = null;
+            Excel.Range cell = null;
+            Excel.WorksheetFunction worksheetFunction = null;
             try
             {
-                double notNullCount = Globals.ThisAddIn.Application.WorksheetFunction.CountIf(
-                    column.DataBodyRange, "<>" + Properties.Settings.Default.Table_ColumnScriptNull);
+                dataBodyRange = column.DataBodyRange;
+                worksheetFunction = Globals.ThisAddIn.Application.WorksheetFunction;
+                double notNullCount = worksheetFunction.CountIf(
+                    dataBodyRange, "<>" + Properties.Settings.Default.Table_ColumnScriptNull);
                 if (notNullCount == 0)
                 {
                     return Properties.Settings.Default.Column_TypeText;
                 }
-                double numberCount = Globals.ThisAddIn.Application.WorksheetFunction.Count(column.DataBodyRange);
+                double numberCount = worksheetFunction.Count(dataBodyRange);
                 if (numberCount == 0 || numberCount != notNullCount)
                 {
                     return Properties.Settings.Default.Column_TypeText;
                 }
                 bool usesDateFormat = Properties.Settings.Default.Table_ColumnFormatDate.Equals(
-                    column.DataBodyRange.NumberFormat.ToString(), StringComparison.OrdinalIgnoreCase);
-                if (ErrorHandler.IsDate(ExcelRangeParser.FirstNotNullCellInColumn(column.DataBodyRange)) || usesDateFormat)
+                    dataBodyRange.NumberFormat.ToString(), StringComparison.OrdinalIgnoreCase);
+                cell = ExcelRangeParser.FirstNotNullCellInColumn(dataBodyRange);
+                if (ErrorHandler.IsDate(cell) || usesDateFormat)
                 {
                     return Properties.Settings.Default.Column_TypeDate;
                 }
@@ -1604,6 +1840,12 @@ namespace ScriptHelp.Scripts
             {
                 ErrorHandler.DisplayMessage(ex);
                 return Properties.Settings.Default.Column_TypeText;
+            }
+            finally
+            {
+                if (cell != null) { Marshal.ReleaseComObject(cell); }
+                if (worksheetFunction != null) { Marshal.ReleaseComObject(worksheetFunction); }
+                if (dataBodyRange != null) { Marshal.ReleaseComObject(dataBodyRange); }
             }
         }
     }

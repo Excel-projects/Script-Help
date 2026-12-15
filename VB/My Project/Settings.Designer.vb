@@ -12,15 +12,16 @@ Option Strict On
 Option Explicit On
 
 
-
-<Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute(),  _
- Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "14.0.0.0"),  _
- Global.System.ComponentModel.EditorBrowsableAttribute(Global.System.ComponentModel.EditorBrowsableState.Advanced)>  _
-Partial Friend NotInheritable Class MySettings
-    Inherits Global.System.Configuration.ApplicationSettingsBase
+Namespace My
     
-    Private Shared defaultInstance As MySettings = CType(Global.System.Configuration.ApplicationSettingsBase.Synchronized(New MySettings()),MySettings)
-    
+    <Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute(),  _
+     Global.System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.13.0.0"),  _
+     Global.System.ComponentModel.EditorBrowsableAttribute(Global.System.ComponentModel.EditorBrowsableState.Advanced)>  _
+    Partial Friend NotInheritable Class MySettings
+        Inherits Global.System.Configuration.ApplicationSettingsBase
+        
+        Private Shared defaultInstance As MySettings = CType(Global.System.Configuration.ApplicationSettingsBase.Synchronized(New MySettings()),MySettings)
+        
 #Region "My.Settings Auto-Save Functionality"
 #If _MyType = "WindowsForms" Then
     Private Shared addedHandler As Boolean
@@ -28,17 +29,17 @@ Partial Friend NotInheritable Class MySettings
     Private Shared addedHandlerLockObject As New Object
 
     <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(), Global.System.ComponentModel.EditorBrowsableAttribute(Global.System.ComponentModel.EditorBrowsableState.Advanced)> _
-    Private Shared Sub AutoSaveSettings(ByVal sender As Global.System.Object, ByVal e As Global.System.EventArgs)
+    Private Shared Sub AutoSaveSettings(sender As Global.System.Object, e As Global.System.EventArgs)
         If My.Application.SaveMySettingsOnExit Then
             My.Settings.Save()
         End If
     End Sub
 #End If
 #End Region
-    
-    Public Shared ReadOnly Property [Default]() As MySettings
-        Get
-            
+        
+        Public Shared ReadOnly Property [Default]() As MySettings
+            Get
+                
 #If _MyType = "WindowsForms" Then
                If Not addedHandler Then
                     SyncLock addedHandlerLockObject
@@ -49,355 +50,356 @@ Partial Friend NotInheritable Class MySettings
                     End SyncLock
                 End If
 #End If
-            Return defaultInstance
-        End Get
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("0")>  _
-    Public Property Column_TypeText() As Integer
-        Get
-            Return CType(Me("Column_TypeText"),Integer)
-        End Get
-        Set
-            Me("Column_TypeText") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("'")>  _
-    Public Property Table_ColumnScriptQuote() As String
-        Get
-            Return CType(Me("Table_ColumnScriptQuote"),String)
-        End Get
-        Set
-            Me("Table_ColumnScriptQuote") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("1")>  _
-    Public Property Column_TypeNumeric() As Integer
-        Get
-            Return CType(Me("Column_TypeNumeric"),Integer)
-        End Get
-        Set
-            Me("Column_TypeNumeric") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("NULL")>  _
-    Public Property Table_ColumnScriptNull() As String
-        Get
-            Return CType(Me("Table_ColumnScriptNull"),String)
-        End Get
-        Set
-            Me("Table_ColumnScriptNull") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("h:mm:ss AM/PM")>  _
-    Public Property Table_ColumnFormatTime() As String
-        Get
-            Return CType(Me("Table_ColumnFormatTime"),String)
-        End Get
-        Set
-            Me("Table_ColumnFormatTime") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("dd-mmm-yyyy")>  _
-    Public Property Table_ColumnFormatDate() As String
-        Get
-            Return CType(Me("Table_ColumnFormatDate"),String)
-        End Get
-        Set
-            Me("Table_ColumnFormatDate") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("2")>  _
-    Public Property Column_TypeDate() As Integer
-        Get
-            Return CType(Me("Column_TypeDate"),Integer)
-        End Get
-        Set
-            Me("Column_TypeDate") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("SCRIPT")>  _
-    Public Property Table_ColumnName() As String
-        Get
-            Return CType(Me("Table_ColumnName"),String)
-        End Get
-        Set
-            Me("Table_ColumnName") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("SkyBlue")>  _
-    Public Property Table_ColumnCleanedColour() As Global.System.Drawing.Color
-        Get
-            Return CType(Me("Table_ColumnCleanedColour"),Global.System.Drawing.Color)
-        End Get
-        Set
-            Me("Table_ColumnCleanedColour") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("Anthony Duguid")>  _
-    Public ReadOnly Property App_Author() As String
-        Get
-            Return CType(Me("App_Author"),String)
-        End Get
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("https://github.com/Office-projects/ScriptHelp/blob/master/README.md")>  _
-    Public Property App_PathReadMe() As String
-        Get
-            Return CType(Me("App_PathReadMe"),String)
-        End Get
-        Set
-            Me("App_PathReadMe") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("https://raw.githubusercontent.com/Office-projects/ScriptHelp/master/publish/")>  _
-    Public Property App_PathDeploy() As String
-        Get
-            Return CType(Me("App_PathDeploy"),String)
-        End Get
-        Set
-            Me("App_PathDeploy") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("")>  _
-    Public Property App_PathDeployData() As String
-        Get
-            Return CType(Me("App_PathDeployData"),String)
-        End Get
-        Set
-            Me("App_PathDeployData") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("C:\Users\tduguid\Source\Repos\ScriptHelp\VB\App_Data")>  _
-    Public Property App_PathLocalData() As String
-        Get
-            Return CType(Me("App_PathLocalData"),String)
-        End Get
-        Set
-            Me("App_PathLocalData") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("https://github.com/Office-projects/ScriptHelp/issues/new")>  _
-    Public Property App_PathNewIssue() As String
-        Get
-            Return CType(Me("App_PathNewIssue"),String)
-        End Get
-        Set
-            Me("App_PathNewIssue") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("07/31/2017 13:05:00")>  _
-    Public Property App_ReleaseDate() As Date
-        Get
-            Return CType(Me("App_ReleaseDate"),Date)
-        End Get
-        Set
-            Me("App_ReleaseDate") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute(",")>  _
-    Public Property Table_ColumnSeparateValuesDelimiter() As String
-        Get
-            Return CType(Me("Table_ColumnSeparateValuesDelimiter"),String)
-        End Get
-        Set
-            Me("Table_ColumnSeparateValuesDelimiter") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("tbl")>  _
-    Public Property Table_ColumnTableAlias() As String
-        Get
-            Return CType(Me("Table_ColumnTableAlias"),String)
-        End Get
-        Set
-            Me("Table_ColumnTableAlias") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("TableStyleMedium15")>  _
-    Public Property Table_StyleName() As String
-        Get
-            Return CType(Me("Table_StyleName"),String)
-        End Get
-        Set
-            Me("Table_StyleName") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_grpClipboard() As Boolean
-        Get
-            Return CType(Me("Visible_grpClipboard"),Boolean)
-        End Get
-        Set
-            Me("Visible_grpClipboard") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_grpScriptVariables() As Boolean
-        Get
-            Return CType(Me("Visible_grpScriptVariables"),Boolean)
-        End Get
-        Set
-            Me("Visible_grpScriptVariables") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_mnuScriptType_DQL() As Boolean
-        Get
-            Return CType(Me("Visible_mnuScriptType_DQL"),Boolean)
-        End Get
-        Set
-            Me("Visible_mnuScriptType_DQL") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_mnuScriptType_Markdown() As Boolean
-        Get
-            Return CType(Me("Visible_mnuScriptType_Markdown"),Boolean)
-        End Get
-        Set
-            Me("Visible_mnuScriptType_Markdown") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_mnuScriptType_PLSQL() As Boolean
-        Get
-            Return CType(Me("Visible_mnuScriptType_PLSQL"),Boolean)
-        End Get
-        Set
-            Me("Visible_mnuScriptType_PLSQL") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_mnuScriptType_TSQL() As Boolean
-        Get
-            Return CType(Me("Visible_mnuScriptType_TSQL"),Boolean)
-        End Get
-        Set
-            Me("Visible_mnuScriptType_TSQL") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_mnuScriptType_Markup() As Boolean
-        Get
-            Return CType(Me("Visible_mnuScriptType_Markup"),Boolean)
-        End Get
-        Set
-            Me("Visible_mnuScriptType_Markup") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-    Public Property Visible_grpAnnotation() As Boolean
-        Get
-            Return CType(Me("Visible_grpAnnotation"),Boolean)
-        End Get
-        Set
-            Me("Visible_grpAnnotation") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("C:\Temp")>  _
-    Public Property App_PathLog() As String
-        Get
-            Return CType(Me("App_PathLog"),String)
-        End Get
-        Set
-            Me("App_PathLog") = value
-        End Set
-    End Property
-    
-    <Global.System.Configuration.UserScopedSettingAttribute(),  _
-     Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-     Global.System.Configuration.DefaultSettingValueAttribute("False")>  _
-    Public Property Visible_log_file_trace_on() As Boolean
-        Get
-            Return CType(Me("Visible_log_file_trace_on"),Boolean)
-        End Get
-        Set
-            Me("Visible_log_file_trace_on") = value
-        End Set
-    End Property
-End Class
+                Return defaultInstance
+            End Get
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("0")>  _
+        Public Property Column_TypeText() As Integer
+            Get
+                Return CType(Me("Column_TypeText"),Integer)
+            End Get
+            Set
+                Me("Column_TypeText") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("'")>  _
+        Public Property Table_ColumnScriptQuote() As String
+            Get
+                Return CType(Me("Table_ColumnScriptQuote"),String)
+            End Get
+            Set
+                Me("Table_ColumnScriptQuote") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("1")>  _
+        Public Property Column_TypeNumeric() As Integer
+            Get
+                Return CType(Me("Column_TypeNumeric"),Integer)
+            End Get
+            Set
+                Me("Column_TypeNumeric") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("NULL")>  _
+        Public Property Table_ColumnScriptNull() As String
+            Get
+                Return CType(Me("Table_ColumnScriptNull"),String)
+            End Get
+            Set
+                Me("Table_ColumnScriptNull") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("h:mm:ss AM/PM")>  _
+        Public Property Table_ColumnFormatTime() As String
+            Get
+                Return CType(Me("Table_ColumnFormatTime"),String)
+            End Get
+            Set
+                Me("Table_ColumnFormatTime") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("dd-mmm-yyyy")>  _
+        Public Property Table_ColumnFormatDate() As String
+            Get
+                Return CType(Me("Table_ColumnFormatDate"),String)
+            End Get
+            Set
+                Me("Table_ColumnFormatDate") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("2")>  _
+        Public Property Column_TypeDate() As Integer
+            Get
+                Return CType(Me("Column_TypeDate"),Integer)
+            End Get
+            Set
+                Me("Column_TypeDate") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("SCRIPT")>  _
+        Public Property Table_ColumnName() As String
+            Get
+                Return CType(Me("Table_ColumnName"),String)
+            End Get
+            Set
+                Me("Table_ColumnName") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("SkyBlue")>  _
+        Public Property Table_ColumnCleanedColour() As Global.System.Drawing.Color
+            Get
+                Return CType(Me("Table_ColumnCleanedColour"),Global.System.Drawing.Color)
+            End Get
+            Set
+                Me("Table_ColumnCleanedColour") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Anthony Duguid")>  _
+        Public ReadOnly Property App_Author() As String
+            Get
+                Return CType(Me("App_Author"),String)
+            End Get
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://github.com/Office-projects/ScriptHelp/blob/master/README.md")>  _
+        Public Property App_PathReadMe() As String
+            Get
+                Return CType(Me("App_PathReadMe"),String)
+            End Get
+            Set
+                Me("App_PathReadMe") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://raw.githubusercontent.com/Office-projects/ScriptHelp/master/publish/")>  _
+        Public Property App_PathDeploy() As String
+            Get
+                Return CType(Me("App_PathDeploy"),String)
+            End Get
+            Set
+                Me("App_PathDeploy") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property App_PathDeployData() As String
+            Get
+                Return CType(Me("App_PathDeployData"),String)
+            End Get
+            Set
+                Me("App_PathDeployData") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("C:\Users\tduguid\Source\Repos\ScriptHelp\VB\App_Data")>  _
+        Public Property App_PathLocalData() As String
+            Get
+                Return CType(Me("App_PathLocalData"),String)
+            End Get
+            Set
+                Me("App_PathLocalData") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://github.com/Office-projects/ScriptHelp/issues/new")>  _
+        Public Property App_PathNewIssue() As String
+            Get
+                Return CType(Me("App_PathNewIssue"),String)
+            End Get
+            Set
+                Me("App_PathNewIssue") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("07/31/2017 13:05:00")>  _
+        Public Property App_ReleaseDate() As Date
+            Get
+                Return CType(Me("App_ReleaseDate"),Date)
+            End Get
+            Set
+                Me("App_ReleaseDate") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute(",")>  _
+        Public Property Table_ColumnSeparateValuesDelimiter() As String
+            Get
+                Return CType(Me("Table_ColumnSeparateValuesDelimiter"),String)
+            End Get
+            Set
+                Me("Table_ColumnSeparateValuesDelimiter") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("tbl")>  _
+        Public Property Table_ColumnTableAlias() As String
+            Get
+                Return CType(Me("Table_ColumnTableAlias"),String)
+            End Get
+            Set
+                Me("Table_ColumnTableAlias") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("TableStyleMedium15")>  _
+        Public Property Table_StyleName() As String
+            Get
+                Return CType(Me("Table_StyleName"),String)
+            End Get
+            Set
+                Me("Table_StyleName") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_grpClipboard() As Boolean
+            Get
+                Return CType(Me("Visible_grpClipboard"),Boolean)
+            End Get
+            Set
+                Me("Visible_grpClipboard") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_grpScriptVariables() As Boolean
+            Get
+                Return CType(Me("Visible_grpScriptVariables"),Boolean)
+            End Get
+            Set
+                Me("Visible_grpScriptVariables") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_mnuScriptType_DQL() As Boolean
+            Get
+                Return CType(Me("Visible_mnuScriptType_DQL"),Boolean)
+            End Get
+            Set
+                Me("Visible_mnuScriptType_DQL") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_mnuScriptType_Markdown() As Boolean
+            Get
+                Return CType(Me("Visible_mnuScriptType_Markdown"),Boolean)
+            End Get
+            Set
+                Me("Visible_mnuScriptType_Markdown") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_mnuScriptType_PLSQL() As Boolean
+            Get
+                Return CType(Me("Visible_mnuScriptType_PLSQL"),Boolean)
+            End Get
+            Set
+                Me("Visible_mnuScriptType_PLSQL") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_mnuScriptType_TSQL() As Boolean
+            Get
+                Return CType(Me("Visible_mnuScriptType_TSQL"),Boolean)
+            End Get
+            Set
+                Me("Visible_mnuScriptType_TSQL") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_mnuScriptType_Markup() As Boolean
+            Get
+                Return CType(Me("Visible_mnuScriptType_Markup"),Boolean)
+            End Get
+            Set
+                Me("Visible_mnuScriptType_Markup") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Visible_grpAnnotation() As Boolean
+            Get
+                Return CType(Me("Visible_grpAnnotation"),Boolean)
+            End Get
+            Set
+                Me("Visible_grpAnnotation") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("C:\Temp")>  _
+        Public Property App_PathLog() As String
+            Get
+                Return CType(Me("App_PathLog"),String)
+            End Get
+            Set
+                Me("App_PathLog") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("False")>  _
+        Public Property Visible_log_file_trace_on() As Boolean
+            Get
+                Return CType(Me("Visible_log_file_trace_on"),Boolean)
+            End Get
+            Set
+                Me("Visible_log_file_trace_on") = value
+            End Set
+        End Property
+    End Class
+End Namespace
 
 Namespace My
     
@@ -407,9 +409,9 @@ Namespace My
     Friend Module MySettingsProperty
         
         <Global.System.ComponentModel.Design.HelpKeywordAttribute("My.Settings")>  _
-        Friend ReadOnly Property Settings() As Global.ScriptHelp.MySettings
+        Friend ReadOnly Property Settings() As Global.ScriptHelp.My.MySettings
             Get
-                Return Global.ScriptHelp.MySettings.Default
+                Return Global.ScriptHelp.My.MySettings.Default
             End Get
         End Property
     End Module

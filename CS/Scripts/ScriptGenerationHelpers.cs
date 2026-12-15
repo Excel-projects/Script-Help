@@ -74,24 +74,45 @@ namespace ScriptHelp.Scripts
             }
 
             List<int> visibleRows = new List<int>();
-            Excel.Range rows = dataBodyRange.Rows;
-            int rowCount = rows.Count;
-            for (int index = 1; index <= rowCount; index++)
+            Excel.Range rows = null;
+            try
             {
-                Excel.Range row = rows[index];
-                try
+                rows = dataBodyRange.Rows;
+                int rowCount = rows.Count;
+                for (int index = 1; index <= rowCount; index++)
                 {
-                    if (!row.EntireRow.Hidden)
+                    Excel.Range row = null;
+                    Excel.Range entireRow = null;
+                    try
                     {
-                        visibleRows.Add(index);
+                        row = rows[index];
+                        entireRow = row.EntireRow;
+                        if (!entireRow.Hidden)
+                        {
+                            visibleRows.Add(index);
+                        }
+                    }
+                    finally
+                    {
+                        if (entireRow != null)
+                        {
+                            System.Runtime.InteropServices.Marshal.ReleaseComObject(entireRow);
+                        }
+                        if (row != null)
+                        {
+                            System.Runtime.InteropServices.Marshal.ReleaseComObject(row);
+                        }
                     }
                 }
-                finally
+                return visibleRows;
+            }
+            finally
+            {
+                if (rows != null)
                 {
-                    System.Runtime.InteropServices.Marshal.ReleaseComObject(row);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(rows);
                 }
             }
-            return visibleRows;
         }
 
         public static IReadOnlyList<Excel.ListColumn> GetVisibleSourceColumns(Excel.ListObject table, Excel.ListColumn excludedColumn)
@@ -102,19 +123,67 @@ namespace ScriptHelp.Scripts
                 return columns;
             }
 
-            for (int index = 1; index <= table.ListColumns.Count; index++)
+            Excel.ListColumns listColumns = null;
+            bool completed = false;
+            try
             {
-                Excel.ListColumn column = table.ListColumns[index];
-                if (excludedColumn != null && column.Index == excludedColumn.Index)
+                listColumns = table.ListColumns;
+                int columnCount = listColumns.Count;
+                for (int index = 1; index <= columnCount; index++)
                 {
-                    continue;
+                    Excel.ListColumn column = null;
+                    Excel.Range columnRange = null;
+                    Excel.Range entireColumn = null;
+                    bool retained = false;
+                    try
+                    {
+                        column = listColumns[index];
+                        if (excludedColumn != null && column.Index == excludedColumn.Index)
+                        {
+                            continue;
+                        }
+
+                        columnRange = column.Range;
+                        entireColumn = columnRange.EntireColumn;
+                        if (!entireColumn.Hidden)
+                        {
+                            columns.Add(column);
+                            retained = true;
+                        }
+                    }
+                    finally
+                    {
+                        if (entireColumn != null)
+                        {
+                            System.Runtime.InteropServices.Marshal.ReleaseComObject(entireColumn);
+                        }
+                        if (columnRange != null)
+                        {
+                            System.Runtime.InteropServices.Marshal.ReleaseComObject(columnRange);
+                        }
+                        if (column != null && !retained)
+                        {
+                            System.Runtime.InteropServices.Marshal.ReleaseComObject(column);
+                        }
+                    }
                 }
-                if (!column.Range.EntireColumn.Hidden)
+                completed = true;
+                return columns;
+            }
+            finally
+            {
+                if (listColumns != null)
                 {
-                    columns.Add(column);
+                    System.Runtime.InteropServices.Marshal.ReleaseComObject(listColumns);
+                }
+                if (!completed)
+                {
+                    foreach (Excel.ListColumn column in columns)
+                    {
+                        System.Runtime.InteropServices.Marshal.ReleaseComObject(column);
+                    }
                 }
             }
-            return columns;
         }
 
         public static string GetColumnNameForXml(string columnName)

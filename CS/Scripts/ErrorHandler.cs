@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Text;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
@@ -60,11 +59,16 @@ namespace ScriptHelp.Scripts
             }
         }
 
+        internal static string BuildUserMessage()
+        {
+            return "The command could not be completed. Detailed information was recorded in the log file. " +
+                "If the problem persists, contact your system administrator.";
+        }
+
         public static void DisplayMessage(Exception ex, Boolean isSilent = false)
         {
             var sf = new System.Diagnostics.StackFrame(1);
             var caller = sf.GetMethod();
-            var errorDescription = ex.ToString().Replace("\r\n", " "); 
             var currentProcedure = caller.Name.Trim();
             var currentFileName = AssemblyInfo.GetCurrentFileName();
 
@@ -74,19 +78,12 @@ namespace ScriptHelp.Scripts
                 ["USER NAME"] = Environment.UserName,
                 ["MACHINE NAME"] = Environment.MachineName,
                 ["FILE NAME"] = currentFileName,
-                ["DESCRIPTION"] = errorDescription,
             }.Select(x => $"[{x.Key}]=|{x.Value}|"));
-            log.Error(logMessage);
-
-            var userMessage = new StringBuilder()
-                .AppendLine("Contact your system administrator. A record has been created in the log file.")
-                .AppendLine("Procedure: " + currentProcedure)
-                .AppendLine("Description: " + errorDescription)
-                .ToString();
+            log.Error(logMessage, ex);
 
             if (isSilent == false)
             {
-                MessageBox.Show(userMessage, "Unexpected Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(BuildUserMessage(), "Unexpected Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

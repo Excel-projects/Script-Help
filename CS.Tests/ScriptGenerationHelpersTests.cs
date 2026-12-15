@@ -7,6 +7,14 @@ namespace ScriptHelp.Tests;
 public sealed class ScriptGenerationHelpersTests
 {
     [TestMethod]
+    public void UserMessage_IsConciseAndOmitsExceptionDetails()
+    {
+        Assert.AreEqual(
+            "The command could not be completed. Detailed information was recorded in the log file. If the problem persists, contact your system administrator.",
+            ErrorHandler.BuildUserMessage());
+    }
+
+    [TestMethod]
     public void EscapeSqlString_DoublesSingleQuotes()
     {
         Assert.AreEqual("O''Reilly", ScriptGenerationHelpers.EscapeSqlString("O'Reilly"));

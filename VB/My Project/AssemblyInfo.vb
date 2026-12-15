@@ -9,10 +9,10 @@ Imports System.Security
 
 ' Review the values of the assembly attributes
 
-<Assembly: AssemblyTitle("Script Help")>
-<Assembly: AssemblyDescription("Excel Addin Script Help")>
+<Assembly: AssemblyTitle("Script Tools")>
+<Assembly: AssemblyDescription("Excel Addin Script Tools")>
 <Assembly: AssemblyCompany("Anthony Duguid")>
-<Assembly: AssemblyProduct("ScriptHelp")>
+<Assembly: AssemblyProduct("ExcelScriptTools")>
 <Assembly: AssemblyCopyright("Anthony Duguid")>
 <Assembly: AssemblyTrademark("")> 
 
