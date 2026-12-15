@@ -26,7 +26,7 @@ Install or have access to the following:
 - Microsoft Visual Studio 2010 Tools for Office Runtime
 - .NET Framework 4.8
 
-The solution targets Excel/Office 15.0 VSTO APIs. Restore dependencies from `packages.config` through Visual Studio or NuGet before building.
+The solution targets Excel/Office 15.0 VSTO APIs and .NET Framework 4.8. Restore the NuGet `PackageReference` dependencies in `ExcelScriptTools.csproj` through Visual Studio or NuGet before building; the package cache is created locally and is not stored in source control.
 
 ## Building
 

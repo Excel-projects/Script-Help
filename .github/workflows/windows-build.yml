@@ -1,0 +1,71 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Set up NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore C# solution packages
+        run: nuget restore CS\ExcelScriptTools.sln
+
+      - name: Restore test project packages
+        run: dotnet restore CS.Tests\ScriptHelp.Tests.csproj
+
+      - name: Create temporary ClickOnce signing certificate
+        shell: pwsh
+        run: |
+          $certificate = New-SelfSignedCertificate -Subject 'CN=Script Help CI' -CertStoreLocation Cert:\CurrentUser\My -KeySpec Signature -KeyLength 2048 -NotAfter (Get-Date).AddDays(2)
+          $pfxPath = Join-Path $env:RUNNER_TEMP 'script-help-ci.pfx'
+          $passwordText = [Guid]::NewGuid().ToString('N')
+          $password = ConvertTo-SecureString -String $passwordText -Force -AsPlainText
+          Export-PfxCertificate -Cert $certificate -FilePath $pfxPath -Password $password | Out-Null
+          "VSTO_SIGNING_THUMBPRINT=$($certificate.Thumbprint)" >> $env:GITHUB_ENV
+          "VSTO_SIGNING_PFX=$pfxPath" >> $env:GITHUB_ENV
+          "VSTO_SIGNING_PASSWORD=$passwordText" >> $env:GITHUB_ENV
+
+      - name: Build C# solution
+        shell: pwsh
+        run: msbuild CS\ExcelScriptTools.sln /m /p:Configuration=Release /p:SignManifests=true "/p:ManifestKeyFile=$env:VSTO_SIGNING_PFX" "/p:ManifestCertificateThumbprint=$env:VSTO_SIGNING_THUMBPRINT" "/p:ManifestKeyPassword=$env:VSTO_SIGNING_PASSWORD"
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          $testProjects = Get-ChildItem -Path . -Recurse -Filter '*Test*.csproj' |
+            Where-Object { $_.FullName -notmatch '\\(bin|obj|packages)\\' }
+
+          if (-not $testProjects) {
+            Write-Host 'No test projects found; skipping test execution.'
+            exit 0
+          }
+
+          foreach ($project in $testProjects) {
+            dotnet test $project.FullName --configuration Release --no-build --verbosity normal
+            if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+            }
+          }
+
+      - name: Remove temporary signing certificate
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:VSTO_SIGNING_THUMBPRINT) {
+            Remove-Item -LiteralPath "Cert:\CurrentUser\My\$env:VSTO_SIGNING_THUMBPRINT" -Force -ErrorAction SilentlyContinue
+          }
+          if ($env:VSTO_SIGNING_PFX -and (Test-Path $env:VSTO_SIGNING_PFX)) {
+            Remove-Item -LiteralPath $env:VSTO_SIGNING_PFX -Force
+          }
