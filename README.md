@@ -115,7 +115,7 @@ A [KeyTip](https://msdn.microsoft.com/en-us/library/microsoft.office.tools.ribbo
 * Copies the selection on to the clipboard so you can paste it somewhere else
 
 <a id="user-content-copy-visible-cells" class="anchor" href="#copy-visible-cells" aria-hidden="true"> </a>
-####	Copy Visible ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L843-L869))
+####	Copy Visible ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L691-L714))
 * Copies only the visible cells from a selection
 
 <a id="user-content-format-data-table" class="anchor" href="#format-data-table" aria-hidden="true"> </a>
@@ -139,42 +139,42 @@ These buttons have the following constraints:
 * Delete duplicate rows from a sheet
 
 <a id="user-content-separate-values" class="anchor" href="#separate-values" aria-hidden="true"> </a>
-#### Separate Values ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L1237-L1296)) 
+#### Separate Values ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L1155-L1192))
 * Separate values into new rows from the selected column by a delimited string value setting
 
 <a id="user-content-clean-data" class="anchor" href="#clean-data" aria-hidden="true"> </a>
-#### Clean Data ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L871-L943))
+#### Clean Data ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L715-L872))
 * This feature runs through all the data in the table and removes unprintable characters and trims leading and trailing spaces. 
 * The number of cells cleaned is shown in a message box and cleaned cells are highlighted. 
 
 <a id="user-content-convert-to-null" class="anchor" href="#convert-to-null" aria-hidden="true"> </a>
-####	Convert to Null ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L945-L997))
+####	Convert to Null ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L715-L872))
 * Replaces the zero string values in a named range with “NULL” text value.
 
 <a id="user-content-clear-interior-color" class="anchor" href="#clear-interior-color" aria-hidden="true"> </a>
-#### Clear Interior Color ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L1189-L1235))
+#### Clear Interior Color ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L1076-L1154))
 * Clears the interior color of cells in a named range or data table.
 
 <a id="user-content-table-alias" class="anchor" href="#table-alias" aria-hidden="true"> </a>
-#### Table Alias ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Data.cs#L47-L79))
+#### Table Alias ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Data.cs#L49-L62))
 * Changes the prefix to the header and footer line script column
 * These values can be updated using the build button “…” to the right of the dropdown
 
 <a id="user-content-format-date-columns" class="anchor" href="#format-date-columns" aria-hidden="true"> </a>
-#### Format Date ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L999-L1046))
+#### Format Date ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L873-L927))
 * This feature applies the selected format from the dropdown e.g. "dd-mmm-yyyy" to all date columns it detects in the active table.  If there are zero strings in the column instead of “NULL”s, then the column is treated as a string.
 * When data is cut and pasted from SSMS into Excel, for whatever reason, Excel chooses to format the dates with the (useless) format "mm:ss.0". This seems to be impossible to configure. 
 
 <a id="user-content-date-find-format" class="anchor" href="#date-find-format" aria-hidden="true"> </a>
-#### Format Date ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Data.cs#L81-L113))
+#### Format Date ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L656-L666))
 * This is the format the script looks for to finds dates
 * These values can be updated using the build button “…” to the right of the “Date Format” dropdown
 
-#### Format Time ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L1099-L1146))
+#### Format Time ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L984-L1075))
 * This feature applies the selected format from the dropdown e.g. "hh:mm" to selected column from the active cell.
 
 <a id="user-content-date-replace-format" class="anchor" href="#date-replace-format" aria-hidden="true"> </a>
-#### Format Time ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Data.cs#L115-L147))
+#### Format Time ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L656-L666))
 * This is the date format the script uses to replace the formatting for date columns. 
 * It defaults to ‘dd-mmm-yyyy’, and can be changed by the dropdown value or free text
 * These values can be updated using the build button “…” to the right of the dropdown
@@ -185,49 +185,49 @@ These buttons have the following constraints:
 <a id="user-content-menu-tsql" class="anchor" href="#menu-tsql" aria-hidden="true"> </a>
 <kbd><a href="#menu-tsql" target="_blank"><img src="CS/Resources/ScriptTypeTSql.png" title="T-SQL (Transact-Structured Query Language)" /></a></kbd>
 T-SQL (Transact-Structured Query Language)
-  - [T-SQL Create Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1802-L1910) - This menu item will format the script column to drop/create the table then insert the values
-  - [T-SQL Insert Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1912-L2012) – This menu item will format the script column to use individual insert statements
-  - [T-SQL Merge Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L2014-L2151) – This menu item will format the script column to use a merge statement with a select values
-  - [T-SQL Select Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L2257-L2364) – This menu item will format the script column to be used in insert statements 
-  - [T-SQL Select Union](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L2153-L2255) – This menu item will format the script column to be used in an update statement 
-  - [T-SQL Update Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L2366-L2514) – This menu item will format the script column to use individual update statements
+  - [T-SQL Create Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L10-L115) - This menu item will format the script column to drop/create the table then insert the values
+  - [T-SQL Insert Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L116-L213) – This menu item will format the script column to use individual insert statements
+  - [T-SQL Merge Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L214-L348) – This menu item will format the script column to use a merge statement with a select values
+  - [T-SQL Select Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L449-L553) – This menu item will format the script column to be used in insert statements
+  - [T-SQL Select Union](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L349-L448) – This menu item will format the script column to be used in an update statement
+  - [T-SQL Update Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L554-L658) – This menu item will format the script column to use individual update statements
 
 <a id="user-content-menu-plsql" class="anchor" href="#menu-plsql" aria-hidden="true"> </a>
 <kbd><a href="#menu-plsql" target="_blank"><img src="CS/Resources/ScriptTypePlSql.png" title="PL/SQL (Procedural Language/Structured Query Language)"/></a></kbd>
 PL/SQL (Procedural Language/Structured Query Language)
-  - [PL/SQL Create Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1105-L1206) - This menu item will format the script column to drop/create the table then insert the values
-  - [PL/SQL Insert Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1208-L1308) – This menu item will format the script column to use individual insert statements
-  - [PL/SQL Merge Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1310-L1437) - This menu item will format the script column to use a merge statement with a select values
-  - [PL/SQL Select Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1439-L1546) - This menu item will format the script column to be used in insert statements 
-  - [PL/SQL Select Union](https://github.com/Excel-projects/Script-Help/blob/fc2e32e00aae03e23d7471ca5075584b5fb04113/CS/Scripts/Formula.cs#L1548-L1650) – This menu item will format the script column to be used in an update statement 
-  - [PL/SQL Update Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L1652-L1800) – This menu item will format the script column to use individual update statements
+  - [PL/SQL Create Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L10-L118) - This menu item will format the script column to drop/create the table then insert the values
+  - [PL/SQL Insert Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L119-L216) – This menu item will format the script column to use individual insert statements
+  - [PL/SQL Merge Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L217-L341) - This menu item will format the script column to use a merge statement with a select values
+  - [PL/SQL Select Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L342-L446) - This menu item will format the script column to be used in insert statements
+  - [PL/SQL Select Union](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L447-L546) – This menu item will format the script column to be used in an update statement
+  - [PL/SQL Update Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L547-L660) – This menu item will format the script column to use individual update statements
 
 <a id="user-content-menu-dql" class="anchor" href="#menu-dql" aria-hidden="true"> </a>
 <kbd><a href="#menu-dql" target="_blank"><img src="CS/Resources/ScriptTypeDql.png" title="DQL (Documentum Query Language)"/></a></kbd>
 DQL (Documentum Query Language)
-  - [DQL Append](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L17-L163) – This menu item will format the script column to be used in an append statement for Documentum (this is used for repeating values)
-  - [DQL Append/Locked](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L165-L324) – This menu item will format the script column to be used in an append statement for Documentum (this is used for repeating values) and unlocks and then locks the record.
+  - [DQL Append](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L10-L153) – This menu item will format the script column to be used in an append statement for Documentum (this is used for repeating values)
+  - [DQL Append/Locked](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L154-L310) – This menu item will format the script column to be used in an append statement for Documentum (this is used for repeating values) and unlocks and then locks the record.
     - The table must contain a column header with 'WHERE'. 
     - Add “WHERE” before the column name in the header you want to use as criteria.
-  - [DQL Create](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L325-L444) – This menu item will format the script column to be used in an create statement for Documentum
-  - [DQL Truncate/Append](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L446-L593) – This menu item will format the script column to be used in an truncate and then append statement for Documentum (this is used for repeating values).
+  - [DQL Create](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L311-L426) – This menu item will format the script column to be used in an create statement for Documentum
+  - [DQL Truncate/Append](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L427-L571) – This menu item will format the script column to be used in an truncate and then append statement for Documentum (this is used for repeating values).
     * The table must contain a column header with 'WHERE'. 
     * Add “WHERE” before the column name in the header you want to use as criteria.
-  - [DQL Update](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L595-L737) – This menu item will format the script column to be used in an update statement for Documentum
-  - [DQL Update/Locked](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L739-L898) – This menu item will format the script column to be used in an update statement for Documentum and unlocks and then locks the record.
+  - [DQL Update](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L572-L711) – This menu item will format the script column to be used in an update statement for Documentum
+  - [DQL Update/Locked](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L712-L850) – This menu item will format the script column to be used in an update statement for Documentum and unlocks and then locks the record.
     - The table must contain a column header with 'WHERE'. 
     - Add “WHERE” before the column name in the header you want to use as criteria.
 
 <a id="user-content-menu-github" class="anchor" href="#menu-github" aria-hidden="true"> </a>
-<kbd><a href="#menu-github" target="_blank"><img src="CS/Resources/ScriptTypeMarkdown.png" title="GitHub Markdown"/></a></kbd>
+<kbd><a href="#menu-github" target="_blank"><img src="CS/Resources/ScriptTypeGitHub.png" title="GitHub Markdown"/></a></kbd>
 Markdown Language
-  - [Markdown table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L900-L985) - creates a table format for Markdown Read Me documentation (e.g. GitHub)
+  - [Markdown table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L10-L91) - creates a table format for Markdown Read Me documentation (e.g. GitHub)
 
 <a id="user-content-menu-markup" class="anchor" href="#menu-markup" aria-hidden="true"> </a>
-<kbd><a href="#menu-markup" target="_blank"><img src="CS/Resources/ScriptTypeMarkup.png" title="Markup Language"/></a></kbd>
+<kbd><a href="#menu-markup" target="_blank"><img src="CS/Resources/ScriptTypeCode.png" title="Markup Language"/></a></kbd>
 Markup Language
-  - [HTML Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L987-L1103) - creates a HTML table structure
-  - [XML Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula.cs#L2516-L2631) - creates XML structure
+  - [HTML Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L92-L208) - creates a HTML table structure
+  - [XML Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L209-L300) - creates XML structure
 
 <a id="user-content-annotate" class="anchor" href="#annotate" aria-hidden="true"> </a>
 ###	Annotate (Group)
@@ -316,7 +316,7 @@ VBA
 
 <a id="user-content-description" class="anchor" href="#description" aria-hidden="true"> </a>
 #### Add-in Name (Label)
-* The application name with the version [<img src="Images/ReadMe/ribbon.easteregg.ico">](https://raw.githubusercontent.com/Office-projects/ScriptHelp/master/Images/ReadMe/ribbon.easteregg.gif "Easter Egg")
+* The application name with the version [<img src="Images/ReadMe/ribbon.easteregg.ico">](https://raw.githubusercontent.com/Excel-projects/Script-Help/master/Images/ReadMe/ribbon.easteregg.gif "Easter Egg")
 
 <a id="user-content-install-date" class="anchor" href="#install-date" aria-hidden="true"> </a>
 #### Release Date (Label)
