@@ -12,8 +12,10 @@
 - <a href="#functionality">Functionality</a>
   - <a href="#right-click-menu">Right Click Menu</a>
   - <a href="#key-tips">Key Tips</a>
+  - <a href="#sheet-options">Sheet Options</a>
   - <a href="#clipboard-group">Clipboard</a>
   - <a href="#format-data-table-group">Format Data Table</a>
+    - <a href="#format-all-dates">Format All Dates</a>
   - <a href="#add-script-formula-menu-buttons-ribbon-menu">Add Script Formula</a>
   - <a href="#help-group">Help</a>
 - <a href="#configuration">Configuration</a>
@@ -91,20 +93,27 @@ This custom context menu is only available inside an Excel table. [shortcut menu
 
 <a id="user-content-keytips" class="anchor" href="#keytips" aria-hidden="true"> </a>
 ###	Key Tips
-A [KeyTip](https://msdn.microsoft.com/en-us/library/microsoft.office.tools.ribbon.ribbonbutton.keytip.aspx) must be from 1 to 3 uppercase characters, and must not contain spaces, tabs, or newline characters. KeyTips are sometimes known as access keys or accelerators and are used as shortcut key combinations that activate controls. KeyTips appear on the Ribbon when you press the ALT key. If your KeyTip conflicts with KeyTips for built-in controls or from other add-ins, Microsoft Office might assign non-conflicting KeyTip values automatically. This is available in the VBA version only.
+KeyTips are keyboard shortcuts for Ribbon controls. Press ALT to display them, then type the displayed key sequence to activate a control. Script Help defines KeyTips for its C# VSTO Ribbon; Office may assign a different sequence if one conflicts with a built-in control or another add-in.
+
+<a id="user-content-sheet-options" class="anchor" href="#sheet-options" aria-hidden="true"> </a>
+### Sheet Options (Group)
+
+- **Calculate Now** recalculates the workbook.
+- **Show Formulas** toggles the display of formulas in worksheet cells.
+- **Worksheet List** opens a task pane for viewing or changing worksheet visibility.
 
 <a id="user-content-clipboard" class="anchor" href="#clipboard" aria-hidden="true"> </a>
 ###	Clipboard (Group)
 
 <a id="user-content-paste" class="anchor" href="#paste" aria-hidden="true"> </a>
-####	Paste (Menu)
+#### Paste (Menu)
 * Paste the contents of the clipboard
 
-####	Copy (Button)
+#### Copy (Button)
 * Copies the selection on to the clipboard so you can paste it somewhere else
 
 <a id="user-content-copy-visible-cells" class="anchor" href="#copy-visible-cells" aria-hidden="true"> </a>
-####	Copy Visible ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L691-L714))
+#### Copy Visible ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L691-L714))
 * Copies only the visible cells from a selection
 
 <a id="user-content-format-data-table" class="anchor" href="#format-data-table" aria-hidden="true"> </a>
@@ -116,11 +125,11 @@ These buttons have the following constraints:
 * For numeric columns if a specific number format has been applied to the entire column then this will be used when formatting the data. This can be used to control the specific data load format of a numeric column if needed. 
 
 <a id="user-content-format-as-table" class="anchor" href="#format-as-table" aria-hidden="true"> </a>
-####	Format as Table (Button)
+#### Format as Table (Button)
 * Quickly format a range of cells and convert it to a Table by choosing a Table Style. 
 
 <a id="user-content-freeze-panes" class="anchor" href="#freeze-panes" aria-hidden="true"> </a>
-####	Freeze Panes (Button)
+#### Freeze Panes (Button)
 * Keep a portion of the sheet visible while the rest of the sheet scrolls
 
 <a id="user-content-remove-duplicates" class="anchor" href="#remove-duplicates" aria-hidden="true"> </a>
@@ -136,9 +145,9 @@ These buttons have the following constraints:
 * This feature runs through all the data in the table and removes unprintable characters and trims leading and trailing spaces. 
 * The number of cells cleaned is shown in a message box and cleaned cells are highlighted. 
 
-<a id="user-content-convert-to-null" class="anchor" href="#convert-to-null" aria-hidden="true"> </a>
-#### Convert to Null ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L715-L872))
-* Replaces the zero string values in a named range with “NULL” text value.
+<a id="user-content-update-blanks" class="anchor" href="#update-blanks" aria-hidden="true"> </a>
+#### Update Blanks (Button)
+* Replaces blank cells in the active table with the configured replacement text, highlights the changed cells, and reports the number updated. Set the replacement text in the adjacent field.
 
 <a id="user-content-clear-interior-color" class="anchor" href="#clear-interior-color" aria-hidden="true"> </a>
 #### Clear Interior Color ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L1076-L1154))
@@ -153,6 +162,10 @@ These buttons have the following constraints:
 #### Format Date ([Button](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L873-L927))
 * This feature applies the selected format from the dropdown e.g. "dd-mmm-yyyy" to all date columns it detects in the active table.  If there are zero strings in the column instead of “NULL”s, then the column is treated as a string.
 * When data is cut and pasted from SSMS into Excel, for whatever reason, Excel chooses to format the dates with the (useless) format "mm:ss.0". This seems to be impossible to configure. 
+
+<a id="user-content-format-all-dates" class="anchor" href="#format-all-dates" aria-hidden="true"> </a>
+#### Format All Dates (Menu Button)
+* Applies the selected date format to all date columns in the active table that contain dates without the configured null text.
 
 <a id="user-content-date-find-format" class="anchor" href="#date-find-format" aria-hidden="true"> </a>
 #### Format Date ([Dropdown](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Ribbon.cs#L656-L666))
@@ -218,6 +231,10 @@ Markup Language
   - [HTML Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L92-L208) - creates a HTML table structure
   - [XML Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L209-L300) - creates XML structure
 
+<a id="user-content-dax-datatable" class="anchor" href="#dax-datatable" aria-hidden="true"> </a>
+#### DAX DATATABLE
+* Generates a DAX `DATATABLE` expression from the active Excel table. It infers column types, includes only visible rows and columns, and displays the generated expression in the script pane. Empty cells and the configured null text become `BLANK()`.
+
 <a id="user-content-help" class="anchor" href="#help" aria-hidden="true"> </a>
 ###	Help (Group)
 
@@ -245,12 +262,6 @@ VSTO
   - User Settings
     - These settings can be changed by the end-user
     - They will appear enabled in the form
-    
-<kbd>
-VBA
-<br>
-  <img align="left" src="../Images/ReadMe/vba.ribbon.settings.png" />
-</kbd>
 
 <a id="user-content-about" class="anchor" href="#about" aria-hidden="true"> </a>
 ###	About (Group)
