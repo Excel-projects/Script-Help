@@ -4,16 +4,28 @@
 
 <details>
   <summary><b>Table of Contents</b></summary>
- 
+
 - <a href="#title">About</a>
-- <a href="#install">Install</a>
 - <a href="#dependencies">Dependencies</a>
+- <a href="#building">Building</a>
+- <a href="#running-locally">Running Locally</a>
+- <a href="#functionality">Functionality</a>
+  - <a href="#right-click-menu">Right Click Menu</a>
+  - <a href="#key-tips">Key Tips</a>
+  - <a href="#clipboard-group">Clipboard</a>
+  - <a href="#format-data-table-group">Format Data Table</a>
+  - <a href="#add-script-formula-menu-buttons-ribbon-menu">Add Script Formula</a>
+  - <a href="#help-group">Help</a>
+- <a href="#configuration">Configuration</a>
+  - <a href="#application-settings">Application settings</a>
+  - <a href="#local-json-data">Local JSON data</a>
+  - <a href="#logging">Logging</a>
+- <a href="#publishing-and-deployment">Publishing and Deployment</a>
+  - <a href="#publish-in-visual-studio">Publish in Visual Studio</a>
+  - <a href="#clickonce-updates">ClickOnce updates</a>
+- <a href="#troubleshooting">Troubleshooting</a>
+- <a href="#source-layout">Source Layout</a>
 - <a href="#glossary-of-terms">Glossary of Terms</a>
-- <a href="#functionality">Functionality</a> 
-    - <a href="#keytips">Key Tips</a>
-    - <a href="#clipboard">Clipboard</a>
-    - <a href="#format-data-table">Format Data Table</a>
-    - <a href="#help">Help</a>
 </details>
 
 <a id="user-content-title" class="anchor" href="#title" aria-hidden="true"> </a>
@@ -28,49 +40,21 @@ This Add-In is used for cleaning & creating a script for batch loading records i
 <br>
 
 
-## Configuration
+<a id="user-content-dependencies" class="anchor" href="#dependencies" aria-hidden="true"> </a>
+## Dependencies
+<br>
 
-### Application settings
-
-Application settings are maintained in `app.config` and `Properties\Settings.settings`. Visual Studio generates `Properties\Settings.Designer.cs` from `Properties\Settings.settings`.
-
-The settings include:
-
-- table and column names
-- date and time formats
-- script delimiters and null text
-- ribbon group visibility
-- local data path
-- deployment and documentation URLs
-
-Most user-editable settings can be changed from the add-in Settings task pane. Restart or reload the add-in when a setting requires it.
-
-### Local JSON data
-
-The add-in maintains lookup and graph data in JSON files under `App_Data`:
-
-- `TableAlias.json`
-- `DateFormat.json`
-- `TimeFormat.json`
-- `GraphData.json`
-- `GraphDataResults.json`
-
-Default files are copied to the user's local data directory when they are missing. The active path is stored in `App_PathLocalData` and is resolved by `Scripts\Data.cs`.
-
-For network-deployed ClickOnce installations, the add-in uses a directory below Local Application Data. For local/development installations, it uses the add-in deployment location.
-
-Keep the JSON files as arrays of objects. Every row must contain exactly the case-sensitive columns in the models in `Scripts\JsonTableData.cs`; missing, duplicate, or unexpected columns are rejected. String columns accept strings or null. Integer columns require 32-bit JSON integers, and `VALUE` requires a finite JSON number; numeric strings and null numeric values are rejected. Empty arrays are allowed. Invalid files are reported without replacing the existing in-memory table.
-
-### Logging
-
-Logging is configured with log4net in `app.config`. The active log path is set by `ErrorHandler.SetLogPath()` to:
-
-```text
-<App_PathLocalData>\<Product>.log
-```
-
-The log records the procedure, user, machine, active workbook filename, and exception description.
-
+|Software                                   |Dependency                 |Project                    |
+|:------------------------------------------|:--------------------------|:--------------------------|
+|[Microsoft Visual Studio](https://www.visualstudio.com/vs/whatsnew/)|Solution|VSTO|
+|[Microsoft Office Developer Tools](https://visualstudio.microsoft.com/vs/features/office-tools/)|Solution|VSTO|
+|[Microsoft Excel](https://www.microsoft.com/en-au/software-download/office)|Project|VBA, VSTO|
+|[Extensible Markup Language (XML)](https://www.rondebruin.nl/win/s2/win001.htm)|Ribbon|VBA, VSTO|
+|[Log4Net](https://www.nuget.org/packages/log4net/) |Error Logging |VSTO|
+|[ScreenToGif](http://www.screentogif.com/)|Read Me|VBA, VSTO|
+|[Snagit](http://discover.techsmith.com/snagit-non-brand-desktop/?gclid=CNzQiOTO09UCFVoFKgod9EIB3g)|Read Me|VBA, VSTO|
+|Badges ([Library](https://shields.io/), [Custom](https://rozaxe.github.io/factory/), [Star/Fork](http://githubbadges.com))|Read Me|VBA, VSTO|
+<br>
 
 <a id="user-content-install" class="anchor" href="#install" aria-hidden="true"> </a>
 ## Building
@@ -92,109 +76,6 @@ The main project file is `ExcelScriptTools.csproj`. The debug output is written 
 5. Use the Script Help ribbon to run the available commands.
 
 Debug startup uses the add-in's generated VSTO manifest and requires the Visual Studio Tools for Office runtime and a valid Office development environment.
-
-## Publishing and Deployment
-
-The project is configured for ClickOnce deployment. The publish URL and certificate settings are stored in `ExcelScriptTools.csproj`.
-
-The deployment URL is set in application settings to:
-
-```text
-https://raw.githubusercontent.com/Excel-projects/Script-Help/master/publish/
-```
-
-Before publishing, update the following project settings:
-
-1. `PublishUrl` to the target ClickOnce deployment location.
-2. `ApplicationVersion` to the next release version.
-3. `ProductName`, `PublisherName`, `SupportUrl`, and `OfficeApplicationDescription` as needed.
-4. `App_PathDeploy` and `App_PathReadMe` in `app.config` and `Properties\Settings.settings`.
-5. `ManifestCertificateThumbprint` and signing key settings for an approved deployment certificate.
-
-Signing certificates are sensitive deployment assets and must not be stored as repository secrets. Before deployment, verify that the signing certificate is available on the build machine and issued by the appropriate trusted publisher.
-
-### Publish in Visual Studio
-
-1. Open `ExcelScriptTools.csproj` properties.
-2. Select the Publishing page.
-3. Confirm the publish location and installation URL.
-4. Increment the application version or disable automatic revision increment intentionally.
-5. Set the Release configuration.
-6. Build and publish the add-in.
-7. Verify the `.vsto` manifest and application files are available at the deployment location.
-8. Test installation and startup in a clean Windows/Excel user profile.
-
-The repository's existing `publish` directory is an output artifact. Production publishing should be performed only after the intended release location and certificate have been verified.
-
-### ClickOnce updates
-
-Updates are enabled with a zero-day update interval, so ClickOnce checks for updates according to the deployment configuration. Test the following on every release:
-
-- new installation
-- upgrade from the previous version
-- add-in load/unload
-- ribbon creation
-- local JSON creation and migration
-- log file creation
-- workbook range and table commands
-
-## Source Layout
-
-```text
-App_Data/              Default JSON lookup and graph data
-Properties/            Assembly and application settings
-Resources/             Ribbon and task pane images
-Scripts/               Ribbon, formula, data, logging, and syntax code
-TaskPane/              WinForms task pane controls
-publish/               Existing ClickOnce publish output
-Ribbon.xml             Custom ribbon XML
-ThisAddIn.cs           VSTO add-in startup and Excel event handling
-ExcelScriptTools.csproj
-ExcelScriptTools.sln
-```
-
-## Troubleshooting
-
-- **The add-in does not load:** confirm Office, VSTO runtime, trust, certificate, and ClickOnce installation settings.
-- **JSON data is missing or invalid:** restore the default files under `App_Data` or delete/recreate the local data copy after preserving any required custom values.
-- **The log file is not created:** verify that `App_PathLocalData` exists and that the current user can write to it.
-- **A Ribbon command is disabled:** open a workbook and select a valid range or Excel table, and check the command prerequisites.
-- **Publishing fails:** verify the UNC/network share, Office tools installation, signing certificate, and application version.
-
-<br>
-
-<a id="user-content-dependencies" class="anchor" href="#dependencies" aria-hidden="true"> </a>
-## Dependencies
-<br>
-  
-|Software                                   |Dependency                 |Project                    |
-|:------------------------------------------|:--------------------------|:--------------------------|
-|[Microsoft Visual Studio](https://www.visualstudio.com/vs/whatsnew/)|Solution|VSTO|
-|[Microsoft Office Developer Tools](https://visualstudio.microsoft.com/vs/features/office-tools/)|Solution|VSTO|
-|[Microsoft Excel](https://www.microsoft.com/en-au/software-download/office)|Project|VBA, VSTO|
-|[Extensible Markup Language (XML)](https://www.rondebruin.nl/win/s2/win001.htm)|Ribbon|VBA, VSTO|
-|[Log4Net](https://www.nuget.org/packages/log4net/) |Error Logging |VSTO|
-|[ScreenToGif](http://www.screentogif.com/)|Read Me|VBA, VSTO|
-|[Snagit](http://discover.techsmith.com/snagit-non-brand-desktop/?gclid=CNzQiOTO09UCFVoFKgod9EIB3g)|Read Me|VBA, VSTO|
-|Badges ([Library](https://shields.io/), [Custom](https://rozaxe.github.io/factory/), [Star/Fork](http://githubbadges.com))|Read Me|VBA, VSTO|
-<br>
-
-<a id="user-content-glossary-of-terms" class="anchor" href="#glossary-of-terms" aria-hidden="true"> </a>
-## Glossary of Terms
-<br>
-  
-| Term                      | Meaning                                                                                  |
-|:--------------------------|:-----------------------------------------------------------------------------------------|
-| COM |Component Object Model (COM) is a binary-interface standard for software components introduced by Microsoft in 1993. It is used to enable inter-process communication and dynamic object creation in a large range of programming languages. COM is the basis for several other Microsoft technologies and frameworks, including OLE, OLE Automation, ActiveX, COM+, DCOM, the Windows shell, DirectX, UMDF and Windows Runtime.  |
-| DAX |Data Analysis Expressions (DAX) is a library of functions and operators that can be combined to build formulas and expressions in Power BI, Analysis Services, and Power Pivot in Excel. DAX formulas are very similar to Excel formulas.|
-| DQL |DQL is used to query Documentum which is a content management system used to create, manage, deliver, and archive all types of content from text documents and spreadsheets to digital images, HTML, and XML components. DQL uses syntax that is a superset of ANSI-standard SQL (Structured Query Language) DQL statements operate on objects and sometimes on tables/rows but SQL statements operate only on tables/rows |
-| HTML|Hypertext Markup Language is the standard markup language for creating web pages and web applications|
-| PL/SQL |PL/SQL (Procedural Language/Structured Query Language) is Oracle Corporation's procedural extension for SQL and the Oracle relational database |
-| T-SQL |Transact-SQL (T-SQL) is Microsoft's and Sybase's proprietary extension to SQL. SQL, the acronym for Structured Query Language | 
-| UNION |The SQL UNION operator combines the result of two or more SELECT statements.|
-| VSTO |Visual Studio Tools for Office (VSTO) is a set of development tools available in the form of a Visual Studio add-in (project templates) and a runtime that allows Microsoft Office 2003 and later versions of Office applications to host the .NET Framework Common Language Runtime (CLR) to expose their functionality via .NET.|
-| XML|Extensible Markup Language (XML) is a markup language that defines a set of rules for encoding documents in a format that is both human-readable and machine-readable.The design goals of XML emphasize simplicity, generality, and usability across the Internet. It is a textual data format with strong support via Unicode for different human languages. Although the design of XML focuses on documents, the language is widely used for the representation of arbitrary data structures such as those used in web services.|
-<br>
 
 <a id="user-content-functionality" class="anchor" href="#functionality" aria-hidden="true"> </a>
 ## Functionality 
@@ -388,4 +269,135 @@ VBA
 <a id="user-content-copyright" class="anchor" href="#copyright" aria-hidden="true"> </a>
 #### Copyright (Label)
 * The author’s name
+
+## Configuration
+
+### Application settings
+
+Application settings are maintained in `app.config` and `Properties\Settings.settings`. Visual Studio generates `Properties\Settings.Designer.cs` from `Properties\Settings.settings`.
+
+The settings include:
+
+- table and column names
+- date and time formats
+- script delimiters and null text
+- ribbon group visibility
+- local data path
+- deployment and documentation URLs
+
+Most user-editable settings can be changed from the add-in Settings task pane. Restart or reload the add-in when a setting requires it.
+
+### Local JSON data
+
+The add-in maintains lookup and graph data in JSON files under `App_Data`:
+
+- `TableAlias.json`
+- `DateFormat.json`
+- `TimeFormat.json`
+- `GraphData.json`
+- `GraphDataResults.json`
+
+Default files are copied to the user's local data directory when they are missing. The active path is stored in `App_PathLocalData` and is resolved by `Scripts\Data.cs`.
+
+For network-deployed ClickOnce installations, the add-in uses a directory below Local Application Data. For local/development installations, it uses the add-in deployment location.
+
+Keep the JSON files as arrays of objects. Every row must contain exactly the case-sensitive columns in the models in `Scripts\JsonTableData.cs`; missing, duplicate, or unexpected columns are rejected. String columns accept strings or null. Integer columns require 32-bit JSON integers, and `VALUE` requires a finite JSON number; numeric strings and null numeric values are rejected. Empty arrays are allowed. Invalid files are reported without replacing the existing in-memory table.
+
+### Logging
+
+Logging is configured with log4net in `app.config`. The active log path is set by `ErrorHandler.SetLogPath()` to:
+
+```text
+<App_PathLocalData>\<Product>.log
+```
+
+The log records the procedure, user, machine, active workbook filename, and exception description.
+
+
+## Publishing and Deployment
+
+The project is configured for ClickOnce deployment. The publish URL and certificate settings are stored in `ExcelScriptTools.csproj`.
+
+The deployment URL is set in application settings to:
+
+```text
+https://raw.githubusercontent.com/Excel-projects/Script-Help/master/publish/
+```
+
+Before publishing, update the following project settings:
+
+1. `PublishUrl` to the target ClickOnce deployment location.
+2. `ApplicationVersion` to the next release version.
+3. `ProductName`, `PublisherName`, `SupportUrl`, and `OfficeApplicationDescription` as needed.
+4. `App_PathDeploy` and `App_PathReadMe` in `app.config` and `Properties\Settings.settings`.
+5. `ManifestCertificateThumbprint` and signing key settings for an approved deployment certificate.
+
+Signing certificates are sensitive deployment assets and must not be stored as repository secrets. Before deployment, verify that the signing certificate is available on the build machine and issued by the appropriate trusted publisher.
+
+### Publish in Visual Studio
+
+1. Open `ExcelScriptTools.csproj` properties.
+2. Select the Publishing page.
+3. Confirm the publish location and installation URL.
+4. Increment the application version or disable automatic revision increment intentionally.
+5. Set the Release configuration.
+6. Build and publish the add-in.
+7. Verify the `.vsto` manifest and application files are available at the deployment location.
+8. Test installation and startup in a clean Windows/Excel user profile.
+
+The repository's existing `publish` directory is an output artifact. Production publishing should be performed only after the intended release location and certificate have been verified.
+
+### ClickOnce updates
+
+Updates are enabled with a zero-day update interval, so ClickOnce checks for updates according to the deployment configuration. Test the following on every release:
+
+- new installation
+- upgrade from the previous version
+- add-in load/unload
+- ribbon creation
+- local JSON creation and migration
+- log file creation
+- workbook range and table commands
+
+## Troubleshooting
+
+- **The add-in does not load:** confirm Office, VSTO runtime, trust, certificate, and ClickOnce installation settings.
+- **JSON data is missing or invalid:** restore the default files under `App_Data` or delete/recreate the local data copy after preserving any required custom values.
+- **The log file is not created:** verify that `App_PathLocalData` exists and that the current user can write to it.
+- **A Ribbon command is disabled:** open a workbook and select a valid range or Excel table, and check the command prerequisites.
+- **Publishing fails:** verify the UNC/network share, Office tools installation, signing certificate, and application version.
+
+<br>
+
+## Source Layout
+
+```text
+App_Data/              Default JSON lookup and graph data
+Properties/            Assembly and application settings
+Resources/             Ribbon and task pane images
+Scripts/               Ribbon, formula, data, logging, and syntax code
+TaskPane/              WinForms task pane controls
+publish/               Existing ClickOnce publish output
+Ribbon.xml             Custom ribbon XML
+ThisAddIn.cs           VSTO add-in startup and Excel event handling
+ExcelScriptTools.csproj
+ExcelScriptTools.sln
+```
+
+<a id="user-content-glossary-of-terms" class="anchor" href="#glossary-of-terms" aria-hidden="true"> </a>
+## Glossary of Terms
+<br>
+
+| Term                      | Meaning                                                                                  |
+|:--------------------------|:-----------------------------------------------------------------------------------------|
+| COM |Component Object Model (COM) is a binary-interface standard for software components introduced by Microsoft in 1993. It is used to enable inter-process communication and dynamic object creation in a large range of programming languages. COM is the basis for several other Microsoft technologies and frameworks, including OLE, OLE Automation, ActiveX, COM+, DCOM, the Windows shell, DirectX, UMDF and Windows Runtime.  |
+| DAX |Data Analysis Expressions (DAX) is a library of functions and operators that can be combined to build formulas and expressions in Power BI, Analysis Services, and Power Pivot in Excel. DAX formulas are very similar to Excel formulas.|
+| DQL |DQL is used to query Documentum which is a content management system used to create, manage, deliver, and archive all types of content from text documents and spreadsheets to digital images, HTML, and XML components. DQL uses syntax that is a superset of ANSI-standard SQL (Structured Query Language) DQL statements operate on objects and sometimes on tables/rows but SQL statements operate only on tables/rows |
+| HTML|Hypertext Markup Language is the standard markup language for creating web pages and web applications|
+| PL/SQL |PL/SQL (Procedural Language/Structured Query Language) is Oracle Corporation's procedural extension for SQL and the Oracle relational database |
+| T-SQL |Transact-SQL (T-SQL) is Microsoft's and Sybase's proprietary extension to SQL. SQL, the acronym for Structured Query Language | 
+| UNION |The SQL UNION operator combines the result of two or more SELECT statements.|
+| VSTO |Visual Studio Tools for Office (VSTO) is a set of development tools available in the form of a Visual Studio add-in (project templates) and a runtime that allows Microsoft Office 2003 and later versions of Office applications to host the .NET Framework Common Language Runtime (CLR) to expose their functionality via .NET.|
+| XML|Extensible Markup Language (XML) is a markup language that defines a set of rules for encoding documents in a format that is both human-readable and machine-readable.The design goals of XML emphasize simplicity, generality, and usability across the Internet. It is a textual data format with strong support via Unicode for different human languages. Although the design of XML focuses on documents, the language is widely used for the representation of arbitrary data structures such as those used in web services.|
+<br>
 
