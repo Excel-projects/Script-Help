@@ -1,0 +1,6 @@
+[
+  { "FormatString": "h:mm:ss AM/PM" },
+  { "FormatString": "hh:mm" },
+  { "FormatString": "hh:mm:ss" },
+  { "FormatString": "hh:mm:ss.s" }
+]

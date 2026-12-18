@@ -1,0 +1,6 @@
+[
+  {"TableName":"dm_document"},
+  {"TableName":"dm_sysobject"},
+  {"TableName":"dual"},
+  {"TableName":"tbl"}
+]
