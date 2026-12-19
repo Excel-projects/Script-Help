@@ -46,16 +46,16 @@ This Add-In is used for cleaning & creating a script for batch loading records i
 ## Dependencies
 <br>
 
-|Software                                   |Dependency                 |Project                    |
-|:------------------------------------------|:--------------------------|:--------------------------|
-|[Microsoft Visual Studio](https://www.visualstudio.com/vs/whatsnew/)|Solution|VSTO|
-|[Microsoft Office Developer Tools](https://visualstudio.microsoft.com/vs/features/office-tools/)|Solution|VSTO|
-|[Microsoft Excel](https://www.microsoft.com/en-au/software-download/office)|Project|VBA, VSTO|
-|[Extensible Markup Language (XML)](https://www.rondebruin.nl/win/s2/win001.htm)|Ribbon|VBA, VSTO|
-|[Log4Net](https://www.nuget.org/packages/log4net/) |Error Logging |VSTO|
-|[ScreenToGif](http://www.screentogif.com/)|Read Me|VBA, VSTO|
-|[Snagit](http://discover.techsmith.com/snagit-non-brand-desktop/?gclid=CNzQiOTO09UCFVoFKgod9EIB3g)|Read Me|VBA, VSTO|
-|Badges ([Library](https://shields.io/), [Custom](https://rozaxe.github.io/factory/), [Star/Fork](http://githubbadges.com))|Read Me|VBA, VSTO|
+|Software                                   |Dependency                 |
+|:------------------------------------------|:--------------------------|
+|[Microsoft Visual Studio](https://www.visualstudio.com/vs/whatsnew/)|Solution|
+|[Microsoft Office Developer Tools](https://visualstudio.microsoft.com/vs/features/office-tools/)|Solution|
+|[Microsoft Excel](https://www.microsoft.com/en-au/software-download/office)|Project|
+|[Extensible Markup Language (XML)](https://www.rondebruin.nl/win/s2/win001.htm)|Ribbon|
+|[Log4Net](https://www.nuget.org/packages/log4net/) |Error Logging |
+|[ScreenToGif](http://www.screentogif.com/)|Read Me|
+|[Snagit](http://discover.techsmith.com/snagit-non-brand-desktop/?gclid=CNzQiOTO09UCFVoFKgod9EIB3g)|Read Me|
+|Badges ([Library](https://shields.io/), [Custom](https://rozaxe.github.io/factory/), [Star/Fork](http://githubbadges.com))|Read Me|
 <br>
 
 <a id="user-content-install" class="anchor" href="#install" aria-hidden="true"> </a>
@@ -230,10 +230,7 @@ Markdown Language
 Markup Language
   - [HTML Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L92-L208) - creates a HTML table structure
   - [XML Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L209-L300) - creates XML structure
-
-<a id="user-content-dax-datatable" class="anchor" href="#dax-datatable" aria-hidden="true"> </a>
-#### DAX DATATABLE
-* Generates a DAX `DATATABLE` expression from the active Excel table. It infers column types, includes only visible rows and columns, and displays the generated expression in the script pane. Empty cells and the configured null text become `BLANK()`.
+  - DAX Data Table - Generates a DAX `DATATABLE` expression from the active Excel table. It infers column types, includes only visible rows and columns, and displays the generated expression in the script pane. Empty cells and the configured null text become `BLANK()`.
 
 <a id="user-content-help" class="anchor" href="#help" aria-hidden="true"> </a>
 ###	Help (Group)
@@ -250,12 +247,11 @@ Markup Language
 #### Add-In Settings (Button)
 
 <kbd>
-VSTO
 <br>
   <img align="left" src="../Images/ReadMe/vsto.ribbon.settings.png" />
 </kbd>
 
-- Types of VSTO Settings
+- Types of Settings
   - Application Settings
     - These settings can only be changed in the project and need to be redeployed
     - They will appear disabled in the form
