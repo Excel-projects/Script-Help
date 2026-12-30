@@ -215,7 +215,7 @@
 					      label="Add Script Formula"
 					      size="large"
 					      screentip="Add Script Formula"
-					      supertip="The each button will change the column formula to the selected script string format."
+					      supertip="Each button will change the column formula to the selected script string format."
 					      keytip="ADD">
 						<button id="btnScriptTypeTSqlCreateTable"
 						        getImage="GetButtonImage"
