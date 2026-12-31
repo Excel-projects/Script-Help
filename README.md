@@ -97,7 +97,7 @@ This Excel ribbon is inserted after the “Home” tab when Excel opens. Listed 
 This custom context menu is only available inside an Excel table. [shortcut menu](https://github.com/Excel-projects/Script-Help/blob/master/CS/Ribbon.xml#L676-L859)
 
 <h1 align="left">
-  <img src="Images/ReadMe/ribbon.rightclick.bmp" />
+  <img src="Images/ReadMe/ribbon.rightclick.png" />
 </h1>
 
 <a id="user-content-keytips" class="anchor" href="#keytips" aria-hidden="true"> </a>
@@ -183,7 +183,7 @@ These buttons have the following constraints:
 #### Add Script Formula (Menu Buttons) [ribbon menu](https://github.com/Excel-projects/Script-Help/blob/master/CS/Ribbon.xml#L307-L516)
 
 <a id="user-content-menu-tsql" class="anchor" href="#menu-tsql" aria-hidden="true"> </a>
-<kbd><a href="#menu-tsql" target="_blank"><img src="CS/Resources/ScriptTypeTSql.png" title="T-SQL (Transact-Structured Query Language)" /></a></kbd>
+<kbd><a href="#menu-tsql" target="_blank"><img src="CS/Resources/ScriptTypeTSql.png" width="16" height="16" title="T-SQL (Transact-Structured Query Language)" /></a></kbd>
 T-SQL (Transact-Structured Query Language)
   - [T-SQL Create Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L10-L115) - This menu item will format the script column to drop/create the table then insert the values
   - [T-SQL Insert Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L116-L213) – This menu item will format the script column to use individual insert statements
@@ -193,7 +193,7 @@ T-SQL (Transact-Structured Query Language)
   - [T-SQL Update Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/TSqlFormula.cs#L554-L658) – This menu item will format the script column to use individual update statements
 
 <a id="user-content-menu-plsql" class="anchor" href="#menu-plsql" aria-hidden="true"> </a>
-<kbd><a href="#menu-plsql" target="_blank"><img src="CS/Resources/ScriptTypePlSql.png" title="PL/SQL (Procedural Language/Structured Query Language)"/></a></kbd>
+<kbd><a href="#menu-plsql" target="_blank"><img src="CS/Resources/ScriptTypePlSql.png" width="16" height="16" title="PL/SQL (Procedural Language/Structured Query Language)"/></a></kbd>
 PL/SQL (Procedural Language/Structured Query Language)
   - [PL/SQL Create Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L10-L118) - This menu item will format the script column to drop/create the table then insert the values
   - [PL/SQL Insert Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L119-L216) – This menu item will format the script column to use individual insert statements
@@ -203,7 +203,7 @@ PL/SQL (Procedural Language/Structured Query Language)
   - [PL/SQL Update Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/PlSqlFormula.cs#L547-L660) – This menu item will format the script column to use individual update statements
 
 <a id="user-content-menu-dql" class="anchor" href="#menu-dql" aria-hidden="true"> </a>
-<kbd><a href="#menu-dql" target="_blank"><img src="CS/Resources/ScriptTypeDql.png" title="DQL (Documentum Query Language)"/></a></kbd>
+<kbd><a href="#menu-dql" target="_blank"><img src="CS/Resources/ScriptTypeDql.png" width="16" height="16" title="DQL (Documentum Query Language)"/></a></kbd>
 DQL (Documentum Query Language)
   - [DQL Append](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L10-L153) – This menu item will format the script column to be used in an append statement for Documentum (this is used for repeating values)
   - [DQL Append/Locked](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/DqlFormula.cs#L154-L310) – This menu item will format the script column to be used in an append statement for Documentum (this is used for repeating values) and unlocks and then locks the record.
@@ -219,42 +219,16 @@ DQL (Documentum Query Language)
     - Add “WHERE” before the column name in the header you want to use as criteria.
 
 <a id="user-content-menu-github" class="anchor" href="#menu-github" aria-hidden="true"> </a>
-<kbd><a href="#menu-github" target="_blank"><img src="CS/Resources/ScriptTypeGitHub.png" title="GitHub Markdown"/></a></kbd>
+<kbd><a href="#menu-github" target="_blank"><img src="CS/Resources/ScriptTypeGitHub.png" width="16" height="16" title="GitHub Markdown"/></a></kbd>
 Markdown Language
   - [Markdown table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L10-L91) - creates a table format for Markdown Read Me documentation (e.g. GitHub)
 
 <a id="user-content-menu-markup" class="anchor" href="#menu-markup" aria-hidden="true"> </a>
-<kbd><a href="#menu-markup" target="_blank"><img src="CS/Resources/ScriptTypeCode.png" title="Markup Language"/></a></kbd>
+<kbd><a href="#menu-markup" target="_blank"><img src="CS/Resources/ScriptTypeCode.png" width="16" height="16" title="Markup Language"/></a></kbd>
 Markup Language
   - [HTML Table](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L92-L208) - creates a HTML table structure
   - [XML Values](https://github.com/Excel-projects/Script-Help/blob/master/CS/Scripts/Formula/MarkupFormula.cs#L209-L300) - creates XML structure
-
-<a id="user-content-annotate" class="anchor" href="#annotate" aria-hidden="true"> </a>
-###	Annotate (Group)
-
-<a id="user-content-camera" class="anchor" href="#camera" aria-hidden="true"> </a>
-#### Excel Camera(Button)
-
-  - The camera tool allows you to take a snapshot of any selected range of data, table, or graph, and paste it as a linked picture.
-The pasted snapshot can be formatted and resized using picture tools. They can be copied and pasted into Word and PowerPoint documents as well. The image is automatically refreshed if the data changes.
-
-<a id="user-content-snip" class="anchor" href="#snip" aria-hidden="true"> </a>
-#### Snipping Tool (Button)
-
-<img src="Images/ReadMe/snipping_tool.png" alt="snipping_tool" />
-
-  - Capture all or part of your PC screen, add notes, save the snip, or email it from the Snipping Tool window. You can capture any of the following types of snips:
-    - Free-form snip. Draw a free-form shape around an object.
-    - Rectangular snip. Drag the cursor around an object to form a rectangle.
-    - Window snip. Select a window, such as a browser window or dialog box, that you want to capture.
-    - Full-screen snip. Capture the entire screen.
-
-<a id="user-content-psr" class="anchor" href="#psr" aria-hidden="true"> </a>
-#### Problem Step Recorder (Button)
-
-<img src="Images/ReadMe/problem_steps_recorder.png" alt="psr" />
-
-  - Steps Recorder (called Problems Steps Recorder in Windows 7), is a program that helps you troubleshoot a problem on your device by recording the exact steps you took when the problem occurred. You can then send this record to a support professional to help them diagnose the problem.
+  - DAX Data Table - Generates a DAX `DATATABLE` expression from the active Excel table. It infers column types, includes only visible rows and columns, and displays the generated expression in the script pane. Empty cells and the configured null text become `BLANK()`.
 
 <a id="user-content-help" class="anchor" href="#help" aria-hidden="true"> </a>
 ###	Help (Group)

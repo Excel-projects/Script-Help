@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7871501">
+	<PropertyGroup>
+	<NodeJsDir>$(MSBuildExtensionsPath)\Microsoft\VisualStudio\NodeJs</NodeJsDir>
+	<NpmPath>$(NodeJsDir)\npm.cmd</NpmPath>
+	<StartupCommand>set "PATH=$(NodeJsDir);%PATH%"&amp;&amp; "$(NpmPath)" start</StartupCommand>
+	<BuildCommand>set "PATH=$(NodeJsDir);%PATH%"&amp;&amp; "$(NpmPath)" run build:dev</BuildCommand>
+	<ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+	<ShouldRunBuildScript>true</ShouldRunBuildScript>
+	<BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
+	</PropertyGroup>
+</Project>

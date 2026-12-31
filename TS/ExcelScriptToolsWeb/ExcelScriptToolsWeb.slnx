@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ExcelScriptToolsWeb.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
