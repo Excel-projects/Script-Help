@@ -1,4 +1,4 @@
-# Script Help Excel Web Add-in
+# Excel Script Tools Web Add-in
 
 `ExcelScriptToolsWeb` is the modern Office.js migration project for the existing Script Help Excel VSTO add-in. It is developed alongside the .NET Framework 4.8 VSTO project; the VSTO project and the repository-root README are intentionally unchanged.
 
