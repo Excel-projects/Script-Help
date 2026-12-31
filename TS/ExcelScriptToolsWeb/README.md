@@ -2,17 +2,17 @@
 
 `ExcelScriptToolsWeb` is the modern Office.js migration project for the existing Script Help Excel VSTO add-in. It is developed alongside the .NET Framework 4.8 VSTO project; the VSTO project and the repository-root README are intentionally unchanged.
 
-This is an incremental migration, not a feature-complete replacement. The current working slice is the worksheet manager. The feature inventory, compatibility decisions, and remaining work are tracked in [FEATURE-PARITY.md](FEATURE-PARITY.md).
+This is an incremental migration, not a feature-complete replacement. The current web add-in includes worksheet management and table data cleaning/formatting tools. The feature inventory, compatibility decisions, and remaining work are tracked in [FEATURE-PARITY.md](FEATURE-PARITY.md).
 
 ## Architecture
 
 - `manifest.xml` is the Excel add-in-only XML manifest. It declares a Script Help custom Ribbon tab and opens the React task pane.
-- `src/taskpane/components/App.tsx` contains the worksheet-manager UI, built with React and Fluent UI.
-- `src/taskpane/taskpane.ts` contains the Excel JavaScript API operations, isolated from the UI.
+- `src/taskpane/components/App.tsx` contains worksheet management and table data-tool UI, built with React and Fluent UI.
+- `src/taskpane/taskpane.ts` contains worksheet and table operations through the Excel JavaScript API, isolated from the UI.
 - `webpack.config.js` builds the task pane and copies manifest/assets. HTTPS is used for local development. A production build requires an explicit HTTPS hosting URL.
 - No API/backend is included: the current features operate directly on the workbook. Add a C# API or shared .NET library only if later migrations require capabilities that cannot safely or practically run in Office.js.
 
-The Office.js requirement set in the manifest is ExcelApi 1.2. Listing, activation, and worksheet position use ExcelApi 1.1; changing worksheet visibility requires ExcelApi 1.2. The supported Office hosts and versions must be confirmed against Microsoft's requirement-set availability and tested in each target Excel client before release.
+The Office.js requirement set in the manifest is ExcelApi 1.9. Listing, activation, worksheet position, and visibility use earlier ExcelApi versions; the data tools use active-cell table lookup available by ExcelApi 1.9. The supported Office hosts and versions must be confirmed against Microsoft's requirement-set availability and tested in each target Excel client before release.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ npm stop
 3. Keep the local server running and ensure the browser can trust/reach the development HTTPS endpoint. Use a supported Microsoft 365 test tenant.
 4. Remove the sideloaded add-in in Excel when finished.
 
-The web-host sideload flow and worksheet operations have not yet been exercised in a live Excel host in this repository; see the test checklist in `FEATURE-PARITY.md`.
+The web-host sideload flow and worksheet/data operations have not yet been exercised in a live Excel host in this repository; see the test checklist in `FEATURE-PARITY.md`.
 
 ## Build and deployment
 
@@ -72,7 +72,7 @@ The build replaces the local development origin in the copied manifest. It fails
 
 ## Security and data handling
 
-- The manifest requests `ReadWriteDocument` because it changes worksheet visibility and position.
+- The manifest requests `ReadWriteDocument` because the add-in changes worksheet visibility/position and table cell contents/formatting.
 - The web add-in does not contain credentials, access tokens, an API, or an external workbook-data upload path.
 - Office.js calls are scoped to the active workbook and failures are shown in the task pane rather than silently ignored.
 - Workbook content should not be sent to a future service unless that service has an explicit data-minimization, authentication, authorization, and privacy design.
@@ -84,7 +84,7 @@ At this dependency-lock snapshot, `npm audit --omit=dev` reports zero vulnerabil
 
 ## Migration and known limitations
 
-- The old VSTO UI, formula generators, table/data tools, lookup/configuration screens, logging, ClickOnce publishing, and Windows integrations have not all been migrated. The parity matrix marks each feature's state and proposed alternative.
+- The old VSTO UI, formula generators, table styling, lookup/configuration screens, logging, ClickOnce publishing, and Windows integrations have not all been migrated. Table duplicate removal and calculation are implemented; Show Formulas is supported only in Excel desktop. The parity matrix marks each feature's state and proposed alternative.
 - Office.js runs in a sandboxed web runtime and cannot use Excel COM, VSTO custom task panes, WinForms, the Windows registry, arbitrary local files, ACL APIs, or ClickOnce. Use Office.js, browser UI/storage, a secured backend, or an explicitly documented manual alternative where possible.
 - Add-in commands and task panes do not reproduce Excel Backstage custom UI or arbitrary right-click context-menu commands exactly. Recreate those operations as custom Ribbon commands/task-pane actions or use supported built-in Excel commands.
 - Excel JavaScript API support varies by requirement set, Excel client, and update channel. Guard future optional APIs with `Office.context.requirements.isSetSupported` and update the manifest's minimum only when required.
@@ -92,4 +92,4 @@ At this dependency-lock snapshot, `npm audit --omit=dev` reports zero vulnerabil
 
 ## Outstanding implementation work
 
-See [FEATURE-PARITY.md](FEATURE-PARITY.md) for the full inventory. The next migration slices are the script-generation engine and settings/lookup data, followed by table cleaning/formatting, the script/data/graph panes, help/about commands, event parity, and platform-specific alternatives. Add automated unit tests alongside each portable business-rule migration and host integration tests for Office.js behavior.
+See [FEATURE-PARITY.md](FEATURE-PARITY.md) for the full inventory. The next migration slices are the script-generation engine and settings/lookup data, followed by table styling, the script/data/graph panes, help/about commands, event parity, and platform-specific alternatives. Add automated unit tests alongside each portable business-rule migration and host integration tests for Office.js behavior.

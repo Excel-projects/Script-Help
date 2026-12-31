@@ -4,8 +4,8 @@
   <Version>1.0.0.0</Version>
   <ProviderName>Excel-projects</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="Worksheet Manager"/>
-  <Description DefaultValue="Manage worksheets in Excel."/>
+  <DisplayName DefaultValue="Script Tools"/>
+  <Description DefaultValue="Manage worksheets and clean or format Excel tables."/>
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
   <SupportUrl DefaultValue="https://github.com/Excel-projects/Script-Help"/>
@@ -13,8 +13,8 @@
     <Host Name="Workbook"/>
   </Hosts>
   <Requirements>
-    <Sets DefaultMinVersion="1.2">
-      <Set Name="ExcelApi" MinVersion="1.2"/>
+    <Sets DefaultMinVersion="1.9">
+      <Set Name="ExcelApi" MinVersion="1.9"/>
     </Sets>
   </Requirements>
   <DefaultSettings>
@@ -73,14 +73,14 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="Worksheet Manager is ready"/>
-        <bt:String id="CommandsGroup.Label" DefaultValue="Worksheet Tools"/>
-        <bt:String id="TaskpaneButton.Label" DefaultValue="Open Worksheet Manager"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Script Help is ready"/>
+        <bt:String id="CommandsGroup.Label" DefaultValue="Script Help Tools"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Open Script Help"/>
         <bt:String id="ScriptHelp.Tab.Label" DefaultValue="Script Tools (Web)"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Open Worksheet Manager from the Script Tools (Web) tab."/>
-        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open the Worksheet Manager task pane."/>
+        <bt:String id="GetStarted.Description" DefaultValue="Open Script Help from the Script Tools (Web) tab."/>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open worksheet management and table data tools."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

@@ -32747,9 +32747,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBar/MessageBar.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBarBody/MessageBarBody.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-button/lib/components/Button/Button.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-button/lib/components/Button/Button.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBar/MessageBar.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBarBody/MessageBarBody.js");
 /* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-spinner/lib/components/Spinner/Spinner.js");
 /* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-text/lib/components/Text/Text.js");
 /* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/Table/Table.js");
@@ -32761,32 +32761,58 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-field/lib/components/Field/Field.js");
 /* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-combobox/lib/components/Dropdown/Dropdown.js");
 /* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-combobox/lib/components/Option/Option.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@griffel/react/src/makeStyles.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/tokens/lib/tokens.js");
-/* harmony import */ var _taskpane__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../taskpane */ "./src/taskpane/taskpane.ts");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-input/lib/components/Input/Input.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/Tooltip.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@griffel/react/src/makeStyles.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/tokens/lib/tokens.js");
+/* harmony import */ var _taskpane__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../taskpane */ "./src/taskpane/taskpane.ts");
 
 
 
 
-const useStyles = (0,_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.makeStyles)({
+const useStyles = (0,_fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__.makeStyles)({
     root: { padding: "16px", minHeight: "100vh", boxSizing: "border-box" },
+    navigation: { display: "flex", gap: "8px", marginBottom: "16px", flexWrap: "wrap" },
     toolbar: { display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" },
+    section: { display: "grid", gap: "16px" },
+    toolRows: { display: "grid", gap: "12px" },
+    toolRow: {
+        display: "grid",
+        gridTemplateColumns: "minmax(150px, 1fr) minmax(0, 1fr)",
+        alignItems: "center",
+        gap: "12px",
+    },
+    toolButton: { width: "100%" },
+    dateActions: { display: "grid", gap: "8px" },
+    input: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.tokens.colorNeutralBackground2 },
     table: { width: "100%" },
-    activeRow: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.tokens.colorNeutralBackground1Hover },
+    activeRow: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.tokens.colorNeutralBackground1Hover },
     actionCell: { display: "flex", gap: "8px", alignItems: "center" },
     empty: { marginTop: "16px" },
+    hint: { color: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.tokens.colorNeutralForeground2 },
 });
 function App() {
     const styles = useStyles();
+    const [view, setView] = react__WEBPACK_IMPORTED_MODULE_1__.useState("worksheets");
     const [worksheets, setWorksheets] = react__WEBPACK_IMPORTED_MODULE_1__.useState([]);
     const [loading, setLoading] = react__WEBPACK_IMPORTED_MODULE_1__.useState(true);
+    const [busy, setBusy] = react__WEBPACK_IMPORTED_MODULE_1__.useState(false);
     const [error, setError] = react__WEBPACK_IMPORTED_MODULE_1__.useState(null);
+    const [notice, setNotice] = react__WEBPACK_IMPORTED_MODULE_1__.useState(null);
+    const [replacement, setReplacement] = react__WEBPACK_IMPORTED_MODULE_1__.useState("NULL");
+    const [delimiter, setDelimiter] = react__WEBPACK_IMPORTED_MODULE_1__.useState(";");
+    const [dateFormat, setDateFormat] = react__WEBPACK_IMPORTED_MODULE_1__.useState("dd-mmm-yyyy");
+    const [timeFormat, setTimeFormat] = react__WEBPACK_IMPORTED_MODULE_1__.useState("h:mm:ss AM/PM");
+    const [showFormulas, setShowFormulas] = react__WEBPACK_IMPORTED_MODULE_1__.useState(false);
+    const supportsShowFormulas = Office.context.requirements.isSetSupported("ExcelApiDesktop", "1.1");
+    const working = loading || busy;
     const hasHiddenWorksheets = worksheets.some((worksheet) => worksheet.visibility !== "Visible");
     const refresh = react__WEBPACK_IMPORTED_MODULE_1__.useCallback(async () => {
         setLoading(true);
         setError(null);
+        setNotice(null);
         try {
-            const items = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_18__.listWorksheets)();
+            const items = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.listWorksheets)();
             setWorksheets(items.sort((left, right) => left.position - right.position));
         }
         catch (caught) {
@@ -32799,9 +32825,19 @@ function App() {
     react__WEBPACK_IMPORTED_MODULE_1__.useEffect(() => {
         void refresh();
     }, [refresh]);
-    const runAction = async (action) => {
+    react__WEBPACK_IMPORTED_MODULE_1__.useEffect(() => {
+        if (supportsShowFormulas) {
+            void (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.getShowFormulas)()
+                .then(setShowFormulas)
+                .catch((caught) => {
+                setError(caught instanceof Error ? caught.message : "Unable to read the Show Formulas setting.");
+            });
+        }
+    }, [supportsShowFormulas]);
+    const runWorksheetAction = async (action) => {
         setLoading(true);
         setError(null);
+        setNotice(null);
         try {
             await action();
             await refresh();
@@ -32811,11 +32847,40 @@ function App() {
             setLoading(false);
         }
     };
-    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("main", { className: styles.root, children: [error && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.MessageBar, { intent: "error", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.MessageBarBody, { children: error }) })), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolbar, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.Button, { appearance: "primary", onClick: () => void refresh(), disabled: loading, children: "Refresh" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.Button, { onClick: () => void runAction(_taskpane__WEBPACK_IMPORTED_MODULE_18__.sortWorksheetsAscending), disabled: loading || hasHiddenWorksheets, children: "Sort A-Z" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.Button, { onClick: () => void runAction(_taskpane__WEBPACK_IMPORTED_MODULE_18__.sortWorksheetsDescending), disabled: loading || hasHiddenWorksheets, children: "Sort Z-A" })] }), loading ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.Spinner, { label: "Working with the workbook" })) : worksheets.length === 0 ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { className: styles.empty, children: "No worksheets were found." })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__.Table, { "aria-label": "Workbook worksheets", className: styles.table, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.TableHeader, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.TableRow, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Name" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Visibility" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Actions" })] }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__.TableBody, { children: worksheets.map((worksheet) => ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.TableRow, { className: worksheet.isActive ? styles.activeRow : undefined, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: [worksheet.name, worksheet.isActive ? " (active)" : ""] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__.Field, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__.Dropdown, { "aria-label": `Visibility for ${worksheet.name}`, value: worksheet.visibility, selectedOptions: [worksheet.visibility], onOptionSelect: (_, data) => {
-                                                if (typeof data.optionValue === "string") {
-                                                    void runAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_18__.setWorksheetVisibility)(worksheet.id, data.optionValue));
-                                                }
-                                            }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "Visible", children: "Visible" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "Hidden", children: "Hidden" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "VeryHidden", children: "Very Hidden" })] }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.actionCell, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.Button, { size: "small", disabled: worksheet.isActive || loading || hasHiddenWorksheets, onClick: () => void runAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_18__.activateWorksheet)(worksheet.id)), children: "Activate" }) }) })] }, worksheet.id))) })] }))] }));
+    const runDataAction = async (action) => {
+        setBusy(true);
+        setError(null);
+        setNotice(null);
+        try {
+            setNotice(await action());
+        }
+        catch (caught) {
+            setError(caught instanceof Error ? caught.message : "The data operation failed.");
+        }
+        finally {
+            setBusy(false);
+        }
+    };
+    const showWorksheets = view === "worksheets";
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("main", { className: styles.root, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.navigation, role: "tablist", "aria-label": "Script Help features", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: showWorksheets ? "primary" : "secondary", role: "tab", "aria-selected": showWorksheets, onClick: () => setView("worksheets"), children: "Worksheets" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: showWorksheets ? "secondary" : "primary", role: "tab", "aria-selected": !showWorksheets, onClick: () => setView("data"), children: "Data Tools" })] }), error && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.MessageBar, { intent: "error", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.MessageBarBody, { children: error }) })), notice && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.MessageBar, { intent: "success", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.MessageBarBody, { children: notice }) })), showWorksheets ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolbar, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Refresh", description: "Refresh the list of sheets and visibility type", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: "primary", onClick: () => void refresh(), disabled: working, children: "Refresh" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "A-Z", description: "Sort the sheets by name in A-Z order", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { onClick: () => void runWorksheetAction(_taskpane__WEBPACK_IMPORTED_MODULE_20__.sortWorksheetsAscending), disabled: working || hasHiddenWorksheets, children: "A-Z" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Z-A", description: "Sort the sheets by name in Z-A order", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { onClick: () => void runWorksheetAction(_taskpane__WEBPACK_IMPORTED_MODULE_20__.sortWorksheetsDescending), disabled: working || hasHiddenWorksheets, children: "Z-A" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.calculateNow)(); return "Calculation complete."; }), children: "Calculate Now" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { "aria-pressed": showFormulas, appearance: showFormulas ? "primary" : "secondary", disabled: working || !supportsShowFormulas, onClick: () => void runDataAction(async () => {
+                                    const enabled = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.toggleShowFormulas)();
+                                    setShowFormulas(enabled);
+                                    return enabled ? "Formulas are now displayed." : "Formula results are now displayed.";
+                                }), children: "Show Formulas" })] }), loading ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.Spinner, { label: "Working with the workbook" })) : worksheets.length === 0 ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { className: styles.empty, children: "No worksheets were found." })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__.Table, { "aria-label": "Workbook worksheets", className: styles.table, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.TableHeader, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.TableRow, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Name" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Visibility" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Actions" })] }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__.TableBody, { children: worksheets.map((worksheet) => ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.TableRow, { className: worksheet.isActive ? styles.activeRow : undefined, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: [worksheet.name, worksheet.isActive ? " (active)" : ""] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__.Field, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__.Dropdown, { "aria-label": `Visibility for ${worksheet.name}`, value: worksheet.visibility, selectedOptions: [worksheet.visibility], onOptionSelect: (_, data) => {
+                                                        const optionValue = data.optionValue;
+                                                        if (isWorksheetVisibility(optionValue)) {
+                                                            void runWorksheetAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.setWorksheetVisibility)(worksheet.id, optionValue));
+                                                        }
+                                                    }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "Visible", children: "Visible" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "Hidden", children: "Hidden" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "VeryHidden", children: "Very Hidden" })] }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.actionCell, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Activate worksheet", description: "Make this the active worksheet", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { size: "small", disabled: worksheet.isActive || working || hasHiddenWorksheets, onClick: () => void runWorksheetAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.activateWorksheet)(worksheet.id)), children: "Activate" }) }) }) })] }, worksheet.id))) })] }))] })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { className: styles.section, "aria-label": "Data cleaning and formatting", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { className: styles.hint, children: "Select a cell in the table first. Table actions affect its data rows; date and time formats apply to the selected table column." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRows, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Clean Data", description: "This feature removes all nonprintable characters from text and trims leading and trailing spaces.", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: "primary", className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Cleaned ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.cleanTableData)()} cell(s).`), children: "Clean Data" }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Update blank values", description: "Replaces the zero string values", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Replaced ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.replaceTableBlanks)(replacement)} blank cell(s) with ${replacement}.`), children: "Update Blanks" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Replacement value", className: styles.input, value: replacement, onChange: (_, data) => setReplacement(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Separate Values", description: "Separate values into new rows from the selected column by a delimited string value setting", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Added ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.separateTableValues)(delimiter)} row(s) from the selected column.`), children: "Separate Values" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Delimiter", className: styles.input, value: delimiter, onChange: (_, data) => setDelimiter(data.value), disabled: working, maxLength: 1 })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Format Date Columns", description: "Update the default date format of the current column that has a date without a zero string value", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.formatSelectedTableColumn)(dateFormat); return `Formatted the selected table column as ${dateFormat}.`; }), children: "Format Date" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Date number format", className: styles.input, value: dateFormat, onChange: (_, data) => setDateFormat(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Format Time Columns", description: "Update the default time format of the selected column", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.formatSelectedTableColumn)(timeFormat); return `Formatted the selected table column as ${timeFormat}.`; }), children: "Format Time" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Time number format", className: styles.input, value: timeFormat, onChange: (_, data) => setTimeFormat(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => {
+                                        const result = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.removeDuplicateTableRows)();
+                                        return `Removed ${result.removed} duplicate row(s); ${result.uniqueRemaining} unique row(s) remain.`;
+                                    }), children: "Remove Duplicates" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Clear Interior Color", description: "Clear the interior color of cells in the current table", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.clearTableInteriorColor)(); return "Cleared table interior colors."; }), children: "Clear Interior Color" }) }) })] }), busy && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.Spinner, { label: "Updating table" })] }))] }));
+}
+function VstoTooltip({ title, description, children, }) {
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.Tooltip, { content: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { weight: "semibold", children: title }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("br", {}), description] }), relationship: "description", children: children }));
+}
+function isWorksheetVisibility(value) {
+    return value === "Visible" || value === "Hidden" || value === "VeryHidden";
 }
 
 
@@ -32857,11 +32922,22 @@ Office.onReady(() => {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   activateWorksheet: function() { return /* binding */ activateWorksheet; },
+/* harmony export */   calculateNow: function() { return /* binding */ calculateNow; },
+/* harmony export */   cleanTableData: function() { return /* binding */ cleanTableData; },
+/* harmony export */   clearTableInteriorColor: function() { return /* binding */ clearTableInteriorColor; },
+/* harmony export */   formatAllDateColumns: function() { return /* binding */ formatAllDateColumns; },
+/* harmony export */   formatSelectedTableColumn: function() { return /* binding */ formatSelectedTableColumn; },
+/* harmony export */   getShowFormulas: function() { return /* binding */ getShowFormulas; },
 /* harmony export */   listWorksheets: function() { return /* binding */ listWorksheets; },
+/* harmony export */   removeDuplicateTableRows: function() { return /* binding */ removeDuplicateTableRows; },
+/* harmony export */   replaceTableBlanks: function() { return /* binding */ replaceTableBlanks; },
+/* harmony export */   separateTableValues: function() { return /* binding */ separateTableValues; },
 /* harmony export */   setWorksheetVisibility: function() { return /* binding */ setWorksheetVisibility; },
 /* harmony export */   sortWorksheetsAscending: function() { return /* binding */ sortWorksheetsAscending; },
-/* harmony export */   sortWorksheetsDescending: function() { return /* binding */ sortWorksheetsDescending; }
+/* harmony export */   sortWorksheetsDescending: function() { return /* binding */ sortWorksheetsDescending; },
+/* harmony export */   toggleShowFormulas: function() { return /* binding */ toggleShowFormulas; }
 /* harmony export */ });
+const cleanedCellColor = "#87CEEB";
 async function listWorksheets() {
     return Excel.run(async (context) => {
         const worksheets = context.workbook.worksheets;
@@ -32898,6 +32974,222 @@ async function sortWorksheetsDescending() {
 async function sortWorksheetsAscending() {
     await sortWorksheets(true);
 }
+async function calculateNow() {
+    await Excel.run(async (context) => {
+        context.workbook.application.calculate(Excel.CalculationType.recalculate);
+        await context.sync();
+    });
+}
+async function getShowFormulas() {
+    ensureShowFormulasSupported();
+    return Excel.run(async (context) => {
+        const window = context.workbook.application.windows.getItemAt(0);
+        window.load("showFormulas");
+        await context.sync();
+        return window.showFormulas;
+    });
+}
+async function toggleShowFormulas() {
+    ensureShowFormulasSupported();
+    return Excel.run(async (context) => {
+        const window = context.workbook.application.windows.getItemAt(0);
+        window.load("showFormulas");
+        await context.sync();
+        window.showFormulas = !window.showFormulas;
+        await context.sync();
+        return window.showFormulas;
+    });
+}
+function ensureShowFormulasSupported() {
+    if (!Office.context.requirements.isSetSupported("ExcelApiDesktop", "1.1")) {
+        throw new Error("Show Formulas is available only in Excel desktop.");
+    }
+}
+async function cleanTableData() {
+    return withActiveTable(async (context, table, _activeColumn, rowCount) => {
+        if (rowCount === 0) {
+            return 0;
+        }
+        const body = table.getDataBodyRange();
+        body.load("values,formulas");
+        await context.sync();
+        const formulas = body.formulas;
+        const values = body.values;
+        const cleanedCells = [];
+        let cleanedCount = 0;
+        for (let rowIndex = 0; rowIndex < values.length; rowIndex += 1) {
+            for (let columnIndex = 0; columnIndex < values[rowIndex].length; columnIndex += 1) {
+                const value = values[rowIndex][columnIndex];
+                const formula = formulas[rowIndex][columnIndex];
+                if (typeof value !== "string" || (typeof formula === "string" && formula.startsWith("="))) {
+                    continue;
+                }
+                const cleaned = value
+                    .trim()
+                    .split("")
+                    .filter((character) => character.charCodeAt(0) >= 32)
+                    .join("");
+                if (cleaned !== value) {
+                    cleanedCells.push([rowIndex, columnIndex, cleaned]);
+                    cleanedCount += 1;
+                }
+            }
+        }
+        if (cleanedCount > 0) {
+            for (const [rowIndex, columnIndex, cleaned] of cleanedCells) {
+                const cell = body.getCell(rowIndex, columnIndex);
+                cell.values = [[cleaned]];
+                cell.format.fill.color = cleanedCellColor;
+            }
+            await context.sync();
+        }
+        return cleanedCount;
+    });
+}
+async function replaceTableBlanks(replacement) {
+    if (!replacement) {
+        throw new Error("Enter a replacement value for blank cells.");
+    }
+    return withActiveTable(async (context, table, _activeColumn, rowCount) => {
+        if (rowCount === 0) {
+            return 0;
+        }
+        const body = table.getDataBodyRange();
+        body.load("values,formulas");
+        await context.sync();
+        const formulas = body.formulas;
+        const values = body.values;
+        let replacedCount = 0;
+        for (let rowIndex = 0; rowIndex < values.length; rowIndex += 1) {
+            for (let columnIndex = 0; columnIndex < values[rowIndex].length; columnIndex += 1) {
+                if (values[rowIndex][columnIndex] === null && formulas[rowIndex][columnIndex] === "") {
+                    body.getCell(rowIndex, columnIndex).values = [[replacement]];
+                    replacedCount += 1;
+                }
+            }
+        }
+        if (replacedCount > 0) {
+            await context.sync();
+        }
+        return replacedCount;
+    });
+}
+async function separateTableValues(delimiter) {
+    if (delimiter.length !== 1) {
+        throw new Error("Enter a single-character delimiter.");
+    }
+    return withActiveTable(async (context, table, activeColumn, rowCount) => {
+        if (rowCount === 0) {
+            return 0;
+        }
+        const body = table.getDataBodyRange();
+        body.load("values");
+        await context.sync();
+        const rows = body.values;
+        let insertedCount = 0;
+        for (let rowIndex = rows.length - 1; rowIndex >= 0; rowIndex -= 1) {
+            const value = rows[rowIndex][activeColumn];
+            if (typeof value !== "string" || !value.includes(delimiter)) {
+                continue;
+            }
+            const parts = value.split(delimiter).map((part) => part.trim());
+            const newRows = parts.slice(1).map((part) => {
+                const newRow = rows[rowIndex].map(toTableCellValue);
+                newRow[activeColumn] = part;
+                return newRow;
+            });
+            body.getCell(rowIndex, activeColumn).values = [[parts[0]]];
+            if (newRows.length > 0) {
+                table.rows.add(rowIndex + 1, newRows);
+                insertedCount += newRows.length;
+            }
+        }
+        if (insertedCount > 0 ||
+            rows.some((row) => typeof row[activeColumn] === "string" && row[activeColumn].includes(delimiter))) {
+            await context.sync();
+        }
+        return insertedCount;
+    });
+}
+async function formatSelectedTableColumn(format) {
+    validateNumberFormat(format);
+    await withActiveTable(async (context, table, activeColumn, rowCount) => {
+        if (rowCount === 0) {
+            throw new Error("The selected table has no data rows to format.");
+        }
+        const column = table.columns.getItemAt(activeColumn).getDataBodyRange();
+        column.numberFormat = Array.from({ length: rowCount }, () => [format]);
+        column.format.horizontalAlignment = "Center";
+        await context.sync();
+    });
+}
+async function formatAllDateColumns(format) {
+    validateNumberFormat(format);
+    return withActiveTable(async (context, table, _activeColumn, rowCount) => {
+        if (rowCount === 0) {
+            return 0;
+        }
+        const columns = table.columns;
+        columns.load("count");
+        await context.sync();
+        const dataRanges = Array.from({ length: columns.count }, (_, index) => columns.getItemAt(index).getDataBodyRange());
+        for (const range of dataRanges) {
+            range.load("values,numberFormat");
+        }
+        await context.sync();
+        let formattedCount = 0;
+        for (const range of dataRanges) {
+            const values = range.values;
+            let firstValue;
+            let numberFormat;
+            for (let rowIndex = 0; rowIndex < values.length; rowIndex += 1) {
+                const value = values[rowIndex][0];
+                if (value !== null && value !== "") {
+                    firstValue = value;
+                    numberFormat = range.numberFormat[rowIndex][0];
+                    break;
+                }
+            }
+            if (isDateColumn(firstValue, numberFormat)) {
+                range.numberFormat = Array.from({ length: values.length }, () => [format]);
+                range.format.horizontalAlignment = "Center";
+                formattedCount += 1;
+            }
+        }
+        if (formattedCount > 0) {
+            await context.sync();
+        }
+        return formattedCount;
+    });
+}
+async function clearTableInteriorColor() {
+    await withActiveTable(async (context, table, _activeColumn, rowCount) => {
+        if (rowCount > 0) {
+            const body = table.getDataBodyRange();
+            body.format.fill.clear();
+            body.format.font.color = "#000000";
+        }
+        const header = table.getHeaderRowRange();
+        header.format.fill.clear();
+        header.format.horizontalAlignment = "Center";
+        header.format.verticalAlignment = "Center";
+        await context.sync();
+    });
+}
+async function removeDuplicateTableRows() {
+    return withActiveTable(async (context, table, _activeColumn, rowCount) => {
+        if (rowCount === 0) {
+            return { removed: 0, uniqueRemaining: 0 };
+        }
+        const columns = table.columns;
+        columns.load("count");
+        await context.sync();
+        const result = table.getDataBodyRange().removeDuplicates(Array.from({ length: columns.count }, (_, index) => index), false);
+        result.load("removed,uniqueRemaining");
+        await context.sync();
+        return { removed: result.removed, uniqueRemaining: result.uniqueRemaining };
+    });
+}
 async function sortWorksheets(ascending) {
     await Excel.run(async (context) => {
         const worksheets = context.workbook.worksheets;
@@ -32910,6 +33202,50 @@ async function sortWorksheets(ascending) {
         }
         await context.sync();
     });
+}
+async function withActiveTable(action) {
+    return Excel.run(async (context) => {
+        const activeCell = context.workbook.getActiveCell();
+        activeCell.load("rowIndex,columnIndex");
+        const tables = activeCell.getTables();
+        tables.load("items/name");
+        await context.sync();
+        const tableRanges = tables.items.map((table) => {
+            const range = table.getRange();
+            range.load("rowIndex,rowCount,columnIndex,columnCount");
+            table.rows.load("count");
+            return { table, range };
+        });
+        await context.sync();
+        const match = tableRanges.find(({ range }) => activeCell.rowIndex >= range.rowIndex &&
+            activeCell.rowIndex < range.rowIndex + range.rowCount &&
+            activeCell.columnIndex >= range.columnIndex &&
+            activeCell.columnIndex < range.columnIndex + range.columnCount);
+        if (!match) {
+            throw new Error("Select a cell inside an Excel table before using a data tool.");
+        }
+        return action(context, match.table, activeCell.columnIndex - match.range.columnIndex, match.table.rows.count);
+    });
+}
+function validateNumberFormat(format) {
+    if (!format.trim()) {
+        throw new Error("Enter a number format.");
+    }
+}
+function toTableCellValue(value) {
+    if (typeof value === "boolean" || typeof value === "string" || typeof value === "number") {
+        return value;
+    }
+    return "";
+}
+function isDateColumn(value, numberFormat) {
+    if (typeof numberFormat === "string") {
+        const normalizedFormat = numberFormat.replace(/"[^"]*"|\[[^\]]*\]|\\./g, "").toLowerCase();
+        if (normalizedFormat === "mm:ss.0" || /[dy]/.test(normalizedFormat)) {
+            return true;
+        }
+    }
+    return typeof value === "string" && !Number.isNaN(Date.parse(value));
 }
 function visibilityName(visibility) {
     switch (visibility) {
@@ -48529,6 +48865,449 @@ const useStyles = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.__styles)({
 
 /***/ }),
 
+/***/ "./node_modules/@fluentui/react-input/lib/components/Input/Input.js":
+/*!**************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-input/lib/components/Input/Input.js ***!
+  \**************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Input: function() { return /* binding */ Input; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _useInput_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useInput.js */ "./node_modules/@fluentui/react-input/lib/components/Input/useInput.js");
+/* harmony import */ var _renderInput_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./renderInput.js */ "./node_modules/@fluentui/react-input/lib/components/Input/renderInput.js");
+/* harmony import */ var _useInputStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useInputStyles.styles.js */ "./node_modules/@fluentui/react-input/lib/components/Input/useInputStyles.styles.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/CustomStyleHooksContext/CustomStyleHooksContext.js");
+'use client';
+
+
+
+
+
+/**
+ * The Input component allows people to enter and edit text.
+ */ const Input = /*#__PURE__*/ react__WEBPACK_IMPORTED_MODULE_0__.forwardRef((props, ref)=>{
+    const state = (0,_useInput_js__WEBPACK_IMPORTED_MODULE_1__.useInput_unstable)(props, ref);
+    (0,_useInputStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__.useInputStyles_unstable)(state);
+    (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_4__.useCustomStyleHook)('useInputStyles_unstable')(state);
+    return (0,_renderInput_js__WEBPACK_IMPORTED_MODULE_2__.renderInput_unstable)(state);
+});
+Input.displayName = 'Input';
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-input/lib/components/Input/renderInput.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-input/lib/components/Input/renderInput.js ***!
+  \********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   renderInput_unstable: function() { return /* binding */ renderInput_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-jsx-runtime/jsx-runtime */ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx-runtime.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/assertSlots.js");
+
+  
+/**
+ * Render the final JSX of Input
+ */ const renderInput_unstable = (state)=>{
+    (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_1__.assertSlots)(state);
+    return /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(state.root, {
+        children: [
+            state.contentBefore && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.contentBefore, {}),
+            /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.input, {}),
+            state.contentAfter && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.contentAfter, {})
+        ]
+    });
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-input/lib/components/Input/useInput.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-input/lib/components/Input/useInput.js ***!
+  \*****************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useInputBase_unstable: function() { return /* binding */ useInputBase_unstable; },
+/* harmony export */   useInput_unstable: function() { return /* binding */ useInput_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_field__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-field */ "./node_modules/@fluentui/react-field/lib/contexts/FieldContext.js");
+/* harmony import */ var _fluentui_react_field__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-field */ "./node_modules/@fluentui/react-field/lib/contexts/useFieldControlProps.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/slot.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useControllableState.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useEventCallback.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/OverridesContext/OverridesContext.js");
+'use client';
+
+
+
+/**
+ * Create the state required to render Input.
+ *
+ * The returned state can be modified with hooks such as useInputStyles_unstable,
+ * before being passed to renderInput_unstable.
+ *
+ * @param props - props from this instance of Input
+ * @param ref - reference to `<input>` element of Input
+ */ const useInput_unstable = (props, ref)=>{
+    const overrides = (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_5__.useOverrides)();
+    const fieldContext = (0,_fluentui_react_field__WEBPACK_IMPORTED_MODULE_0__.useFieldContext_unstable)();
+    const { size = fieldContext?.size ?? 'medium', appearance = overrides.inputDefaultAppearance ?? 'outline', ...baseProps } = props;
+    if ( true && (appearance === 'filled-darker-shadow' || appearance === 'filled-lighter-shadow')) {
+        // eslint-disable-next-line no-console
+        console.error("The 'filled-darker-shadow' and 'filled-lighter-shadow' appearances are deprecated and will be removed in the" + ' future.');
+    }
+    const state = useInputBase_unstable(baseProps, ref);
+    return {
+        size,
+        appearance,
+        ...state
+    };
+};
+/**
+ * Base hook for Input component, which manages state related to controlled/uncontrolled value,
+ * slot structure, and onChange handling. This hook excludes design-specific props (appearance, size).
+ *
+ * @param props - User provided props to the Input component.
+ * @param ref - User provided ref to be passed to the Input component.
+ */ const useInputBase_unstable = (props, ref)=>{
+    const fieldControlProps = (0,_fluentui_react_field__WEBPACK_IMPORTED_MODULE_1__.useFieldControlProps_unstable)(props, {
+        supportsLabelFor: true,
+        supportsRequired: true
+    });
+    // `className` and `style` go to the root slot, all other native props go to the primary `input` slot.
+    const { className, style, root, input, contentBefore, contentAfter, value: valueFromProps, defaultValue, onChange, ...inputProps } = fieldControlProps;
+    const [value, setValue] = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__.useControllableState)({
+        state: valueFromProps,
+        defaultState: defaultValue,
+        initialState: ''
+    });
+    const state = {
+        components: {
+            root: 'span',
+            input: 'input',
+            contentBefore: 'span',
+            contentAfter: 'span'
+        },
+        input: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.always(input, {
+            defaultProps: {
+                type: 'text',
+                ref,
+                ...inputProps
+            },
+            elementType: 'input'
+        }),
+        contentAfter: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.optional(contentAfter, {
+            elementType: 'span'
+        }),
+        contentBefore: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.optional(contentBefore, {
+            elementType: 'span'
+        }),
+        root: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.always(root, {
+            defaultProps: {
+                className,
+                style
+            },
+            elementType: 'span'
+        })
+    };
+    state.input.value = value;
+    state.input.onChange = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.useEventCallback)((ev)=>{
+        const newValue = ev.target.value;
+        onChange?.(ev, {
+            value: newValue
+        });
+        setValue(newValue);
+    });
+    return state;
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-input/lib/components/Input/useInputStyles.styles.js":
+/*!******************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-input/lib/components/Input/useInputStyles.styles.js ***!
+  \******************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   inputClassNames: function() { return /* binding */ inputClassNames; },
+/* harmony export */   useInputStyles_unstable: function() { return /* binding */ useInputStyles_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-theme */ "./node_modules/@fluentui/tokens/lib/tokens.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/core/src/mergeClasses.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/react/src/__styles.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/react/src/__resetStyles.js");
+'use client';
+
+
+
+const inputClassNames = {
+  root: 'fui-Input',
+  input: 'fui-Input__input',
+  contentBefore: 'fui-Input__contentBefore',
+  contentAfter: 'fui-Input__contentAfter'
+};
+// TODO(sharing) should these be shared somewhere?
+const fieldHeights = {
+  small: '24px',
+  medium: '32px',
+  large: '40px'
+};
+// With no contentBefore or contentAfter, the input slot uses combined padding to increase its hit target.
+// If there is contentBefore or contentAfter, then the root and input slots use their individual padding.
+const horizontalPadding = {
+  root: {
+    small: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalSNudge,
+    medium: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalMNudge,
+    large: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalM
+  },
+  input: {
+    small: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalXXS,
+    medium: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalXXS,
+    large: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalSNudge
+  },
+  combined: {
+    small: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalS,
+    medium: _fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalM,
+    large: `calc(${_fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalM} + ${_fluentui_react_theme__WEBPACK_IMPORTED_MODULE_0__.tokens.spacingHorizontalSNudge})`
+  }
+};
+const useRootClassName = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_3__.__resetStyles)("r1oeeo9n", "r9sxh5", {
+  r: [".r1oeeo9n{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:var(--spacingHorizontalXXS);border-radius:var(--borderRadiusMedium);position:relative;box-sizing:border-box;vertical-align:middle;min-height:32px;font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);background-color:var(--colorNeutralBackground1);border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);}", ".r1oeeo9n::after{box-sizing:border-box;content:\"\";position:absolute;left:-1px;bottom:-1px;right:-1px;height:max(2px, var(--borderRadiusMedium));border-bottom-left-radius:var(--borderRadiusMedium);border-bottom-right-radius:var(--borderRadiusMedium);border-bottom:2px solid var(--colorCompoundBrandStroke);clip-path:inset(calc(100% - 2px) 0 0 0);transform:scaleX(0);transition-property:transform;transition-duration:var(--durationUltraFast);transition-delay:var(--curveAccelerateMid);}", ".r1oeeo9n:focus-within::after{transform:scaleX(1);transition-property:transform;transition-duration:var(--durationNormal);transition-delay:var(--curveDecelerateMid);}", ".r1oeeo9n:focus-within:active::after{border-bottom-color:var(--colorCompoundBrandStrokePressed);}", ".r1oeeo9n:focus-within{outline:2px solid transparent;}", ".r9sxh5{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:var(--spacingHorizontalXXS);border-radius:var(--borderRadiusMedium);position:relative;box-sizing:border-box;vertical-align:middle;min-height:32px;font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);background-color:var(--colorNeutralBackground1);border:1px solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);}", ".r9sxh5::after{box-sizing:border-box;content:\"\";position:absolute;right:-1px;bottom:-1px;left:-1px;height:max(2px, var(--borderRadiusMedium));border-bottom-right-radius:var(--borderRadiusMedium);border-bottom-left-radius:var(--borderRadiusMedium);border-bottom:2px solid var(--colorCompoundBrandStroke);clip-path:inset(calc(100% - 2px) 0 0 0);transform:scaleX(0);transition-property:transform;transition-duration:var(--durationUltraFast);transition-delay:var(--curveAccelerateMid);}", ".r9sxh5:focus-within::after{transform:scaleX(1);transition-property:transform;transition-duration:var(--durationNormal);transition-delay:var(--curveDecelerateMid);}", ".r9sxh5:focus-within:active::after{border-bottom-color:var(--colorCompoundBrandStrokePressed);}", ".r9sxh5:focus-within{outline:2px solid transparent;}"],
+  s: ["@media screen and (prefers-reduced-motion: reduce){.r1oeeo9n::after{transition-duration:0.01ms;transition-delay:0.01ms;}}", "@media screen and (prefers-reduced-motion: reduce){.r1oeeo9n:focus-within::after{transition-duration:0.01ms;transition-delay:0.01ms;}}", "@media screen and (prefers-reduced-motion: reduce){.r9sxh5::after{transition-duration:0.01ms;transition-delay:0.01ms;}}", "@media screen and (prefers-reduced-motion: reduce){.r9sxh5:focus-within::after{transition-duration:0.01ms;transition-delay:0.01ms;}}"]
+});
+const useRootStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_2__.__styles)({
+  small: {
+    sshi5w: "f1pha7fy",
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fy9rknc",
+    Bhrd7zp: "figsok6",
+    Bg96gwp: "fwrc4pm"
+  },
+  medium: {},
+  large: {
+    sshi5w: "f1w5jphr",
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fod5ikn",
+    Bhrd7zp: "figsok6",
+    Bg96gwp: "faaz57k",
+    i8kkvl: 0,
+    Belr9w4: 0,
+    rmohyg: "f1eyhf9v"
+  },
+  outline: {},
+  outlineInteractive: {
+    Bgoe8wy: "fvcxoqz",
+    Bwzppfd: ["f1ub3y4t", "f1m52nbi"],
+    oetu4i: "f1l4zc64",
+    gg5e9n: ["f1m52nbi", "f1ub3y4t"],
+    Drbcw7: "f8vnjqi",
+    udz0bu: ["fz1etlk", "f1hc16gm"],
+    Be8ivqh: "f1klwx88",
+    ofdepl: ["f1hc16gm", "fz1etlk"]
+  },
+  underline: {
+    De3pzq: "f1c21dwh",
+    Beyfa6y: 0,
+    Bbmb7ep: 0,
+    Btl43ni: 0,
+    B7oj6ja: 0,
+    Dimara: "fokr779",
+    icvyot: "f1ern45e",
+    vrafjx: ["f1n71otn", "f1deefiw"],
+    wvpqe5: ["f1deefiw", "f1n71otn"],
+    Eqx8gd: ["f1n6gb5g", "f15yvnhg"],
+    B1piin3: ["f15yvnhg", "f1n6gb5g"]
+  },
+  underlineInteractive: {
+    oetu4i: "f1l4zc64",
+    Be8ivqh: "f1klwx88",
+    d9w3h3: 0,
+    B3778ie: 0,
+    B4j8arr: 0,
+    Bl18szs: 0,
+    Blrzh8d: "f2ale1x"
+  },
+  filled: {
+    g2u3we: "fghlq4f",
+    h3c5rm: ["f1gn591s", "fjscplz"],
+    B9xav0g: "fb073pr",
+    zhjwy3: ["fjscplz", "f1gn591s"]
+  },
+  filledInteractive: {
+    q7v0qe: "ftmjh5b",
+    kmh5ft: ["f17blpuu", "fsrcdbj"],
+    nagaa4: "f1tpwn32",
+    B1yhkcb: ["fsrcdbj", "f17blpuu"]
+  },
+  invalid: {
+    tvckwq: "fs4k3qj",
+    gk2u95: ["fcee079", "fmyw78r"],
+    hhx65j: "f1fgmyf4",
+    Bxowmz0: ["fmyw78r", "fcee079"]
+  },
+  "filled-darker": {
+    De3pzq: "f16xq7d1"
+  },
+  "filled-lighter": {
+    De3pzq: "fxugw4r"
+  },
+  "filled-darker-shadow": {
+    De3pzq: "f16xq7d1",
+    E5pizo: "fyed02w"
+  },
+  "filled-lighter-shadow": {
+    De3pzq: "fxugw4r",
+    E5pizo: "fyed02w"
+  },
+  disabled: {
+    Bceei9c: "fdrzuqr",
+    De3pzq: "f1c21dwh",
+    g2u3we: "f1jj8ep1",
+    h3c5rm: ["f15xbau", "fy0fskl"],
+    B9xav0g: "f4ikngz",
+    zhjwy3: ["fy0fskl", "f15xbau"],
+    Bcq6wej: "f9dbb4x",
+    Jcjdmf: ["f3qs60o", "f5u9ap2"],
+    sc4o1m: "fwd1oij",
+    Bosien3: ["f5u9ap2", "f3qs60o"],
+    Bsft5z2: "fhr9occ",
+    Bduesf4: "f99w1ws"
+  },
+  smallWithContentBefore: {
+    uwmqm3: ["fk8j09s", "fdw0yi8"]
+  },
+  smallWithContentAfter: {
+    z189sj: ["fdw0yi8", "fk8j09s"]
+  },
+  mediumWithContentBefore: {
+    uwmqm3: ["f1ng84yb", "f11gcy0p"]
+  },
+  mediumWithContentAfter: {
+    z189sj: ["f11gcy0p", "f1ng84yb"]
+  },
+  largeWithContentBefore: {
+    uwmqm3: ["f1uw59to", "fw5db7e"]
+  },
+  largeWithContentAfter: {
+    z189sj: ["fw5db7e", "f1uw59to"]
+  }
+}, {
+  d: [".f1pha7fy{min-height:24px;}", ".fk6fouc{font-family:var(--fontFamilyBase);}", ".fy9rknc{font-size:var(--fontSizeBase200);}", ".figsok6{font-weight:var(--fontWeightRegular);}", ".fwrc4pm{line-height:var(--lineHeightBase200);}", ".f1w5jphr{min-height:40px;}", ".fod5ikn{font-size:var(--fontSizeBase400);}", ".faaz57k{line-height:var(--lineHeightBase400);}", [".f1eyhf9v{gap:var(--spacingHorizontalSNudge);}", {
+    p: -1
+  }], ".f1c21dwh{background-color:var(--colorTransparentBackground);}", [".fokr779{border-radius:0;}", {
+    p: -1
+  }], ".f1ern45e{border-top-style:none;}", ".f1n71otn{border-right-style:none;}", ".f1deefiw{border-left-style:none;}", ".f1n6gb5g::after{left:0;}", ".f15yvnhg::after{right:0;}", [".f2ale1x::after{border-radius:0;}", {
+    p: -1
+  }], ".fghlq4f{border-top-color:var(--colorTransparentStroke);}", ".f1gn591s{border-right-color:var(--colorTransparentStroke);}", ".fjscplz{border-left-color:var(--colorTransparentStroke);}", ".fb073pr{border-bottom-color:var(--colorTransparentStroke);}", ".fs4k3qj:not(:focus-within),.fs4k3qj:hover:not(:focus-within){border-top-color:var(--colorPaletteRedBorder2);}", ".fcee079:not(:focus-within),.fcee079:hover:not(:focus-within){border-right-color:var(--colorPaletteRedBorder2);}", ".fmyw78r:not(:focus-within),.fmyw78r:hover:not(:focus-within){border-left-color:var(--colorPaletteRedBorder2);}", ".f1fgmyf4:not(:focus-within),.f1fgmyf4:hover:not(:focus-within){border-bottom-color:var(--colorPaletteRedBorder2);}", ".f16xq7d1{background-color:var(--colorNeutralBackground3);}", ".fxugw4r{background-color:var(--colorNeutralBackground1);}", ".fyed02w{box-shadow:var(--shadow2);}", ".fdrzuqr{cursor:not-allowed;}", ".f1jj8ep1{border-top-color:var(--colorNeutralStrokeDisabled);}", ".f15xbau{border-right-color:var(--colorNeutralStrokeDisabled);}", ".fy0fskl{border-left-color:var(--colorNeutralStrokeDisabled);}", ".f4ikngz{border-bottom-color:var(--colorNeutralStrokeDisabled);}", ".fhr9occ::after{content:unset;}", ".fk8j09s{padding-left:var(--spacingHorizontalSNudge);}", ".fdw0yi8{padding-right:var(--spacingHorizontalSNudge);}", ".f1ng84yb{padding-left:var(--spacingHorizontalMNudge);}", ".f11gcy0p{padding-right:var(--spacingHorizontalMNudge);}", ".f1uw59to{padding-left:var(--spacingHorizontalM);}", ".fw5db7e{padding-right:var(--spacingHorizontalM);}"],
+  h: [".fvcxoqz:hover{border-top-color:var(--colorNeutralStroke1Hover);}", ".f1ub3y4t:hover{border-right-color:var(--colorNeutralStroke1Hover);}", ".f1m52nbi:hover{border-left-color:var(--colorNeutralStroke1Hover);}", ".f1l4zc64:hover{border-bottom-color:var(--colorNeutralStrokeAccessibleHover);}", ".ftmjh5b:hover,.ftmjh5b:focus-within{border-top-color:var(--colorTransparentStrokeInteractive);}", ".f17blpuu:hover,.f17blpuu:focus-within{border-right-color:var(--colorTransparentStrokeInteractive);}", ".fsrcdbj:hover,.fsrcdbj:focus-within{border-left-color:var(--colorTransparentStrokeInteractive);}", ".f1tpwn32:hover,.f1tpwn32:focus-within{border-bottom-color:var(--colorTransparentStrokeInteractive);}"],
+  a: [".f8vnjqi:active,.f8vnjqi:focus-within{border-top-color:var(--colorNeutralStroke1Pressed);}", ".fz1etlk:active,.fz1etlk:focus-within{border-right-color:var(--colorNeutralStroke1Pressed);}", ".f1hc16gm:active,.f1hc16gm:focus-within{border-left-color:var(--colorNeutralStroke1Pressed);}", ".f1klwx88:active,.f1klwx88:focus-within{border-bottom-color:var(--colorNeutralStrokeAccessiblePressed);}"],
+  m: [["@media (forced-colors: active){.f9dbb4x{border-top-color:GrayText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f3qs60o{border-right-color:GrayText;}.f5u9ap2{border-left-color:GrayText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.fwd1oij{border-bottom-color:GrayText;}}", {
+    m: "(forced-colors: active)"
+  }]],
+  w: [".f99w1ws:focus-within{outline-style:none;}"]
+});
+const useInputClassName = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_3__.__resetStyles)("r12stul0", null, [".r12stul0{align-self:stretch;box-sizing:border-box;flex-grow:1;min-width:0;border-style:none;padding:0 var(--spacingHorizontalM);color:var(--colorNeutralForeground1);background-color:transparent;outline-style:none;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;}", ".r12stul0::-webkit-input-placeholder{color:var(--colorNeutralForeground4);opacity:1;}", ".r12stul0::-moz-placeholder{color:var(--colorNeutralForeground4);opacity:1;}", ".r12stul0::placeholder{color:var(--colorNeutralForeground4);opacity:1;}"]);
+const useInputElementStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_2__.__styles)({
+  small: {
+    uwmqm3: ["f1f5gg8d", "f1vdfbxk"],
+    z189sj: ["f1vdfbxk", "f1f5gg8d"]
+  },
+  medium: {},
+  large: {
+    uwmqm3: ["fnphzt9", "flt1dlf"],
+    z189sj: ["flt1dlf", "fnphzt9"]
+  },
+  smallWithContentBefore: {
+    uwmqm3: ["fgiv446", "ffczdla"]
+  },
+  smallWithContentAfter: {
+    z189sj: ["ffczdla", "fgiv446"]
+  },
+  mediumWithContentBefore: {
+    uwmqm3: ["fgiv446", "ffczdla"]
+  },
+  mediumWithContentAfter: {
+    z189sj: ["ffczdla", "fgiv446"]
+  },
+  largeWithContentBefore: {
+    uwmqm3: ["fk8j09s", "fdw0yi8"]
+  },
+  largeWithContentAfter: {
+    z189sj: ["fdw0yi8", "fk8j09s"]
+  },
+  disabled: {
+    sj55zd: "f1s2aq7o",
+    De3pzq: "f1c21dwh",
+    Bceei9c: "fdrzuqr",
+    yvdlaj: "fahhnxm"
+  }
+}, {
+  d: [".f1f5gg8d{padding-left:var(--spacingHorizontalS);}", ".f1vdfbxk{padding-right:var(--spacingHorizontalS);}", ".fnphzt9{padding-left:calc(var(--spacingHorizontalM) + var(--spacingHorizontalSNudge));}", ".flt1dlf{padding-right:calc(var(--spacingHorizontalM) + var(--spacingHorizontalSNudge));}", ".fgiv446{padding-left:var(--spacingHorizontalXXS);}", ".ffczdla{padding-right:var(--spacingHorizontalXXS);}", ".fk8j09s{padding-left:var(--spacingHorizontalSNudge);}", ".fdw0yi8{padding-right:var(--spacingHorizontalSNudge);}", ".f1s2aq7o{color:var(--colorNeutralForegroundDisabled);}", ".f1c21dwh{background-color:var(--colorTransparentBackground);}", ".fdrzuqr{cursor:not-allowed;}", ".fahhnxm::-webkit-input-placeholder{color:var(--colorNeutralForegroundDisabled);}", ".fahhnxm::-moz-placeholder{color:var(--colorNeutralForegroundDisabled);}"]
+});
+const useContentClassName = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_3__.__resetStyles)("rmybs6o", null, [".rmybs6o{box-sizing:border-box;color:var(--colorNeutralForeground3);display:flex;}", ".rmybs6o>svg,.rmybs6o>.fui-Icon-font{font-size:20px;}"]);
+const useContentStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_2__.__styles)({
+  disabled: {
+    sj55zd: "f1s2aq7o"
+  },
+  small: {
+    Baes7ir: "fgbto5u"
+  },
+  medium: {},
+  large: {
+    Baes7ir: "f926jgu"
+  }
+}, {
+  d: [".f1s2aq7o{color:var(--colorNeutralForegroundDisabled);}", ".fgbto5u>svg,.fgbto5u>.fui-Icon-font{font-size:16px;}", ".f926jgu>svg,.f926jgu>.fui-Icon-font{font-size:24px;}"]
+});
+/**
+ * Apply styling to the Input slots based on the state
+ */
+const useInputStyles_unstable = state => {
+  const {
+    size,
+    appearance
+  } = state;
+  const disabled = state.input.disabled;
+  const invalid = `${state.input['aria-invalid']}` === 'true';
+  const filled = appearance.startsWith('filled');
+  const rootStyles = useRootStyles();
+  const inputStyles = useInputElementStyles();
+  const contentStyles = useContentStyles();
+  // eslint-disable-next-line react-hooks/immutability
+  state.root.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.mergeClasses)(inputClassNames.root, useRootClassName(), rootStyles[size], state.contentBefore && rootStyles[`${size}WithContentBefore`], state.contentAfter && rootStyles[`${size}WithContentAfter`], rootStyles[appearance], !disabled && appearance === 'outline' && rootStyles.outlineInteractive, !disabled && appearance === 'underline' && rootStyles.underlineInteractive, !disabled && filled && rootStyles.filledInteractive, filled && rootStyles.filled, !disabled && invalid && rootStyles.invalid, disabled && rootStyles.disabled, state.root.className);
+  // eslint-disable-next-line react-hooks/immutability
+  state.input.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.mergeClasses)(inputClassNames.input, useInputClassName(), inputStyles[size], state.contentBefore && inputStyles[`${size}WithContentBefore`], state.contentAfter && inputStyles[`${size}WithContentAfter`], disabled && inputStyles.disabled, state.input.className);
+  const contentClasses = [useContentClassName(), disabled && contentStyles.disabled, contentStyles[size]];
+  if (state.contentBefore) {
+    // eslint-disable-next-line react-hooks/immutability
+    state.contentBefore.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.mergeClasses)(inputClassNames.contentBefore, ...contentClasses, state.contentBefore.className);
+  }
+  if (state.contentAfter) {
+    // eslint-disable-next-line react-hooks/immutability
+    state.contentAfter.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.mergeClasses)(inputClassNames.contentAfter, ...contentClasses, state.contentAfter.className);
+  }
+  return state;
+};
+
+/***/ }),
+
 /***/ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx-runtime.js":
 /*!*********************************************************************!*\
   !*** ./node_modules/@fluentui/react-jsx-runtime/lib/jsx-runtime.js ***!
@@ -48537,6 +49316,7 @@ const useStyles = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.__styles)({
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Fragment: function() { return /* reexport safe */ react__WEBPACK_IMPORTED_MODULE_4__.Fragment; },
 /* harmony export */   jsx: function() { return /* binding */ jsx; },
 /* harmony export */   jsxs: function() { return /* binding */ jsxs; }
 /* harmony export */ });
@@ -48544,6 +49324,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _jsx_jsxSlot_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./jsx/jsxSlot.js */ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx/jsxSlot.js");
 /* harmony import */ var _jsx_jsxsSlot_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./jsx/jsxsSlot.js */ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx/jsxsSlot.js");
 /* harmony import */ var _utils_Runtime_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/Runtime.js */ "./node_modules/@fluentui/react-jsx-runtime/lib/utils/Runtime.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 
 
 
@@ -51474,6 +52255,57 @@ function listScrollParents(node) {
     }
     return scrollParents;
 }
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-positioning/lib/utils/mergeArrowOffset.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-positioning/lib/utils/mergeArrowOffset.js ***!
+  \********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   mergeArrowOffset: function() { return /* binding */ mergeArrowOffset; }
+/* harmony export */ });
+'use client';
+/**
+ * Generally when adding an arrow to popper, it's necessary to offset the position of the popper by the
+ * height of the arrow. A simple utility to merge a provided offset with an arrow height to return the final offset
+ *
+ * @internal
+ * @param userOffset - The offset provided by the user
+ * @param arrowHeight - The height of the arrow in px
+ * @returns User offset augmented with arrow height
+ */ function mergeArrowOffset(userOffset, arrowHeight) {
+    if (typeof userOffset === 'number') {
+        return addArrowOffset(userOffset, arrowHeight);
+    }
+    if (typeof userOffset === 'object' && userOffset !== null) {
+        return addArrowOffset(userOffset, arrowHeight);
+    }
+    if (typeof userOffset === 'function') {
+        return (offsetParams)=>{
+            const offset = userOffset(offsetParams);
+            return addArrowOffset(offset, arrowHeight);
+        };
+    }
+    return {
+        mainAxis: arrowHeight
+    };
+}
+const addArrowOffset = (offset, arrowHeight)=>{
+    if (typeof offset === 'number') {
+        return {
+            mainAxis: offset + arrowHeight
+        };
+    }
+    return {
+        ...offset,
+        mainAxis: (offset.mainAxis ?? 0) + arrowHeight
+    };
+};
 
 
 /***/ }),
@@ -54821,6 +55653,36 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/@fluentui/react-tabster/lib/hooks/useIsNavigatingWithKeyboard.js":
+/*!***************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabster/lib/hooks/useIsNavigatingWithKeyboard.js ***!
+  \***************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useIsNavigatingWithKeyboard: function() { return /* binding */ useIsNavigatingWithKeyboard; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _useKeyborgRef_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useKeyborgRef.js */ "./node_modules/@fluentui/react-tabster/lib/hooks/useKeyborgRef.js");
+'use client';
+
+
+/**
+ * Instantiates [keyborg](https://github.com/microsoft/keyborg) and checks if the user is navigating with the keyboard.
+ * @returns
+ */ function useIsNavigatingWithKeyboard() {
+    const keyborgRef = (0,_useKeyborgRef_js__WEBPACK_IMPORTED_MODULE_1__.useKeyborgRef)();
+    return react__WEBPACK_IMPORTED_MODULE_0__.useCallback(()=>{
+        return keyborgRef.current?.isNavigatingWithKeyboard() ?? false;
+    }, [
+        keyborgRef
+    ]);
+}
+
+
+/***/ }),
+
 /***/ "./node_modules/@fluentui/react-tabster/lib/hooks/useKeyborgRef.js":
 /*!*************************************************************************!*\
   !*** ./node_modules/@fluentui/react-tabster/lib/hooks/useKeyborgRef.js ***!
@@ -55380,6 +56242,661 @@ const useTextStyles_unstable = state => {
   const styles = useStyles();
   // eslint-disable-next-line react-hooks/immutability
   state.root.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(textClassNames.root, styles.root, state.wrap === false && styles.nowrap, state.truncate && styles.truncate, state.block && styles.block, state.italic && styles.italic, state.underline && styles.underline, state.strikethrough && styles.strikethrough, state.underline && state.strikethrough && styles.strikethroughUnderline, state.size === 100 && styles.base100, state.size === 200 && styles.base200, state.size === 400 && styles.base400, state.size === 500 && styles.base500, state.size === 600 && styles.base600, state.size === 700 && styles.hero700, state.size === 800 && styles.hero800, state.size === 900 && styles.hero900, state.size === 1000 && styles.hero1000, state.font === 'monospace' && styles.monospace, state.font === 'numeric' && styles.numeric, state.weight === 'medium' && styles.weightMedium, state.weight === 'semibold' && styles.weightSemibold, state.weight === 'bold' && styles.weightBold, state.align === 'center' && styles.alignCenter, state.align === 'end' && styles.alignEnd, state.align === 'justify' && styles.alignJustify, state.root.className);
+  return state;
+};
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/Tooltip.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/Tooltip.js ***!
+  \********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Tooltip: function() { return /* binding */ Tooltip; }
+/* harmony export */ });
+/* harmony import */ var _useTooltip_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useTooltip.js */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltip.js");
+/* harmony import */ var _renderTooltip_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./renderTooltip.js */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/renderTooltip.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/CustomStyleHooksContext/CustomStyleHooksContext.js");
+/* harmony import */ var _useTooltipStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useTooltipStyles.styles.js */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltipStyles.styles.js");
+'use client';
+
+
+
+
+/**
+ * A tooltip provides light weight contextual information on top of its target element.
+ */ const Tooltip = (props)=>{
+    const state = (0,_useTooltip_js__WEBPACK_IMPORTED_MODULE_0__.useTooltip_unstable)(props);
+    (0,_useTooltipStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__.useTooltipStyles_unstable)(state);
+    (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_2__.useCustomStyleHook)('useTooltipStyles_unstable')(state);
+    return (0,_renderTooltip_js__WEBPACK_IMPORTED_MODULE_1__.renderTooltip_unstable)(state);
+};
+Tooltip.displayName = 'Tooltip';
+// type casting here is required to ensure internal type FluentTriggerComponent is not leaked
+Tooltip.isFluentTriggerComponent = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/private/constants.js":
+/*!******************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/private/constants.js ***!
+  \******************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   arrowHeight: function() { return /* binding */ arrowHeight; },
+/* harmony export */   tooltipBorderRadius: function() { return /* binding */ tooltipBorderRadius; }
+/* harmony export */ });
+/**
+ * The height of the tooltip's arrow in pixels.
+ */ const arrowHeight = 6;
+/**
+ * The default value of the tooltip's border radius (borderRadiusMedium).
+ *
+ * Unfortunately, Popper requires it to be specified as a variable instead of using CSS.
+ * While we could use getComputedStyle, that adds a performance penalty for something that
+ * will likely never change.
+ */ const tooltipBorderRadius = 4;
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/private/useTooltipTimeout.js":
+/*!**************************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/private/useTooltipTimeout.js ***!
+  \**************************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTooltipTimeout: function() { return /* binding */ useTooltipTimeout; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/ProviderContext/ProviderContext.js");
+'use client';
+
+
+const setTimeoutNoop = (_callback)=>-1;
+const clearTimeoutNoop = (_handle)=>undefined;
+/**
+ * @internal
+ * @param triggerElementRef - Reference to the trigger element
+ * @returns A pair of [setTimeout, clearTimeout] that are stable between renders.
+ */ function useTooltipTimeout(// eslint-disable-next-line @typescript-eslint/no-deprecated
+triggerElementRef) {
+    const { targetDocument } = (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_1__.useFluent)();
+    const win = targetDocument?.defaultView;
+    const setTimerFn = win ? win.setTimeout : setTimeoutNoop;
+    const clearTimerFn = win ? win.clearTimeout : clearTimeoutNoop;
+    const id = react__WEBPACK_IMPORTED_MODULE_0__.useRef(undefined);
+    const set = react__WEBPACK_IMPORTED_MODULE_0__.useCallback((fn, delay)=>{
+        if (id.current !== undefined) {
+            clearTimerFn(id.current);
+        }
+        id.current = setTimerFn(fn, delay ?? 0);
+        return id.current;
+    }, [
+        clearTimerFn,
+        setTimerFn
+    ]);
+    const cancel = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(()=>{
+        if (id.current !== undefined) {
+            clearTimerFn(id.current);
+            id.current = undefined;
+        }
+    }, [
+        clearTimerFn
+    ]);
+    // StrictMode-aware cleanup: only clear timeout if element has no parent (real unmount)
+    react__WEBPACK_IMPORTED_MODULE_0__.useEffect(()=>{
+        const el = triggerElementRef.current;
+        return ()=>{
+            const isRealUnmount = !el || !el.isConnected;
+            if (isRealUnmount) {
+                cancel();
+            }
+        };
+    }, [
+        cancel,
+        triggerElementRef
+    ]);
+    return [
+        set,
+        cancel
+    ];
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/renderTooltip.js":
+/*!**************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/renderTooltip.js ***!
+  \**************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   renderTooltip_unstable: function() { return /* binding */ renderTooltip_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-jsx-runtime/jsx-runtime */ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx-runtime.js");
+/* harmony import */ var _fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-jsx-runtime/jsx-runtime */ "./node_modules/react/index.js");
+/* harmony import */ var _fluentui_react_portal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-portal */ "./node_modules/@fluentui/react-portal/lib/components/Portal/Portal.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/assertSlots.js");
+
+  
+
+/**
+ * Render the final JSX of Tooltip
+ */ const renderTooltip_unstable = (state)=>{
+    (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__.assertSlots)(state);
+    return /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+        children: [
+            state.children,
+            state.shouldRenderTooltip && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_portal__WEBPACK_IMPORTED_MODULE_2__.Portal, {
+                mountNode: state.mountNode,
+                children: /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(state.content, {
+                    children: [
+                        state.withArrow && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", {
+                            ref: state.arrowRef,
+                            className: state.arrowClassName
+                        }),
+                        state.content.children
+                    ]
+                })
+            })
+        ]
+    });
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltip.js":
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltip.js ***!
+  \***********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTooltip_unstable: function() { return /* binding */ useTooltip_unstable; }
+/* harmony export */ });
+/* harmony import */ var _useTooltipBase_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useTooltipBase.js */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltipBase.js");
+'use client';
+
+/**
+ * Create the state required to render Tooltip.
+ *
+ * The returned state can be modified with hooks such as useTooltipStyles_unstable,
+ * before being passed to renderTooltip_unstable.
+ *
+ * @param props - props from this instance of Tooltip
+ */ const useTooltip_unstable = (props)=>{
+    'use no memo'; // justified: compiler would optimize useTooltip_unstable — manual opt-out to preserve runtime behavior
+    const { appearance = 'normal', ...baseProps } = props;
+    const state = (0,_useTooltipBase_js__WEBPACK_IMPORTED_MODULE_0__.useTooltipBase_unstable)(baseProps);
+    return {
+        appearance,
+        ...state
+    };
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltipBase.js":
+/*!***************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltipBase.js ***!
+  \***************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTooltipBase_unstable: function() { return /* binding */ useTooltipBase_unstable; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _fluentui_react_positioning__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-positioning */ "./node_modules/@fluentui/react-positioning/lib/utils/mergeArrowOffset.js");
+/* harmony import */ var _fluentui_react_positioning__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-positioning */ "./node_modules/@fluentui/react-positioning/lib/usePositioning.js");
+/* harmony import */ var _fluentui_react_positioning__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-positioning */ "./node_modules/@fluentui/react-positioning/lib/utils/resolvePositioningShorthand.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/TooltipVisibilityContext/TooltipContext.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/ProviderContext/ProviderContext.js");
+/* harmony import */ var _fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @fluentui/react-tabster */ "./node_modules/keyborg/dist/index.js");
+/* harmony import */ var _fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @fluentui/react-tabster */ "./node_modules/@fluentui/react-tabster/lib/hooks/useIsNavigatingWithKeyboard.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/slot.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/trigger/applyTriggerPropsToChildren.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/ssr/SSRContext.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/trigger/getTriggerChild.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useControllableState.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useEventCallback.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/utils/getReactElementRef.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/utils/mergeCallbacks.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useId.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useIsomorphicLayoutEffect.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/utils/isHTMLElement.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useMergedRefs.js");
+/* harmony import */ var _private_constants_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./private/constants.js */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/private/constants.js");
+/* harmony import */ var _private_useTooltipTimeout_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ./private/useTooltipTimeout.js */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/private/useTooltipTimeout.js");
+/* harmony import */ var _fluentui_keyboard_keys__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @fluentui/keyboard-keys */ "./node_modules/@fluentui/keyboard-keys/lib/keys.js");
+'use client';
+
+
+
+
+
+
+
+
+/**
+ * Create the state required to render Tooltip.
+ *
+ * The returned state can be modified with hooks such as useTooltipStyles_unstable,
+ * before being passed to renderTooltip_unstable.
+ *
+ * @param props - props from this instance of Tooltip
+ */ const useTooltipBase_unstable = (props)=>{
+    const context = (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_4__.useTooltipVisibility)();
+    const isServerSideRender = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_10__.useIsSSR)();
+    const { targetDocument } = (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_5__.useFluent)();
+    const [visible, setVisibleInternal] = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_12__.useControllableState)({
+        state: props.visible,
+        initialState: false
+    });
+    const [hidden, setHidden] = react__WEBPACK_IMPORTED_MODULE_0__.useState(false);
+    const { children, content, withArrow = false, positioning = 'above', onVisibleChange, relationship, showDelay = 250, hideDelay = 250, mountNode } = props;
+    const state = {
+        withArrow,
+        positioning,
+        showDelay,
+        hideDelay,
+        relationship,
+        visible,
+        hidden,
+        shouldRenderTooltip: visible,
+        mountNode,
+        // Slots
+        components: {
+            content: 'div'
+        },
+        content: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_8__.always(content, {
+            defaultProps: {
+                role: 'tooltip'
+            },
+            elementType: 'div'
+        })
+    };
+    state.content.id = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_16__.useId)('tooltip-', state.content.id);
+    const resolvedPositioning = (0,_fluentui_react_positioning__WEBPACK_IMPORTED_MODULE_3__.resolvePositioningShorthand)(state.positioning);
+    const isVirtualTarget = resolvedPositioning.target !== undefined && !(0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_18__.isHTMLElement)(resolvedPositioning.target);
+    const onPositioningEnd = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_13__.useEventCallback)((event)=>{
+        // Portaled tooltips can escape the trigger's clipping ancestors while the trigger is still visible.
+        // Virtual targets can be reported as hidden based on synthetic geometry.
+        setHidden(!isVirtualTarget && event.detail.referenceHidden);
+        resolvedPositioning.onPositioningEnd?.(event);
+    });
+    const positioningOptions = {
+        enabled: state.visible,
+        arrowPadding: 2 * _private_constants_js__WEBPACK_IMPORTED_MODULE_20__.tooltipBorderRadius,
+        position: 'above',
+        align: 'center',
+        offset: 4,
+        ...resolvedPositioning,
+        onPositioningEnd
+    };
+    if (state.withArrow) {
+        positioningOptions.offset = (0,_fluentui_react_positioning__WEBPACK_IMPORTED_MODULE_1__.mergeArrowOffset)(positioningOptions.offset, _private_constants_js__WEBPACK_IMPORTED_MODULE_20__.arrowHeight);
+    }
+    const { targetRef, containerRef, arrowRef } = (0,_fluentui_react_positioning__WEBPACK_IMPORTED_MODULE_2__.usePositioning)(positioningOptions);
+    const [setDelayTimeout, clearDelayTimeout] = (0,_private_useTooltipTimeout_js__WEBPACK_IMPORTED_MODULE_21__.useTooltipTimeout)(containerRef);
+    const setVisible = react__WEBPACK_IMPORTED_MODULE_0__.useCallback((ev, data)=>{
+        clearDelayTimeout();
+        setVisibleInternal((oldVisible)=>{
+            if (data.visible !== oldVisible) {
+                onVisibleChange?.(ev, data);
+            }
+            return data.visible;
+        });
+    }, [
+        clearDelayTimeout,
+        setVisibleInternal,
+        onVisibleChange
+    ]);
+    state.content.ref = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_19__.useMergedRefs)(state.content.ref, containerRef);
+    state.arrowRef = arrowRef;
+    // When this tooltip is visible, hide any other tooltips, and register it
+    // as the visibleTooltip with the TooltipContext.
+    // Also add a listener on document to hide the tooltip if Escape is pressed
+    (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_17__.useIsomorphicLayoutEffect)(()=>{
+        if (visible) {
+            const thisTooltip = {
+                hide: (ev)=>setVisible(undefined, {
+                        visible: false,
+                        documentKeyboardEvent: ev
+                    })
+            };
+            context.visibleTooltip?.hide();
+            // eslint-disable-next-line react-hooks/immutability
+            context.visibleTooltip = thisTooltip;
+            const onDocumentKeyDown = (ev)=>{
+                if (ev.key === _fluentui_keyboard_keys__WEBPACK_IMPORTED_MODULE_22__.Escape && !ev.defaultPrevented) {
+                    thisTooltip.hide(ev);
+                    // stop propagation to avoid conflicting with other elements that listen for `Escape`
+                    // e,g: Dialog, Popover, Menu and Tooltip
+                    ev.preventDefault();
+                }
+            };
+            targetDocument?.addEventListener('keydown', onDocumentKeyDown, {
+                // As this event is added at targeted document,
+                // we need to capture the event to be sure keydown handling from tooltip happens first
+                capture: true
+            });
+            // Dismiss the tooltip when the document becomes hidden (e.g. tab backgrounded,
+            // app switched on mobile). The original trigger (hover/tap/focus) is no longer
+            // active in this case, so persisting the tooltip is a stale UI state.
+            const onDocumentVisibilityChange = ()=>{
+                if (targetDocument?.visibilityState === 'hidden') {
+                    thisTooltip.hide();
+                }
+            };
+            targetDocument?.addEventListener('visibilitychange', onDocumentVisibilityChange);
+            return ()=>{
+                if (context.visibleTooltip === thisTooltip) {
+                    context.visibleTooltip = undefined;
+                }
+                targetDocument?.removeEventListener('keydown', onDocumentKeyDown, {
+                    capture: true
+                });
+                targetDocument?.removeEventListener('visibilitychange', onDocumentVisibilityChange);
+            };
+        }
+    }, [
+        context,
+        targetDocument,
+        visible,
+        setVisible
+    ]);
+    // Used to skip showing the tooltip  in certain situations when the trigger is focused.
+    // See comments where this is set for more info.
+    const ignoreNextFocusEventRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+    // Listener for onPointerEnter and onFocus on the trigger element
+    const onEnterTrigger = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(// eslint-disable-next-line react-hooks/preserve-manual-memoization
+    (ev)=>{
+        if (ev.type === 'focus' && ignoreNextFocusEventRef.current) {
+            ignoreNextFocusEventRef.current = false;
+            return;
+        }
+        // Show immediately if another tooltip is already visible
+        const delay = context.visibleTooltip ? 0 : state.showDelay;
+        setDelayTimeout(()=>{
+            setVisible(ev, {
+                visible: true
+            });
+        }, delay);
+        ev.persist(); // Persist the event since the setVisible call will happen asynchronously
+    }, [
+        setDelayTimeout,
+        setVisible,
+        state.showDelay,
+        context
+    ]);
+    const isNavigatingWithKeyboard = (0,_fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_7__.useIsNavigatingWithKeyboard)();
+    // Callback ref that attaches a keyborg:focusin event listener.
+    const [keyborgListenerCallbackRef] = react__WEBPACK_IMPORTED_MODULE_0__.useState(()=>{
+        const onKeyborgFocusIn = (ev)=>{
+            // Skip showing the tooltip if focus moved programmatically.
+            // For example, we don't want to show the tooltip when a dialog is closed
+            // and Tabster programmatically restores focus to the trigger button.
+            // See https://github.com/microsoft/fluentui/issues/27576
+            if (ev.detail?.isFocusedProgrammatically && !isNavigatingWithKeyboard()) {
+                ignoreNextFocusEventRef.current = true;
+            }
+        };
+        // Save the current element to remove the listener when the ref changes
+        let current = null;
+        // Callback ref that attaches the listener to the element
+        return (element)=>{
+            current?.removeEventListener(_fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_6__.KEYBORG_FOCUSIN, onKeyborgFocusIn);
+            element?.addEventListener(_fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_6__.KEYBORG_FOCUSIN, onKeyborgFocusIn);
+            current = element;
+        };
+    });
+    // Listener for onPointerLeave and onBlur on the trigger element
+    const onLeaveTrigger = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(// eslint-disable-next-line react-hooks/preserve-manual-memoization
+    (ev)=>{
+        let delay = state.hideDelay;
+        if (ev.type === 'blur') {
+            // Hide immediately when losing focus
+            delay = 0;
+            // The focused element gets a blur event when the document loses focus
+            // (e.g. switching tabs in the browser), but we don't want to show the
+            // tooltip again when the document gets focus back. Handle this case by
+            // checking if the blurred element is still the document's activeElement.
+            // See https://github.com/microsoft/fluentui/issues/13541
+            ignoreNextFocusEventRef.current = targetDocument?.activeElement === ev.target;
+        }
+        setDelayTimeout(()=>{
+            setVisible(ev, {
+                visible: false
+            });
+        }, delay);
+        ev.persist(); // Persist the event since the setVisible call will happen asynchronously
+    }, [
+        setDelayTimeout,
+        setVisible,
+        state.hideDelay,
+        targetDocument
+    ]);
+    // Cancel the hide timer when the mouse or focus enters the tooltip, and restart it when the mouse or focus leaves.
+    // This keeps the tooltip visible when the mouse is moved over it, or it has focus within.
+    // eslint-disable-next-line react-hooks/immutability
+    state.content.onPointerEnter = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(state.content.onPointerEnter, clearDelayTimeout);
+    // eslint-disable-next-line react-hooks/immutability, react-hooks/refs
+    state.content.onPointerLeave = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(state.content.onPointerLeave, onLeaveTrigger);
+    // eslint-disable-next-line react-hooks/immutability
+    state.content.onFocus = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(state.content.onFocus, clearDelayTimeout);
+    // eslint-disable-next-line react-hooks/immutability, react-hooks/refs
+    state.content.onBlur = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(state.content.onBlur, onLeaveTrigger);
+    const child = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_11__.getTriggerChild)(children);
+    const triggerAriaProps = {};
+    const isPopupExpanded = child?.props?.['aria-haspopup'] && (child?.props?.['aria-expanded'] === true || child?.props?.['aria-expanded'] === 'true');
+    if (relationship === 'label') {
+        // aria-label only works if the content is a string. Otherwise, need to use aria-labelledby.
+        if (typeof state.content.children === 'string') {
+            triggerAriaProps['aria-label'] = state.content.children;
+        } else {
+            triggerAriaProps['aria-labelledby'] = state.content.id;
+            // Always render the tooltip even if hidden, so that aria-labelledby refers to a valid element
+            // eslint-disable-next-line react-hooks/immutability
+            state.shouldRenderTooltip = true;
+        }
+    } else if (relationship === 'description') {
+        triggerAriaProps['aria-describedby'] = state.content.id;
+        // Always render the tooltip even if hidden, so that aria-describedby refers to a valid element
+        // eslint-disable-next-line react-hooks/immutability
+        state.shouldRenderTooltip = true;
+    }
+    // Case 1: Don't render the Tooltip in SSR to avoid hydration errors
+    // Case 2: Don't render the Tooltip, if it triggers Menu or another popup and it's already opened
+    if (isServerSideRender || isPopupExpanded) {
+        // eslint-disable-next-line react-hooks/immutability
+        state.shouldRenderTooltip = false;
+    }
+    // Apply the trigger props to the child, either by calling the render function, or cloning with the new props
+    // eslint-disable-next-line react-hooks/immutability
+    state.children = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_9__.applyTriggerPropsToChildren)(children, {
+        ...triggerAriaProps,
+        ...child?.props,
+        ref: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_19__.useMergedRefs)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_14__.getReactElementRef)(child), keyborgListenerCallbackRef, // If the target prop is not provided, attach targetRef to the trigger element's ref prop
+        positioningOptions.target === undefined ? targetRef : undefined),
+        // eslint-disable-next-line react-hooks/refs
+        onPointerEnter: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_13__.useEventCallback)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(child?.props?.onPointerEnter, onEnterTrigger)),
+        // eslint-disable-next-line react-hooks/refs
+        onPointerLeave: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_13__.useEventCallback)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(child?.props?.onPointerLeave, onLeaveTrigger)),
+        // eslint-disable-next-line react-hooks/refs
+        onFocus: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_13__.useEventCallback)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(child?.props?.onFocus, onEnterTrigger)),
+        // eslint-disable-next-line react-hooks/refs
+        onBlur: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_13__.useEventCallback)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_15__.mergeCallbacks)(child?.props?.onBlur, onLeaveTrigger))
+    });
+    return state;
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltipStyles.styles.js":
+/*!************************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/useTooltipStyles.styles.js ***!
+  \************************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   tooltipClassNames: function() { return /* binding */ tooltipClassNames; },
+/* harmony export */   useTooltipStyles_unstable: function() { return /* binding */ useTooltipStyles_unstable; }
+/* harmony export */ });
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/core/src/mergeClasses.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/react/src/__styles.js");
+'use client';
+
+
+
+
+
+const tooltipClassNames = {
+  content: 'fui-Tooltip__content'
+};
+/**
+ * Styles for the tooltip
+ */
+const useStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  root: {
+    mc9l5x: "fjseox",
+    B7ck84d: "f1ewtqcl",
+    B2u0y6b: "f132xexn",
+    Bceei9c: "f158kwzp",
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fy9rknc",
+    Bg96gwp: "fwrc4pm",
+    Btd35i7: "fokg9q4",
+    Beyfa6y: 0,
+    Bbmb7ep: 0,
+    Btl43ni: 0,
+    B7oj6ja: 0,
+    Dimara: "ft85np5",
+    Bgfg5da: 0,
+    B9xav0g: 0,
+    oivjwe: 0,
+    Bn0qgzm: 0,
+    B4g9neb: 0,
+    zhjwy3: 0,
+    wvpqe5: 0,
+    ibv6hh: 0,
+    u1mtju: 0,
+    h3c5rm: 0,
+    vrafjx: 0,
+    Bekrc4i: 0,
+    i8vvqc: 0,
+    g2u3we: 0,
+    icvyot: 0,
+    B4j52fo: 0,
+    irswps: "f9ggezi",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "f1bzqsji",
+    De3pzq: "fxugw4r",
+    sj55zd: "f19n0e5",
+    Bhu2qc9: "fxeb0a7"
+  },
+  visible: {
+    mc9l5x: "ftgm304"
+  },
+  hidden: {
+    Bcdw1i0: "fd7fpy0",
+    Bkecrkj: "f1aehjj5"
+  },
+  inverted: {
+    De3pzq: "fg3r6xk",
+    sj55zd: "fonrgv7"
+  },
+  arrow: {
+    B7ck84d: "f1ewtqcl",
+    qhf8xq: "f1euv43f",
+    Bj3rh1h: "f1bsuimh",
+    rhnwrx: "f1s3jn22",
+    Bdy53xb: "fv40uqz",
+    De3pzq: "f1u2r49w",
+    B2eet1l: "fqhgnl",
+    Beyfa6y: "f17bz04i",
+    Bz10aip: "f36o3x3",
+    Bqenvij: "fzofk8q",
+    a9b677: "f1wbx1ie",
+    Ftih45: "f1wl9k8s",
+    Br0sdwz: "f1aocrix",
+    cmx5o7: "f1ljr5q2",
+    susq4k: 0,
+    Biibvgv: 0,
+    Bicfajf: 0,
+    qehafq: 0,
+    Brs5u8j: "f155f1qt",
+    Ccq8qp: "f9mhzq7",
+    Baz25je: "fr6rhvx",
+    Bcgcnre: 0,
+    Bqjgrrk: 0,
+    qa3bma: 0,
+    y0oebl: 0,
+    Biqmznv: 0,
+    Bm6vgfq: 0,
+    Bbv0w2i: 0,
+    uvfttm: 0,
+    eqrjj: 0,
+    Bk5zm6e: 0,
+    m598lv: 0,
+    B4f6apu: 0,
+    ydt019: 0,
+    Bq4z7u6: 0,
+    Bdkvgpv: 0,
+    B0qfbqy: 0,
+    kj8mxx: "f1kc0wz4",
+    r59vdv: "fgq90dz",
+    Bkw5xw4: "fq0y47f",
+    hl6cv3: "f1pwrbz6",
+    aea9ga: "f1hxxcvm",
+    yayu3t: "fw8rgyo",
+    Bhsv975: "f1wnzycx",
+    rhl9o9: "f1730wal",
+    B7gxrvb: "f1fy4ixr",
+    B6q6orb: "fobkauc",
+    B0lu1f8: "f16bqv1l"
+  }
+}, {
+  d: [".fjseox{display:none;}", ".f1ewtqcl{box-sizing:border-box;}", ".f132xexn{max-width:240px;}", ".f158kwzp{cursor:default;}", ".fk6fouc{font-family:var(--fontFamilyBase);}", ".fy9rknc{font-size:var(--fontSizeBase200);}", ".fwrc4pm{line-height:var(--lineHeightBase200);}", ".fokg9q4{overflow-wrap:break-word;}", [".ft85np5{border-radius:var(--borderRadiusMedium);}", {
+    p: -1
+  }], [".f9ggezi{border:1px solid var(--colorTransparentStroke);}", {
+    p: -2
+  }], [".f1bzqsji{padding:4px 11px 6px 11px;}", {
+    p: -1
+  }], ".fxugw4r{background-color:var(--colorNeutralBackground1);}", ".f19n0e5{color:var(--colorNeutralForeground1);}", ".fxeb0a7{filter:drop-shadow(0 0 2px var(--colorNeutralShadowAmbient)) drop-shadow(0 4px 8px var(--colorNeutralShadowKey));}", ".ftgm304{display:block;}", ".fd7fpy0{visibility:hidden;}", ".f1aehjj5{pointer-events:none;}", ".fg3r6xk{background-color:var(--colorNeutralBackgroundStatic);}", ".fonrgv7{color:var(--colorNeutralForegroundStaticInverted);}", ".f1euv43f{position:absolute;}", ".f1bsuimh{z-index:-1;}", ".f1s3jn22{--fui-positioning-arrow-height:8.484px;}", ".fv40uqz{--fui-positioning-arrow-offset:-4.242px;}", ".f1u2r49w{background-color:inherit;}", ".fqhgnl{background-clip:content-box;}", ".f17bz04i{border-bottom-left-radius:var(--borderRadiusSmall) ;}", ".f36o3x3{transform:rotate(var(--fui-positioning-arrow-angle)) ;}", ".fzofk8q{height:var(--fui-positioning-arrow-height);}", ".f1wbx1ie{width:var(--fui-positioning-arrow-height);}", ".f1wl9k8s::before{content:\"\";}", ".f1aocrix::before{display:block;}", ".f1ljr5q2::before{background-color:inherit;}", [".f155f1qt::before{margin:-1px;}", {
+    p: -1
+  }], ".f9mhzq7::before{width:100%;}", ".fr6rhvx::before{height:100%;}", [".f1kc0wz4::before{border:1px solid var(--colorTransparentStroke);}", {
+    p: -2
+  }], ".fgq90dz::before{border-bottom-left-radius:var(--borderRadiusSmall) ;}", ".fq0y47f::before{clip-path:polygon(0% 0%, 100% 100%, 0% 100%);}", "[data-popper-placement^=\"top\"] .f1pwrbz6{bottom:var(--fui-positioning-arrow-offset);}", "[data-popper-placement^=\"top\"] .f1hxxcvm{--fui-positioning-arrow-angle:-45deg;}", "[data-popper-placement^=\"right\"] .fw8rgyo{left:var(--fui-positioning-arrow-offset) ;}", "[data-popper-placement^=\"right\"] .f1wnzycx{--fui-positioning-arrow-angle:45deg;}", "[data-popper-placement^=\"bottom\"] .f1730wal{top:var(--fui-positioning-arrow-offset);}", "[data-popper-placement^=\"bottom\"] .f1fy4ixr{--fui-positioning-arrow-angle:135deg;}", "[data-popper-placement^=\"left\"] .fobkauc{right:var(--fui-positioning-arrow-offset) ;}", "[data-popper-placement^=\"left\"] .f16bqv1l{--fui-positioning-arrow-angle:225deg;}"]
+});
+/**
+ * Apply styling to the Tooltip slots based on the state
+ */
+const useTooltipStyles_unstable = state => {
+  const styles = useStyles();
+  // eslint-disable-next-line react-hooks/immutability
+  state.content.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(tooltipClassNames.content, styles.root, state.appearance === 'inverted' && styles.inverted, state.visible && styles.visible, state.hidden && styles.hidden, state.content.className);
+  // eslint-disable-next-line react-hooks/immutability
+  state.arrowClassName = styles.arrow;
   return state;
 };
 
@@ -56412,6 +57929,123 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/@fluentui/react-utilities/lib/trigger/applyTriggerPropsToChildren.js":
+/*!*******************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-utilities/lib/trigger/applyTriggerPropsToChildren.js ***!
+  \*******************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   applyTriggerPropsToChildren: function() { return /* binding */ applyTriggerPropsToChildren; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _isFluentTrigger_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./isFluentTrigger.js */ "./node_modules/@fluentui/react-utilities/lib/trigger/isFluentTrigger.js");
+
+
+/**
+ * resolve the trigger props to the children, either by calling the render function, or cloning with the new props.
+ *
+ * @internal
+ */ function applyTriggerPropsToChildren(children, triggerChildProps) {
+    if (typeof children === 'function') {
+        return children(triggerChildProps);
+    } else if (children) {
+        return cloneTriggerTree(children, triggerChildProps);
+    }
+    // Components in React should return either JSX elements or "null", otherwise React will throw:
+    //   Nothing was returned from render.
+    //   This usually means a return statement is missing. Or, to render nothing, return null.
+    return children || null;
+}
+/**
+ * Clones a React element tree, and applies the given props to the first grandchild that is not
+ * a FluentTriggerComponent or React Fragment (the same element returned by {@link getTriggerChild}).
+ */ function cloneTriggerTree(child, triggerProps) {
+    if (!react__WEBPACK_IMPORTED_MODULE_0__.isValidElement(child) || child.type === react__WEBPACK_IMPORTED_MODULE_0__.Fragment) {
+        throw new Error('A trigger element must be a single element for this component. ' + "Please ensure that you're not using React Fragments.");
+    }
+    if ((0,_isFluentTrigger_js__WEBPACK_IMPORTED_MODULE_1__.isFluentTrigger)(child)) {
+        const grandchild = cloneTriggerTree(child.props.children, triggerProps);
+        return react__WEBPACK_IMPORTED_MODULE_0__.cloneElement(child, undefined, grandchild);
+    } else {
+        return react__WEBPACK_IMPORTED_MODULE_0__.cloneElement(child, triggerProps);
+    }
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-utilities/lib/trigger/getTriggerChild.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-utilities/lib/trigger/getTriggerChild.js ***!
+  \*******************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getTriggerChild: function() { return /* binding */ getTriggerChild; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _isFluentTrigger_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./isFluentTrigger.js */ "./node_modules/@fluentui/react-utilities/lib/trigger/isFluentTrigger.js");
+
+
+/**
+ * Gets the trigger element of a FluentTriggerComponent (such as Tooltip or MenuTrigger).
+ *
+ * In the case where the immediate child is itself a FluentTriggerComponent and/or React Fragment,
+ * it returns the first descendant that is _not_ a FluentTriggerComponent or Fragment.
+ * This allows multiple triggers to be stacked, and still apply their props to the actual trigger element.
+ *
+ * For example, the following returns `<div id="child" />`:
+ * ```jsx
+ * getTriggerChild(
+ *   <Tooltip>
+ *     <MenuTrigger>
+ *       <div id="child" />
+ *     </MenuTrigger>
+ *   </Tooltip>
+ * );
+ * ```
+ *
+ * In the case where the immediate child is not a valid element,
+ * null is returned
+ *
+ * @internal
+ */ function getTriggerChild(children) {
+    if (!react__WEBPACK_IMPORTED_MODULE_0__.isValidElement(children)) {
+        return null;
+    }
+    return (0,_isFluentTrigger_js__WEBPACK_IMPORTED_MODULE_1__.isFluentTrigger)(children) ? getTriggerChild(// FIXME: This casting should be unnecessary as isFluentTrigger is a guard type method,
+    // but for some reason it's failing on build
+    children.props.children) : children;
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-utilities/lib/trigger/isFluentTrigger.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-utilities/lib/trigger/isFluentTrigger.js ***!
+  \*******************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isFluentTrigger: function() { return /* binding */ isFluentTrigger; }
+/* harmony export */ });
+/**
+ * Checks if a given element is a FluentUI trigger (e.g. `MenuTrigger` or `Tooltip`).
+ * See the {@link FluentTriggerComponent} type for more info.
+ *
+ * @internal
+ */ function isFluentTrigger(element) {
+    return Boolean(element.type.isFluentTriggerComponent);
+}
+
+
+/***/ }),
+
 /***/ "./node_modules/@fluentui/react-utilities/lib/utils/getNativeElementProps.js":
 /*!***********************************************************************************!*\
   !*** ./node_modules/@fluentui/react-utilities/lib/utils/getNativeElementProps.js ***!
@@ -56485,6 +58119,37 @@ function getNativeElementProps(tagName, props, excludedPropNames) {
         ])
     };
 };
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-utilities/lib/utils/getReactElementRef.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-utilities/lib/utils/getReactElementRef.js ***!
+  \********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getReactElementRef: function() { return /* binding */ getReactElementRef; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+
+const IS_REACT_19_OR_HIGHER = parseInt(react__WEBPACK_IMPORTED_MODULE_0__.version, 10) >= 19;
+/**
+ * Returns a ref for the React element in a backwards-compatible way.
+ *
+ * @param element - The element to get the ref for.
+ * @returns The ref for the element.
+ */ function getReactElementRef(element) {
+    if (!element) {
+        return undefined;
+    }
+    if (IS_REACT_19_OR_HIGHER) {
+        return element.props.ref;
+    }
+    return element.ref;
+}
 
 
 /***/ }),
