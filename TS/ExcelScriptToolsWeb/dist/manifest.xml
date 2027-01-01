@@ -73,13 +73,13 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="Script Help is ready"/>
-        <bt:String id="CommandsGroup.Label" DefaultValue="Script Help Tools"/>
-        <bt:String id="TaskpaneButton.Label" DefaultValue="Open Script Help"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Script Tools is ready"/>
+        <bt:String id="CommandsGroup.Label" DefaultValue="Script Tools"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Open"/>
         <bt:String id="ScriptHelp.Tab.Label" DefaultValue="Script Tools (Web)"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Open Script Help from the Script Tools (Web) tab."/>
+        <bt:String id="GetStarted.Description" DefaultValue="Open Script Tools from the Script Tools (Web) tab."/>
         <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open worksheet management and table data tools."/>
       </bt:LongStrings>
     </Resources>

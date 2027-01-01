@@ -32747,50 +32747,104 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-button/lib/components/Button/Button.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBar/MessageBar.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBarBody/MessageBarBody.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-spinner/lib/components/Spinner/Spinner.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-text/lib/components/Text/Text.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/Table/Table.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableHeader/TableHeader.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableRow/TableRow.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableHeaderCell/TableHeaderCell.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableBody/TableBody.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableCell/TableCell.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-field/lib/components/Field/Field.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-combobox/lib/components/Dropdown/Dropdown.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-combobox/lib/components/Option/Option.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-input/lib/components/Input/Input.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/Tooltip.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@griffel/react/src/makeStyles.js");
-/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/tokens/lib/tokens.js");
-/* harmony import */ var _taskpane__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../taskpane */ "./src/taskpane/taskpane.ts");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/TabList.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-tabs/lib/components/Tab/Tab.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBar/MessageBar.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-message-bar/lib/components/MessageBarBody/MessageBarBody.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-button/lib/components/Button/Button.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-spinner/lib/components/Spinner/Spinner.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-text/lib/components/Text/Text.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/Table/Table.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableHeader/TableHeader.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableRow/TableRow.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableHeaderCell/TableHeaderCell.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableBody/TableBody.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-table/lib/components/TableCell/TableCell.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-field/lib/components/Field/Field.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-combobox/lib/components/Dropdown/Dropdown.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-combobox/lib/components/Option/Option.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-input/lib/components/Input/Input.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/react-tooltip/lib/components/Tooltip/Tooltip.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@griffel/react/src/makeStyles.js");
+/* harmony import */ var _fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @fluentui/react-components */ "./node_modules/@fluentui/tokens/lib/tokens.js");
+/* harmony import */ var _taskpane__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../taskpane */ "./src/taskpane/taskpane.ts");
+/* harmony import */ var _syntaxHighlighting__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../syntaxHighlighting */ "./src/taskpane/syntaxHighlighting.ts");
 
 
 
 
-const useStyles = (0,_fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__.makeStyles)({
+
+const useStyles = (0,_fluentui_react_components__WEBPACK_IMPORTED_MODULE_20__.makeStyles)({
     root: { padding: "16px", minHeight: "100vh", boxSizing: "border-box" },
-    navigation: { display: "flex", gap: "8px", marginBottom: "16px", flexWrap: "wrap" },
+    navigation: { marginBottom: "16px" },
+    navigationTab: {
+        width: "100px",
+        boxSizing: "border-box",
+        justifyContent: "center",
+        fontSize: "16px",
+        fontWeight: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__.tokens.fontWeightBold,
+    },
     toolbar: { display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" },
     section: { display: "grid", gap: "16px" },
+    scriptResult: { display: "grid", gap: 0 },
+    scriptActions: { display: "flex", gap: "8px" },
     toolRows: { display: "grid", gap: "12px" },
     toolRow: {
         display: "grid",
-        gridTemplateColumns: "minmax(150px, 1fr) minmax(0, 1fr)",
+        gridTemplateColumns: "minmax(150px, 1fr) minmax(110px, auto) minmax(0, 1fr)",
         alignItems: "center",
         gap: "12px",
     },
     toolButton: { width: "100%" },
-    dateActions: { display: "grid", gap: "8px" },
-    input: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.tokens.colorNeutralBackground2 },
-    table: { width: "100%" },
-    activeRow: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.tokens.colorNeutralBackground1Hover },
-    actionCell: { display: "flex", gap: "8px", alignItems: "center" },
+    toolInputLabel: { whiteSpace: "nowrap" },
+    formulaSelectionRow: { display: "flex", gap: "12px", alignItems: "center" },
+    formulaDropdown: { flexGrow: 1 },
+    scriptPreview: {
+        whiteSpace: "pre-wrap",
+        overflowWrap: "anywhere",
+        maxHeight: "360px",
+        overflowY: "auto",
+        padding: "12px",
+        border: `1px solid ${_fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__.tokens.colorNeutralStroke1}`,
+        borderRadius: "4px",
+        backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__.tokens.colorNeutralBackground2,
+        fontFamily: "monospace",
+        fontSize: "12px",
+    },
+    input: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__.tokens.colorNeutralBackground2 },
+    table: { width: "100%", tableLayout: "fixed" },
+    activeRow: { backgroundColor: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__.tokens.colorNeutralBackground1Hover },
+    visibilityCell: { width: "160px", boxSizing: "border-box" },
+    visibilityDropdown: { width: "100%", minWidth: 0 },
+    actionsCell: { width: "128px", boxSizing: "border-box" },
+    activateButton: { marginRight: "8px" },
     empty: { marginTop: "16px" },
-    hint: { color: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.tokens.colorNeutralForeground2 },
+    hint: { color: _fluentui_react_components__WEBPACK_IMPORTED_MODULE_21__.tokens.colorNeutralForeground2 },
 });
+const formulaOptions = [
+    { label: "DQL Append", value: "dql-append" },
+    { label: "DQL Append/Locked", value: "dql-append-locked" },
+    { label: "DQL Create", value: "dql-create" },
+    { label: "DQL Truncate/Append", value: "dql-truncate-append" },
+    { label: "DQL Update", value: "dql-update" },
+    { label: "DQL Update/Locked", value: "dql-update-locked" },
+    { label: "T-SQL Create Table", value: "tsql-create-table" },
+    { label: "T-SQL Insert Values", value: "tsql-insert-values" },
+    { label: "T-SQL Merge Values", value: "tsql-merge-values" },
+    { label: "T-SQL Select Values", value: "tsql-select-values" },
+    { label: "T-SQL Select Union", value: "tsql-select-union" },
+    { label: "T-SQL Update Values", value: "tsql-update-values" },
+    { label: "PL/SQL Create Table", value: "plsql-create-table" },
+    { label: "PL/SQL Insert Values", value: "plsql-insert-values" },
+    { label: "PL/SQL Merge Values", value: "plsql-merge-values" },
+    { label: "PL/SQL Select Values", value: "plsql-select-values" },
+    { label: "PL/SQL Select Union", value: "plsql-select-union" },
+    { label: "PL/SQL Update Values", value: "plsql-update-values" },
+    { label: "Markdown Table", value: "markdown-table" },
+    { label: "HTML Table", value: "html-table" },
+    { label: "XML Values", value: "xml-values" },
+    { label: "DAX Data Table", value: "dax-data-table" },
+];
 function App() {
     const styles = useStyles();
     const [view, setView] = react__WEBPACK_IMPORTED_MODULE_1__.useState("worksheets");
@@ -32803,8 +32857,9 @@ function App() {
     const [delimiter, setDelimiter] = react__WEBPACK_IMPORTED_MODULE_1__.useState(";");
     const [dateFormat, setDateFormat] = react__WEBPACK_IMPORTED_MODULE_1__.useState("dd-mmm-yyyy");
     const [timeFormat, setTimeFormat] = react__WEBPACK_IMPORTED_MODULE_1__.useState("h:mm:ss AM/PM");
-    const [showFormulas, setShowFormulas] = react__WEBPACK_IMPORTED_MODULE_1__.useState(false);
-    const supportsShowFormulas = Office.context.requirements.isSetSupported("ExcelApiDesktop", "1.1");
+    const [generatedScript, setGeneratedScript] = react__WEBPACK_IMPORTED_MODULE_1__.useState("");
+    const [generatedScriptOption, setGeneratedScriptOption] = react__WEBPACK_IMPORTED_MODULE_1__.useState();
+    const [selectedFormula, setSelectedFormula] = react__WEBPACK_IMPORTED_MODULE_1__.useState();
     const working = loading || busy;
     const hasHiddenWorksheets = worksheets.some((worksheet) => worksheet.visibility !== "Visible");
     const refresh = react__WEBPACK_IMPORTED_MODULE_1__.useCallback(async () => {
@@ -32812,7 +32867,7 @@ function App() {
         setError(null);
         setNotice(null);
         try {
-            const items = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.listWorksheets)();
+            const items = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.listWorksheets)();
             setWorksheets(items.sort((left, right) => left.position - right.position));
         }
         catch (caught) {
@@ -32825,15 +32880,6 @@ function App() {
     react__WEBPACK_IMPORTED_MODULE_1__.useEffect(() => {
         void refresh();
     }, [refresh]);
-    react__WEBPACK_IMPORTED_MODULE_1__.useEffect(() => {
-        if (supportsShowFormulas) {
-            void (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.getShowFormulas)()
-                .then(setShowFormulas)
-                .catch((caught) => {
-                setError(caught instanceof Error ? caught.message : "Unable to read the Show Formulas setting.");
-            });
-        }
-    }, [supportsShowFormulas]);
     const runWorksheetAction = async (action) => {
         setLoading(true);
         setError(null);
@@ -32861,23 +32907,64 @@ function App() {
             setBusy(false);
         }
     };
+    const runFormulaAction = async (option, label) => {
+        setBusy(true);
+        setError(null);
+        setNotice(null);
+        try {
+            setGeneratedScript(await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.generateSelectedTableScript)(option));
+            setGeneratedScriptOption(option);
+            setNotice(`${label} script generated.`);
+        }
+        catch (caught) {
+            setError(caught instanceof Error ? caught.message : "The script could not be generated.");
+        }
+        finally {
+            setBusy(false);
+        }
+    };
+    const changeView = (nextView) => {
+        setError(null);
+        setNotice(null);
+        setView(nextView);
+    };
     const showWorksheets = view === "worksheets";
-    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("main", { className: styles.root, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.navigation, role: "tablist", "aria-label": "Script Help features", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: showWorksheets ? "primary" : "secondary", role: "tab", "aria-selected": showWorksheets, onClick: () => setView("worksheets"), children: "Worksheets" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: showWorksheets ? "secondary" : "primary", role: "tab", "aria-selected": !showWorksheets, onClick: () => setView("data"), children: "Data Tools" })] }), error && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.MessageBar, { intent: "error", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.MessageBarBody, { children: error }) })), notice && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.MessageBar, { intent: "success", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.MessageBarBody, { children: notice }) })), showWorksheets ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolbar, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Refresh", description: "Refresh the list of sheets and visibility type", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: "primary", onClick: () => void refresh(), disabled: working, children: "Refresh" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "A-Z", description: "Sort the sheets by name in A-Z order", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { onClick: () => void runWorksheetAction(_taskpane__WEBPACK_IMPORTED_MODULE_20__.sortWorksheetsAscending), disabled: working || hasHiddenWorksheets, children: "A-Z" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Z-A", description: "Sort the sheets by name in Z-A order", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { onClick: () => void runWorksheetAction(_taskpane__WEBPACK_IMPORTED_MODULE_20__.sortWorksheetsDescending), disabled: working || hasHiddenWorksheets, children: "Z-A" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.calculateNow)(); return "Calculation complete."; }), children: "Calculate Now" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { "aria-pressed": showFormulas, appearance: showFormulas ? "primary" : "secondary", disabled: working || !supportsShowFormulas, onClick: () => void runDataAction(async () => {
-                                    const enabled = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.toggleShowFormulas)();
-                                    setShowFormulas(enabled);
-                                    return enabled ? "Formulas are now displayed." : "Formula results are now displayed.";
-                                }), children: "Show Formulas" })] }), loading ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.Spinner, { label: "Working with the workbook" })) : worksheets.length === 0 ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { className: styles.empty, children: "No worksheets were found." })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__.Table, { "aria-label": "Workbook worksheets", className: styles.table, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.TableHeader, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.TableRow, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Name" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Visibility" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeaderCell, { children: "Actions" })] }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__.TableBody, { children: worksheets.map((worksheet) => ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.TableRow, { className: worksheet.isActive ? styles.activeRow : undefined, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: [worksheet.name, worksheet.isActive ? " (active)" : ""] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__.Field, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__.Dropdown, { "aria-label": `Visibility for ${worksheet.name}`, value: worksheet.visibility, selectedOptions: [worksheet.visibility], onOptionSelect: (_, data) => {
+    const showDataTools = view === "data";
+    const showFormulaTools = view === "formulas";
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("main", { className: styles.root, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.TabList, { className: styles.navigation, "aria-label": "Script Tools features", selectedValue: view, onTabSelect: (_, data) => {
+                    if (data.value === "worksheets" ||
+                        data.value === "data" ||
+                        data.value === "formulas") {
+                        changeView(data.value);
+                    }
+                }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.Tab, { className: styles.navigationTab, value: "worksheets", children: "Manage" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.Tab, { className: styles.navigationTab, value: "data", children: "Transform" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_3__.Tab, { className: styles.navigationTab, value: "formulas", children: "Code" })] }), error && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.MessageBar, { intent: "error", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.MessageBarBody, { children: error }) })), notice && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_4__.MessageBar, { intent: "success", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.MessageBarBody, { children: notice }) })), showWorksheets ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolbar, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Refresh", description: "Refresh the list of sheets and visibility type", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { onClick: () => void refresh(), disabled: working, children: "Refresh" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "A-Z", description: "Sort the sheets by name in A-Z order", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { onClick: () => void runWorksheetAction(_taskpane__WEBPACK_IMPORTED_MODULE_22__.sortWorksheetsAscending), disabled: working || hasHiddenWorksheets, children: "A-Z" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Z-A", description: "Sort the sheets by name in Z-A order", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { onClick: () => void runWorksheetAction(_taskpane__WEBPACK_IMPORTED_MODULE_22__.sortWorksheetsDescending), disabled: working || hasHiddenWorksheets, children: "Z-A" }) })] }), loading ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__.Spinner, { label: "Working with the workbook" })) : worksheets.length === 0 ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.Text, { className: styles.empty, children: "No worksheets were found." })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_9__.Table, { "aria-label": "Workbook worksheets", className: styles.table, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_10__.TableHeader, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__.TableRow, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableHeaderCell, { children: "Name" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableHeaderCell, { className: styles.visibilityCell, children: "Visibility" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableHeaderCell, { className: styles.actionsCell, children: "Actions" })] }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_13__.TableBody, { children: worksheets.map((worksheet) => ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_11__.TableRow, { className: worksheet.isActive ? styles.activeRow : undefined, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__.TableCell, { children: [worksheet.name, worksheet.isActive ? " (active)" : ""] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__.TableCell, { className: styles.visibilityCell, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Field, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Dropdown, { className: styles.visibilityDropdown, "aria-label": `Visibility for ${worksheet.name}`, value: worksheet.visibility, selectedOptions: [worksheet.visibility], onOptionSelect: (_, data) => {
                                                         const optionValue = data.optionValue;
                                                         if (isWorksheetVisibility(optionValue)) {
-                                                            void runWorksheetAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.setWorksheetVisibility)(worksheet.id, optionValue));
+                                                            void runWorksheetAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.setWorksheetVisibility)(worksheet.id, optionValue));
                                                         }
-                                                    }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "Visible", children: "Visible" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "Hidden", children: "Hidden" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_15__.Option, { value: "VeryHidden", children: "Very Hidden" })] }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_12__.TableCell, { children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.actionCell, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Activate worksheet", description: "Make this the active worksheet", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { size: "small", disabled: worksheet.isActive || working || hasHiddenWorksheets, onClick: () => void runWorksheetAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.activateWorksheet)(worksheet.id)), children: "Activate" }) }) }) })] }, worksheet.id))) })] }))] })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { className: styles.section, "aria-label": "Data cleaning and formatting", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { className: styles.hint, children: "Select a cell in the table first. Table actions affect its data rows; date and time formats apply to the selected table column." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRows, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Clean Data", description: "This feature removes all nonprintable characters from text and trims leading and trailing spaces.", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { appearance: "primary", className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Cleaned ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.cleanTableData)()} cell(s).`), children: "Clean Data" }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Update blank values", description: "Replaces the zero string values", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Replaced ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.replaceTableBlanks)(replacement)} blank cell(s) with ${replacement}.`), children: "Update Blanks" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Replacement value", className: styles.input, value: replacement, onChange: (_, data) => setReplacement(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Separate Values", description: "Separate values into new rows from the selected column by a delimited string value setting", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Added ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.separateTableValues)(delimiter)} row(s) from the selected column.`), children: "Separate Values" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Delimiter", className: styles.input, value: delimiter, onChange: (_, data) => setDelimiter(data.value), disabled: working, maxLength: 1 })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Format Date Columns", description: "Update the default date format of the current column that has a date without a zero string value", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.formatSelectedTableColumn)(dateFormat); return `Formatted the selected table column as ${dateFormat}.`; }), children: "Format Date" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Date number format", className: styles.input, value: dateFormat, onChange: (_, data) => setDateFormat(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Format Time Columns", description: "Update the default time format of the selected column", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.formatSelectedTableColumn)(timeFormat); return `Formatted the selected table column as ${timeFormat}.`; }), children: "Format Time" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Input, { "aria-label": "Time number format", className: styles.input, value: timeFormat, onChange: (_, data) => setTimeFormat(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => {
-                                        const result = await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.removeDuplicateTableRows)();
-                                        return `Removed ${result.removed} duplicate row(s); ${result.uniqueRemaining} unique row(s) remain.`;
-                                    }), children: "Remove Duplicates" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Clear Interior Color", description: "Clear the interior color of cells in the current table", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_2__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => { await (0,_taskpane__WEBPACK_IMPORTED_MODULE_20__.clearTableInteriorColor)(); return "Cleared table interior colors."; }), children: "Clear Interior Color" }) }) })] }), busy && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_5__.Spinner, { label: "Updating table" })] }))] }));
+                                                    }, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.Option, { value: "Visible", children: "Visible" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.Option, { value: "Hidden", children: "Hidden" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.Option, { value: "VeryHidden", children: "Very Hidden" })] }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_14__.TableCell, { className: styles.actionsCell, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Activate worksheet", description: "Make this the active worksheet", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.activateButton, disabled: worksheet.isActive || working || hasHiddenWorksheets, onClick: () => void runWorksheetAction(() => (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.activateWorksheet)(worksheet.id)), children: "Activate" }) }) })] }, worksheet.id))) })] }))] })) : view === "data" ? ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { className: styles.section, "aria-label": "Data cleaning and formatting", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.Text, { className: styles.hint, children: "Select a cell in the table first. Table actions affect its data rows; date and time formats apply to the selected table column." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRows, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Clean Data", description: "This feature removes all nonprintable characters from text and trims leading and trailing spaces.", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Cleaned ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.cleanTableData)()} cell(s).`), children: "Clean Data" }) }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Update blank values", description: "Replaces the zero string values", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Replaced ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.replaceTableBlanks)(replacement)} blank cell(s) with ${replacement}.`), children: "Update Blanks" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", { className: styles.toolInputLabel, htmlFor: "replacement-value", children: "Replacement value" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__.Input, { id: "replacement-value", className: styles.input, value: replacement, onChange: (_, data) => setReplacement(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Separate Values", description: "Separate values into new rows from the selected column by a delimited string value setting", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => `Added ${await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.separateTableValues)(delimiter)} row(s) from the selected column.`), children: "Separate Values" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", { className: styles.toolInputLabel, htmlFor: "value-delimiter", children: "Delimiter" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__.Input, { id: "value-delimiter", className: styles.input, value: delimiter, onChange: (_, data) => setDelimiter(data.value), disabled: working, maxLength: 1 })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Format Date Columns", description: "Update the default date format of the current column that has a date without a zero string value", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => {
+                                                await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.formatSelectedTableColumn)(dateFormat);
+                                                return `Formatted the selected table column as ${dateFormat}.`;
+                                            }), children: "Format Date" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", { className: styles.toolInputLabel, htmlFor: "date-number-format", children: "Date number format" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__.Input, { id: "date-number-format", className: styles.input, value: dateFormat, onChange: (_, data) => setDateFormat(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.toolRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Format Time Columns", description: "Update the default time format of the selected column", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => {
+                                                await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.formatSelectedTableColumn)(timeFormat);
+                                                return `Formatted the selected table column as ${timeFormat}.`;
+                                            }), children: "Format Time" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("label", { className: styles.toolInputLabel, htmlFor: "time-number-format", children: "Time number format" }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_18__.Input, { id: "time-number-format", className: styles.input, value: timeFormat, onChange: (_, data) => setTimeFormat(data.value), disabled: working })] }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.toolRow, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(VstoTooltip, { title: "Clear Interior Color", description: "Clear the interior color of cells in the current table", children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { className: styles.toolButton, disabled: working, onClick: () => void runDataAction(async () => {
+                                            await (0,_taskpane__WEBPACK_IMPORTED_MODULE_22__.clearTableInteriorColor)();
+                                            return "Cleared table interior colors.";
+                                        }), children: "Clear Interior Color" }) }) })] }), busy && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__.Spinner, { label: "Updating table" })] })) : ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("section", { className: styles.section, "aria-label": "Script and formula generation", children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.Text, { className: styles.hint, children: "Select a cell in an Excel table, choose a script type, then generate it. Output is shown here and does not change the workbook. For update and merge scripts, mark key columns with a WHERE prefix or replace the TODO match-key placeholder before running the script." }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.formulaSelectionRow, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_16__.Dropdown, { className: styles.formulaDropdown, "aria-label": "Script type", placeholder: "Select a script type", value: formulaOptions.find((option) => option.value === selectedFormula)?.label ?? "", selectedOptions: selectedFormula ? [selectedFormula] : [], onOptionSelect: (_, data) => {
+                                    const option = formulaOptions.find((item) => item.value === data.optionValue);
+                                    setSelectedFormula(option?.value);
+                                }, disabled: working, children: formulaOptions.map((option) => ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.Option, { value: option.value, children: option.label }, option.value))) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { appearance: "primary", disabled: working || !selectedFormula, onClick: () => {
+                                    const option = formulaOptions.find((item) => item.value === selectedFormula);
+                                    if (option)
+                                        void runFormulaAction(option.value, option.label);
+                                }, children: "Generate" })] }), busy && (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_7__.Spinner, { label: "Generating script" }), generatedScript && ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", { className: styles.scriptResult, children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("div", { className: styles.scriptActions, children: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Button, { disabled: working, onClick: () => void runDataAction(async () => {
+                                        await navigator.clipboard.writeText(generatedScript);
+                                        return "Copied generated script to clipboard.";
+                                    }), children: "Copy" }) }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("pre", { className: styles.scriptPreview, children: (0,_syntaxHighlighting__WEBPACK_IMPORTED_MODULE_23__.highlightScript)(generatedScript, generatedScriptOption).map((token, index) => ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("span", { style: token.color ? { color: token.color } : undefined, children: token.text }, index))) })] }))] }))] }));
 }
 function VstoTooltip({ title, description, children, }) {
-    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_17__.Tooltip, { content: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_6__.Text, { weight: "semibold", children: title }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("br", {}), description] }), relationship: "description", children: children }));
+    return ((0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_19__.Tooltip, { content: (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, { children: [(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_fluentui_react_components__WEBPACK_IMPORTED_MODULE_8__.Text, { weight: "semibold", children: title }), (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)("br", {}), description] }), relationship: "description", children: children }));
 }
 function isWorksheetVisibility(value) {
     return value === "Visible" || value === "Hidden" || value === "VeryHidden";
@@ -32913,6 +33000,613 @@ Office.onReady(() => {
 
 /***/ }),
 
+/***/ "./src/taskpane/scriptGenerators.ts":
+/*!******************************************!*\
+  !*** ./src/taskpane/scriptGenerators.ts ***!
+  \******************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   generateScript: function() { return /* binding */ generateScript; }
+/* harmony export */ });
+const tableAlias = "tbl";
+const nullToken = "NULL";
+function generateScript(option, table) {
+    if (table.headers.length === 0) {
+        throw new Error("The selected table has no columns.");
+    }
+    if (table.rows.length === 0) {
+        throw new Error("The selected table has no data rows.");
+    }
+    switch (option) {
+        case "dql-append":
+            return generateDql(table, "append");
+        case "dql-append-locked":
+            return generateDql(table, "append-locked");
+        case "dql-create":
+            return generateDql(table, "create");
+        case "dql-truncate-append":
+            return generateDql(table, "truncate-append");
+        case "dql-update":
+            return generateDql(table, "update");
+        case "dql-update-locked":
+            return generateDql(table, "update-locked");
+        case "tsql-create-table":
+            return generateSql(table, "tsql", "create");
+        case "tsql-insert-values":
+            return generateSql(table, "tsql", "insert");
+        case "tsql-merge-values":
+            return generateSql(table, "tsql", "merge");
+        case "tsql-select-values":
+            return generateSql(table, "tsql", "select-values");
+        case "tsql-select-union":
+            return generateSql(table, "tsql", "select-union");
+        case "tsql-update-values":
+            return generateSql(table, "tsql", "update");
+        case "plsql-create-table":
+            return generateSql(table, "plsql", "create");
+        case "plsql-insert-values":
+            return generateSql(table, "plsql", "insert");
+        case "plsql-merge-values":
+            return generateSql(table, "plsql", "merge");
+        case "plsql-select-values":
+            return generateSql(table, "plsql", "select-values");
+        case "plsql-select-union":
+            return generateSql(table, "plsql", "select-union");
+        case "plsql-update-values":
+            return generateSql(table, "plsql", "update");
+        case "markdown-table":
+            return generateMarkdown(table);
+        case "html-table":
+            return generateHtml(table);
+        case "xml-values":
+            return generateXml(table);
+        case "dax-data-table":
+            return generateDax(table);
+    }
+}
+function generateDql(table, mode) {
+    const statements = table.rows.map((row) => {
+        const fields = table.headers.map((header, index) => ({ header, value: row[index] ?? null }));
+        const whereFields = fields.filter(({ header }) => /^where\s+/i.test(header));
+        const updateFields = fields.filter(({ header }) => !/^where\s+/i.test(header));
+        const whereClause = whereFields.length
+            ? whereFields
+                .map(({ header, value }) => `${header.replace(/^where\s+/i, "")} = ${formatDqlValue(value)}`)
+                .join(" AND ")
+            : "/* TODO: add a WHERE condition */";
+        if (mode === "create") {
+            const values = fields
+                .map(({ header, value }) => `${header} = ${formatDqlValue(value)}`)
+                .join("\n  ");
+            return `CREATE ${tableAlias} objects\n  ${values};\nGO`;
+        }
+        const assignments = updateFields.map(({ header, value }) => {
+            const verb = mode === "truncate-append"
+                ? `TRUNCATE ${header}, APPEND`
+                : mode.startsWith("append")
+                    ? "APPEND"
+                    : "";
+            return `${verb ? `${verb} ` : ""}${header} = ${formatDqlValue(value)}`;
+        });
+        const update = `UPDATE ${tableAlias} objects ${assignments.join(" ")} WHERE ${whereClause}\nGO`;
+        if (mode === "append-locked" || mode === "update-locked") {
+            return [
+                `UPDATE ${tableAlias}(all) objects SET r_immutable_flag = 0 WHERE ${whereClause}\nGO`,
+                update,
+                `UPDATE ${tableAlias}(all) objects SET r_immutable_flag = 1 WHERE ${whereClause}\nGO`,
+            ].join("\n\n");
+        }
+        return update;
+    });
+    return statements.join("\n\n");
+}
+function generateSql(table, dialect, mode) {
+    const quoteIdentifier = dialect === "tsql"
+        ? (value) => `[${value.replace(/]/g, "]]")}]`
+        : (value) => `"${value.replace(/"/g, '""')}"`;
+    const tableName = tableAlias;
+    const columnNames = table.headers.map(quoteIdentifier);
+    const rowValues = table.rows.map((row) => row.map(formatSqlValue));
+    if (mode === "create") {
+        const columns = table.headers.map((header) => `    ${quoteIdentifier(header)} ${dialect === "tsql" ? "VARCHAR(MAX) NULL" : "VARCHAR2(4000)"}`);
+        const identity = dialect === "tsql"
+            ? `    [${tableAlias}_ID] INT PRIMARY KEY IDENTITY(1,1) NOT NULL`
+            : `    "${tableAlias}_ID" NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY NOT NULL`;
+        return dialect === "tsql"
+            ? `IF OBJECT_ID(N'${tableName}', N'U') IS NOT NULL DROP TABLE ${tableName};\nCREATE TABLE ${tableName} (\n${identity},\n${columns.join(",\n")}\n);\n\n${generateSql(table, dialect, "insert")}`
+            : `BEGIN\n    EXECUTE IMMEDIATE 'DROP TABLE ${tableName}';\nEXCEPTION\n    WHEN OTHERS THEN\n        IF SQLCODE != -942 THEN RAISE; END IF;\nEND;\n/\nCREATE TABLE ${tableName} (\n${identity},\n${columns.join(",\n")}\n);\n\n${generateSql(table, dialect, "insert")}`;
+    }
+    if (mode === "insert") {
+        return rowValues
+            .map((values) => `INSERT INTO ${tableName} (${columnNames.join(", ")}) VALUES (${values.join(", ")});`)
+            .join("\n");
+    }
+    if (mode === "select-values") {
+        const rows = rowValues.map((values) => `    (${values.join(", ")})`).join(",\n");
+        return dialect === "tsql"
+            ? `SELECT ${tableAlias}.*\nFROM (VALUES\n${rows}\n) AS ${tableAlias} (${columnNames.join(", ")});`
+            : `SELECT ${tableAlias}.*\nFROM (\n${rowValues.map((values) => `    SELECT ${values.map((value, index) => `${value} AS ${columnNames[index]}`).join(", ")} FROM DUAL`).join("\n    UNION ALL\n")}\n) ${tableAlias};`;
+    }
+    if (mode === "select-union") {
+        const selectRows = rowValues.map((values) => `SELECT ${values.map((value, index) => `${value} AS ${columnNames[index]}`).join(", ")}${dialect === "plsql" ? " FROM DUAL" : ""}`);
+        return selectRows.join("\nUNION\n") + ";";
+    }
+    if (mode === "update") {
+        const statements = table.rows.map((row) => {
+            const whereParts = [];
+            const setParts = [];
+            table.headers.forEach((header, index) => {
+                const whereMatch = /^where\s+(.+)$/i.exec(header);
+                if (whereMatch) {
+                    whereParts.push(`${quoteIdentifier(whereMatch[1])} = ${formatSqlValue(row[index] ?? null)}`);
+                }
+                else {
+                    setParts.push(`${quoteIdentifier(header)} = ${formatSqlValue(row[index] ?? null)}`);
+                }
+            });
+            return `UPDATE ${tableName}\nSET ${setParts.join(",\n    ")}\nWHERE ${whereParts.length ? whereParts.join(" AND ") : "/* TODO: add a WHERE condition */"};`;
+        });
+        return statements.join("\n\n");
+    }
+    if (dialect === "tsql") {
+        const values = rowValues.map((row) => `    (${row.join(", ")})`).join(",\n");
+        return `MERGE ${tableName} AS T\nUSING (\n    SELECT * FROM (VALUES\n${values}\n    ) AS ${tableAlias} (${columnNames.join(", ")})\n) AS S\nON /* TODO: set the match key */\nWHEN NOT MATCHED BY TARGET THEN\n    INSERT (${columnNames.join(", ")})\n    VALUES (${table.headers.map((header) => `S.${quoteIdentifier(header)}`).join(", ")})\nWHEN MATCHED THEN\n    UPDATE SET ${table.headers.map((header) => `T.${quoteIdentifier(header)} = S.${quoteIdentifier(header)}`).join(", ")};`;
+    }
+    const source = rowValues
+        .map((values) => `    SELECT ${values.map((value, index) => `${value} AS ${columnNames[index]}`).join(", ")} FROM DUAL`)
+        .join("\n    UNION ALL\n");
+    return `MERGE INTO ${tableName} T\nUSING (\n${source}\n) S\nON (/* TODO: set the match key */)\nWHEN NOT MATCHED THEN\n    INSERT (${columnNames.join(", ")})\n    VALUES (${table.headers.map((header) => `S.${quoteIdentifier(header)}`).join(", ")})\nWHEN MATCHED THEN\n    UPDATE SET ${table.headers.map((header) => `T.${quoteIdentifier(header)} = S.${quoteIdentifier(header)}`).join(", ")};`;
+}
+function generateMarkdown(table) {
+    const escape = (value) => String(value ?? "")
+        .replace(/\|/g, "\\|")
+        .replace(/[\r\n]+/g, " ");
+    return [
+        `| ${table.headers.map(escape).join(" | ")} |`,
+        `| ${table.headers.map(() => "---").join(" | ")} |`,
+        ...table.rows.map((row) => `| ${table.headers.map((_, index) => escape(row[index] ?? null)).join(" | ")} |`),
+    ].join("\n");
+}
+function generateHtml(table) {
+    const escape = (value) => String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    const headers = table.headers.map((header) => `    <th>${escape(header)}</th>`).join("\n");
+    const rows = table.rows.map((row) => `  <tr>\n${table.headers.map((_, index) => `    <td>${escape(row[index] ?? null)}</td>`).join("\n")}\n  </tr>`);
+    return [
+        `<table>`,
+        `  <thead>`,
+        `  <tr>`,
+        headers,
+        `  </tr>`,
+        `  </thead>`,
+        `  <tbody>`,
+        ...rows,
+        `  </tbody>`,
+        `</table>`,
+    ].join("\n");
+}
+function generateXml(table) {
+    const tagName = (header) => {
+        const normalized = header
+            .trim()
+            .replace(/[^\p{L}\p{N}_.-]+/gu, "_")
+            .replace(/^[^\p{L}_]+/u, "_");
+        return normalized || "column";
+    };
+    const escape = (value) => String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    return table.rows
+        .map((row) => `  <row>\n${table.headers.map((header, index) => `    <${tagName(header)}>${escape(row[index] ?? null)}</${tagName(header)}>`).join("\n")}\n  </row>`)
+        .join("\n");
+}
+function generateDax(table) {
+    const types = table.headers.map((_, columnIndex) => inferDaxType(table.rows.map((row) => row[columnIndex] ?? null)));
+    const definitions = table.headers.map((header, index) => `    "${header.replace(/"/g, '""')}", ${types[index]}`);
+    const rows = table.rows.map((row) => `        { ${table.headers.map((_, index) => formatDaxValue(row[index] ?? null, types[index])).join(", ")} }`);
+    return `${tableAlias} =\nDATATABLE (\n${definitions.join(",\n")},\n    {\n${rows.join(",\n")}\n    }\n)`;
+}
+function inferDaxType(values) {
+    const nonBlank = values.filter((value) => value !== null && value !== "");
+    if (nonBlank.length === 0 || nonBlank.some((value) => typeof value === "string"))
+        return "STRING";
+    if (nonBlank.every((value) => typeof value === "boolean"))
+        return "BOOLEAN";
+    if (nonBlank.every((value) => typeof value === "number" && Number.isInteger(value)))
+        return "INTEGER";
+    return "DOUBLE";
+}
+function formatDaxValue(value, type) {
+    if (value === null || value === "")
+        return "BLANK()";
+    if (type === "STRING")
+        return `"${String(value).replace(/"/g, '""')}"`;
+    if (type === "BOOLEAN")
+        return value ? "TRUE" : "FALSE";
+    return String(value).replace(",", ".");
+}
+function formatDqlValue(value) {
+    if (value === null || value === "")
+        return nullToken.toLowerCase();
+    if (typeof value === "number")
+        return Number.isFinite(value) ? String(value) : nullToken.toLowerCase();
+    if (typeof value === "boolean")
+        return value ? "true" : "false";
+    return `'${value.replace(/'/g, "''")}'`;
+}
+function formatSqlValue(value) {
+    if (value === null || value === "")
+        return nullToken;
+    if (typeof value === "number")
+        return Number.isFinite(value) ? String(value) : nullToken;
+    if (typeof value === "boolean")
+        return value ? "1" : "0";
+    return `'${value.replace(/'/g, "''")}'`;
+}
+
+
+/***/ }),
+
+/***/ "./src/taskpane/syntaxHighlighting.ts":
+/*!********************************************!*\
+  !*** ./src/taskpane/syntaxHighlighting.ts ***!
+  \********************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   highlightScript: function() { return /* binding */ highlightScript; }
+/* harmony export */ });
+const colors = {
+    blue: "#0000ff",
+    green: "#008000",
+    red: "#ff0000",
+    fuchsia: "#ff00ff",
+    gray: "#808080",
+    black: "#000000",
+};
+const sqlKeywords = [
+    "END",
+    "XACT_ABORT",
+    "BEGIN",
+    "DELETE",
+    "ROLLBACK",
+    "COMMIT",
+    "CREATE",
+    "TABLE",
+    "TRAN",
+    "TRANSACTION",
+    "OUTPUT",
+    "USING",
+    "BY",
+    "TARGET",
+    "WITH",
+    "AS",
+    "VALUES",
+    "MERGE",
+    "ON",
+    "WHEN",
+    "THEN",
+    "UNION",
+    "UPDATE",
+    "SET",
+    "WHERE",
+    "GO",
+    "APPEND",
+    "INSERT",
+    "INTO",
+    "TRUNCATE",
+    "REMOVE",
+    "SELECT",
+    "FROM",
+    "TYPE",
+    "FOLDER",
+    "CABINET",
+    "ORDER BY",
+    "DESC",
+    "ASC",
+    "GROUP BY",
+    "ALTER",
+    "ADD",
+    "DROP",
+    "GROUP",
+    "PRIMARY",
+    "KEY",
+    "IDENTITY",
+    "IF",
+];
+const sqlObjects = ["OBJECTS", "objects", "SYS", "sys"];
+const sqlFunctions = [
+    "@@SERVERNAME",
+    "DB_NAME",
+    "$action",
+    "object_id",
+    "OBJECT_ID",
+    "UPPER",
+    "LOWER",
+    "SUBSTR",
+    "COUNT",
+    "MIN",
+    "MAX",
+    "AVG",
+    "SUM",
+    "DATEDIFF",
+    "DATEADD",
+    "DATEFLOOR",
+    "DATETOSTRING",
+    "ID",
+    "max",
+    "MFILE_URL",
+];
+const sqlOperators = [
+    "SOURCE",
+    "MATCHED",
+    "+",
+    "-",
+    ">",
+    "<",
+    "&",
+    "|",
+    "*",
+    "**",
+    "!",
+    "=",
+    "AND",
+    "OR",
+    "SOME",
+    "ALL",
+    "ANY",
+    "LIKE",
+    "NOT",
+    "NULL",
+    "NULLDATE",
+    "NULLSTRING",
+    "NULLINT",
+    "IN",
+    "EXISTS",
+];
+const dqlKeywords = [
+    "UNION",
+    "UPDATE",
+    "SET",
+    "WHERE",
+    "GO",
+    "APPEND",
+    "INSERT",
+    "INTO",
+    "TRUNCATE",
+    "REMOVE",
+    "SELECT",
+    "FROM",
+    "TYPE",
+    "FOLDER",
+    "CABINET",
+    "ORDER BY",
+    "DESC",
+    "ASC",
+    "GROUP BY",
+    "ALTER",
+    "ADD",
+    "DROP",
+    "GROUP",
+];
+const dqlObjects = ["OBJECTS", "objects"];
+const dqlFunctions = [
+    "UPPER",
+    "LOWER",
+    "SUBSTR",
+    "COUNT",
+    "MIN",
+    "MAX",
+    "AVG",
+    "SUM",
+    "DATEDIFF",
+    "DATEADD",
+    "DATEFLOOR",
+    "DATETOSTRING",
+    "ID",
+    "MFILE_URL",
+];
+const dqlOperators = [
+    "+",
+    "-",
+    ">",
+    "<",
+    "&",
+    "|",
+    "*",
+    "**",
+    "!",
+    "=",
+    "AND",
+    "OR",
+    "SOME",
+    "ALL",
+    "ANY",
+    "LIKE",
+    "NOT",
+    "NULL",
+    "NULLDATE",
+    "NULLSTRING",
+    "NULLINT",
+    "IN",
+    "EXISTS",
+];
+const daxKeywords = [
+    "DEFINE",
+    "EVALUATE",
+    "MEASURE",
+    "VAR",
+    "RETURN",
+    "ORDER BY",
+    "START AT",
+    "ASC",
+    "DESC",
+    "TABLE",
+    "COLUMN",
+    "MPARAMETER",
+    "FUNCTION",
+];
+const daxTypes = ["INTEGER", "DOUBLE", "CURRENCY", "DATETIME", "BOOLEAN", "STRING"];
+const daxFunctions = [
+    "DATATABLE",
+    "ROW",
+    "SELECTCOLUMNS",
+    "ADDCOLUMNS",
+    "SUMMARIZE",
+    "SUMMARIZECOLUMNS",
+    "CALCULATE",
+    "CALCULATETABLE",
+    "FILTER",
+    "ALL",
+    "ALLEXCEPT",
+    "ALLSELECTED",
+    "REMOVEFILTERS",
+    "KEEPFILTERS",
+    "VALUES",
+    "DISTINCT",
+    "RELATED",
+    "RELATEDTABLE",
+    "USERELATIONSHIP",
+    "CROSSFILTER",
+    "COUNT",
+    "COUNTA",
+    "COUNTAX",
+    "COUNTBLANK",
+    "COUNTROWS",
+    "DISTINCTCOUNT",
+    "SUM",
+    "SUMX",
+    "AVERAGE",
+    "AVERAGEX",
+    "MIN",
+    "MAX",
+    "MINX",
+    "MAXX",
+    "DIVIDE",
+    "IF",
+    "IFERROR",
+    "SWITCH",
+    "AND",
+    "OR",
+    "NOT",
+    "COALESCE",
+    "ISBLANK",
+    "ISERROR",
+    "ISNUMBER",
+    "ISTEXT",
+    "CONTAINS",
+    "CONTAINSROW",
+    "TREATAS",
+    "LOOKUPVALUE",
+    "PATH",
+    "PATHITEM",
+    "DATE",
+    "DATEDIFF",
+    "DATEVALUE",
+    "YEAR",
+    "MONTH",
+    "DAY",
+    "TODAY",
+    "NOW",
+    "FORMAT",
+    "VALUE",
+    "CONVERT",
+    "BLANK",
+];
+const daxBooleans = ["TRUE", "FALSE"];
+const daxOperators = [
+    "&&",
+    "||",
+    "=",
+    "<>",
+    ">=",
+    "<=",
+    ">",
+    "<",
+    "+",
+    "-",
+    "*",
+    "/",
+    "^",
+    "&",
+    "%",
+    "IN",
+    "NOT",
+];
+function highlightScript(text, option) {
+    if (!text)
+        return [];
+    const tokens = [{ text }];
+    const isDax = option === "dax-data-table";
+    const isDql = option?.startsWith("dql-") ?? false;
+    if (isDax) {
+        applyPattern(tokens, /"(?:[^"]|"")*"/g, colors.red);
+        applyPattern(tokens, /\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g, colors.green);
+        applyTokenList(tokens, daxKeywords, colors.blue);
+        applyTokenList(tokens, daxTypes, colors.black);
+        applyTokenList(tokens, daxFunctions, colors.fuchsia);
+        applyTokenList(tokens, daxBooleans, colors.green);
+        applyTokenList(tokens, daxOperators, colors.gray);
+    }
+    else {
+        if (!isDql) {
+            applyPattern(tokens, /--[^\r\n]*|\/\*[\s\S]*?\*\/|\/\/[^\r\n]*/g, colors.green);
+        }
+        applyPattern(tokens, /'(?:''|[^'])*'/g, colors.red);
+        applyTokenList(tokens, isDql ? dqlKeywords : sqlKeywords, colors.blue);
+        applyTokenList(tokens, isDql ? dqlObjects : sqlObjects, colors.green);
+        applyTokenList(tokens, isDql ? dqlFunctions : sqlFunctions, colors.fuchsia);
+        applyTokenList(tokens, isDql ? dqlOperators : sqlOperators, colors.gray);
+    }
+    return tokens.filter((token) => token.text.length > 0);
+}
+function applyTokenList(tokens, values, color) {
+    const alternatives = values
+        .map((value) => ({ value, escaped: escapeRegExp(value) }))
+        .sort((left, right) => right.value.length - left.value.length)
+        .map(({ value, escaped }) => (/^[\p{L}\p{N}_]/u.test(value) ? `\\b${escaped}\\b` : escaped));
+    applyPattern(tokens, new RegExp(alternatives.join("|"), "gi"), color);
+}
+function applyPattern(tokens, pattern, color) {
+    const result = [];
+    for (const token of tokens) {
+        if (token.color) {
+            result.push(token);
+            continue;
+        }
+        let lastIndex = 0;
+        pattern.lastIndex = 0;
+        for (const match of token.text.matchAll(pattern)) {
+            const index = match.index;
+            if (index === undefined)
+                continue;
+            if (index > lastIndex)
+                result.push({ text: token.text.slice(lastIndex, index) });
+            result.push({ text: match[0], color });
+            lastIndex = index + match[0].length;
+        }
+        if (lastIndex < token.text.length)
+            result.push({ text: token.text.slice(lastIndex) });
+    }
+    tokens.splice(0, tokens.length, ...result);
+}
+function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+
+/***/ }),
+
 /***/ "./src/taskpane/taskpane.ts":
 /*!**********************************!*\
   !*** ./src/taskpane/taskpane.ts ***!
@@ -32927,6 +33621,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   clearTableInteriorColor: function() { return /* binding */ clearTableInteriorColor; },
 /* harmony export */   formatAllDateColumns: function() { return /* binding */ formatAllDateColumns; },
 /* harmony export */   formatSelectedTableColumn: function() { return /* binding */ formatSelectedTableColumn; },
+/* harmony export */   generateSelectedTableScript: function() { return /* binding */ generateSelectedTableScript; },
 /* harmony export */   getShowFormulas: function() { return /* binding */ getShowFormulas; },
 /* harmony export */   listWorksheets: function() { return /* binding */ listWorksheets; },
 /* harmony export */   removeDuplicateTableRows: function() { return /* binding */ removeDuplicateTableRows; },
@@ -32937,7 +33632,63 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   sortWorksheetsDescending: function() { return /* binding */ sortWorksheetsDescending; },
 /* harmony export */   toggleShowFormulas: function() { return /* binding */ toggleShowFormulas; }
 /* harmony export */ });
+/* harmony import */ var _scriptGenerators__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./scriptGenerators */ "./src/taskpane/scriptGenerators.ts");
+
 const cleanedCellColor = "#87CEEB";
+async function generateSelectedTableScript(option) {
+    return Excel.run(async (context) => {
+        const activeCell = context.workbook.getActiveCell();
+        activeCell.load("rowIndex,columnIndex");
+        const tables = activeCell.getTables();
+        tables.load("items/name");
+        await context.sync();
+        const candidates = tables.items.map((table) => {
+            const range = table.getRange();
+            range.load("rowIndex,columnIndex,rowCount,columnCount");
+            table.rows.load("count");
+            return { table, range };
+        });
+        await context.sync();
+        const selected = candidates.find(({ range }) => activeCell.rowIndex >= range.rowIndex &&
+            activeCell.rowIndex < range.rowIndex + range.rowCount &&
+            activeCell.columnIndex >= range.columnIndex &&
+            activeCell.columnIndex < range.columnIndex + range.columnCount);
+        if (!selected) {
+            throw new Error("Select a cell inside an Excel table before generating a script.");
+        }
+        if (selected.table.rows.count === 0) {
+            throw new Error("The selected table has no data rows.");
+        }
+        const headerRange = selected.table.getHeaderRowRange();
+        const bodyRange = selected.table.getDataBodyRange();
+        headerRange.load("values");
+        bodyRange.load("values");
+        await context.sync();
+        const headers = headerRange.values[0].map((value) => String(value ?? ""));
+        const sourceIndexes = headers
+            .map((header, index) => ({ header, index }))
+            .filter(({ header }) => !isGeneratedScriptColumn(header));
+        const tableData = {
+            headers: sourceIndexes.map(({ header }) => header),
+            rows: bodyRange.values.map((row) => sourceIndexes.map(({ index }) => toScriptCellValue(row[index]))),
+        };
+        return (0,_scriptGenerators__WEBPACK_IMPORTED_MODULE_0__.generateScript)(option, tableData);
+    });
+}
+function isGeneratedScriptColumn(header) {
+    return (/^SCRIPT$/i.test(header.trim()) ||
+        /^DAX DATATABLE SCRIPT$/i.test(header.trim()) ||
+        /^SELECT .* FROM \(VALUES$/i.test(header.trim()));
+}
+function toScriptCellValue(value) {
+    if (value === null || value === undefined || value === "")
+        return null;
+    if (typeof value === "string" || typeof value === "boolean")
+        return value;
+    if (typeof value === "number" && Number.isFinite(value))
+        return value;
+    return String(value);
+}
 async function listWorksheets() {
     return Excel.run(async (context) => {
         const worksheets = context.workbook.worksheets;
@@ -55394,6 +56145,1663 @@ const useIsInTableHeader = ()=>react__WEBPACK_IMPORTED_MODULE_0__.useContext(tab
 
 /***/ }),
 
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/Tab/Tab.js":
+/*!*********************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/Tab/Tab.js ***!
+  \*********************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Tab: function() { return /* binding */ Tab; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _useTab_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useTab.js */ "./node_modules/@fluentui/react-tabs/lib/components/Tab/useTab.js");
+/* harmony import */ var _renderTab_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./renderTab.js */ "./node_modules/@fluentui/react-tabs/lib/components/Tab/renderTab.js");
+/* harmony import */ var _useTabStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useTabStyles.styles.js */ "./node_modules/@fluentui/react-tabs/lib/components/Tab/useTabStyles.styles.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/CustomStyleHooksContext/CustomStyleHooksContext.js");
+'use client';
+
+
+
+
+
+/**
+ * A tab provides a selectable item in a tab list.
+ */ const Tab = /*#__PURE__*/ react__WEBPACK_IMPORTED_MODULE_0__.forwardRef((props, ref)=>{
+    const state = (0,_useTab_js__WEBPACK_IMPORTED_MODULE_1__.useTab_unstable)(props, ref);
+    (0,_useTabStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__.useTabStyles_unstable)(state);
+    (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_4__.useCustomStyleHook)('useTabStyles_unstable')(state);
+    return (0,_renderTab_js__WEBPACK_IMPORTED_MODULE_2__.renderTab_unstable)(state);
+});
+Tab.displayName = 'Tab';
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/Tab/renderTab.js":
+/*!***************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/Tab/renderTab.js ***!
+  \***************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   renderTab_unstable: function() { return /* binding */ renderTab_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-jsx-runtime/jsx-runtime */ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx-runtime.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/assertSlots.js");
+
+  
+/**
+ * Render the final JSX of Tab
+ */ const renderTab_unstable = (state)=>{
+    (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_1__.assertSlots)(state);
+    return /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)(state.root, {
+        children: [
+            state.icon && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.icon, {}),
+            !state.iconOnly && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.content, {}),
+            state.contentReservedSpace && /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.contentReservedSpace, {})
+        ]
+    });
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/Tab/useTab.js":
+/*!************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/Tab/useTab.js ***!
+  \************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTabA11yBehavior_unstable: function() { return /* binding */ useTabA11yBehavior_unstable; },
+/* harmony export */   useTabBase_unstable: function() { return /* binding */ useTabBase_unstable; },
+/* harmony export */   useTab_unstable: function() { return /* binding */ useTab_unstable; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-tabster */ "./node_modules/@fluentui/react-tabster/lib/hooks/useTabsterAttributes.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/slot.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useEventCallback.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/utils/mergeCallbacks.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/utils/omit.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useMergedRefs.js");
+/* harmony import */ var _TabList_index_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../TabList/index.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/TabListContext.js");
+'use client';
+
+
+
+
+/**
+ * Create the state required to render Tab.
+ *
+ * The returned state can be modified with hooks such as useTabStyles_unstable,
+ * before being passed to renderTab_unstable.
+ *
+ * @param props - props from this instance of Tab
+ * @param ref - reference to root HTMLElement of Tab
+ */ const useTab_unstable = (props, ref)=>{
+    const { content } = props;
+    const state = useTabBase_unstable(props, ref);
+    const focusAttributes = useTabA11yBehavior_unstable(state);
+    const appearance = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.appearance);
+    const reserveSelectedTabSpace = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.reserveSelectedTabSpace);
+    const size = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.size ?? 'medium');
+    const contentReservedSpace = content && typeof content === 'object' ? (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_5__.omit)(content, [
+        'ref'
+    ]) : content;
+    return {
+        ...state,
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
+        components: {
+            ...state.components,
+            contentReservedSpace: 'span'
+        },
+        root: {
+            ...focusAttributes,
+            ...state.root
+        },
+        contentReservedSpace: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.optional(contentReservedSpace, {
+            renderByDefault: !state.selected && !state.iconOnly && reserveSelectedTabSpace,
+            defaultProps: {
+                children: props.children
+            },
+            elementType: 'span'
+        }),
+        appearance,
+        size
+    };
+};
+/**
+ * Create the based state required to render Tab without design specifics and focus attributes.
+ *
+ * @param props - props from this instance of Tab
+ * @param ref - reference to root HTMLElement of Tab
+ */ const useTabBase_unstable = (props, ref)=>{
+    const { content, disabled: tabDisabled = false, icon, onClick, onFocus, value, ...rest } = props;
+    const selectTabOnFocus = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.selectTabOnFocus);
+    const listDisabled = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.disabled);
+    const selected = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.selectedValue === value);
+    const onRegister = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.onRegister);
+    const onUnregister = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.onUnregister);
+    const onSelect = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>ctx.onSelect);
+    const vertical = (0,_TabList_index_js__WEBPACK_IMPORTED_MODULE_7__.useTabListContext_unstable)((ctx)=>!!ctx.vertical);
+    const disabled = listDisabled || tabDisabled;
+    const innerRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+    const onSelectCallback = (event)=>onSelect(event, {
+            value
+        });
+    const onTabClick = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__.useEventCallback)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.mergeCallbacks)(onClick, onSelectCallback));
+    const onTabFocus = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__.useEventCallback)((0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.mergeCallbacks)(onFocus, onSelectCallback));
+    react__WEBPACK_IMPORTED_MODULE_0__.useEffect(()=>{
+        onRegister({
+            value,
+            ref: innerRef
+        });
+        return ()=>{
+            onUnregister({
+                value,
+                ref: innerRef
+            });
+        };
+    }, [
+        onRegister,
+        onUnregister,
+        innerRef,
+        value
+    ]);
+    const iconSlot = _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.optional(icon, {
+        elementType: 'span'
+    });
+    const contentSlot = _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.always(content, {
+        defaultProps: {
+            children: props.children
+        },
+        elementType: 'span'
+    });
+    const iconOnly = Boolean(iconSlot?.children && !contentSlot.children);
+    return {
+        components: {
+            root: 'button',
+            icon: 'span',
+            content: 'span',
+            contentReservedSpace: 'span'
+        },
+        root: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.always({
+            ref: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_6__.useMergedRefs)(ref, innerRef),
+            role: 'tab',
+            type: 'button',
+            // aria-selected undefined indicates it is not selectable
+            // according to https://www.w3.org/TR/wai-aria-1.1/#aria-selected
+            'aria-selected': disabled ? undefined : `${selected}`,
+            value,
+            ...rest,
+            disabled,
+            onClick: onTabClick,
+            onFocus: selectTabOnFocus ? onTabFocus : onFocus
+        }, {
+            elementType: 'button'
+        }),
+        icon: iconSlot,
+        iconOnly,
+        content: contentSlot,
+        disabled,
+        selected,
+        value,
+        vertical
+    };
+};
+/**
+ * Hook to return a11y attributes to a Tab based on selected state.
+ * Should be applied on the button with role="tab".
+ *
+ * @param selected - whether the Tab is selected
+ * @returns Tabster DOM attributes
+ */ const useTabA11yBehavior_unstable = ({ selected })=>{
+    return (0,_fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_1__.useTabsterAttributes)({
+        focusable: {
+            isDefault: selected
+        }
+    });
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/Tab/useTabAnimatedIndicator.styles.js":
+/*!************************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/Tab/useTabAnimatedIndicator.styles.js ***!
+  \************************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTabAnimatedIndicatorStyles_unstable: function() { return /* binding */ useTabAnimatedIndicatorStyles_unstable; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/core/src/mergeClasses.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/react/src/__styles.js");
+/* harmony import */ var _TabList_TabListContext_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../TabList/TabListContext.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/TabListContext.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useAnimationFrame.js");
+'use client';
+
+
+
+
+
+
+// eslint-disable-next-line @typescript-eslint/naming-convention
+const tabIndicatorCssVars_unstable = {
+  offsetVar: '--fui-Tab__indicator--offset',
+  scaleVar: '--fui-Tab__indicator--scale'
+};
+const useActiveIndicatorStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_2__.__styles)({
+  base: {
+    B68tc82: 0,
+    Bmxbyg5: 0,
+    Bpg54ce: "f1gl81tg"
+  },
+  animated: {
+    Ba2ppi3: "fhwpy7i",
+    F2fol1: "f6zz20j",
+    B1dyfl9: "f1ai4sc1",
+    Bu93a1u: "f1rnm8gg",
+    Bdasjez: "f1x3cmqg"
+  },
+  horizontal: {
+    sjv3b2: ["fug4aj8", "f1i5xzg7"],
+    b1kco5: "f1q7ujh"
+  },
+  vertical: {
+    sjv3b2: "f1hqboyk",
+    b1kco5: "f1dxupa6"
+  }
+}, {
+  d: [[".f1gl81tg{overflow:visible;}", {
+    p: -1
+  }], ".fhwpy7i::after{transition-property:transform;}", ".f6zz20j::after{transition-duration:var(--durationSlow);}", ".f1ai4sc1::after{transition-timing-function:var(--curveDecelerateMax);}", ".fug4aj8::after{transform-origin:left;}", ".f1i5xzg7::after{transform-origin:right;}", ".f1q7ujh::after{transform:translateX(var(--fui-Tab__indicator--offset)) scaleX(var(--fui-Tab__indicator--scale));}", ".f1hqboyk::after{transform-origin:top;}", ".f1dxupa6::after{transform:translateY(var(--fui-Tab__indicator--offset)) scaleY(var(--fui-Tab__indicator--scale));}"],
+  m: [["@media (prefers-reduced-motion: reduce){.f1rnm8gg::after{transition-property:none;}}", {
+    m: "(prefers-reduced-motion: reduce)"
+  }], ["@media (prefers-reduced-motion: reduce){.f1x3cmqg::after{transition-duration:0.01ms;}}", {
+    m: "(prefers-reduced-motion: reduce)"
+  }]]
+});
+const calculateTabRect = element => {
+  if (element) {
+    const parentRect = element.parentElement?.getBoundingClientRect() || {
+      x: 0,
+      y: 0,
+      width: 0,
+      height: 0
+    };
+    const tabRect = element.getBoundingClientRect();
+    return {
+      x: tabRect.x - parentRect.x,
+      y: tabRect.y - parentRect.y,
+      width: tabRect.width,
+      height: tabRect.height
+    };
+  }
+  return undefined;
+};
+const getRegisteredTabRect = (registeredTabs, value) => {
+  const element = isValueDefined(value) ? registeredTabs[JSON.stringify(value)]?.ref.current : undefined;
+  return element ? calculateTabRect(element) : undefined;
+};
+// eslint-disable-next-line eqeqeq
+const isValueDefined = value => value != null;
+/**
+ * Adds additional styling to the active tab selection indicator to create a sliding animation.
+ */
+const useTabAnimatedIndicatorStyles_unstable = state => {
+  const {
+    disabled,
+    selected,
+    vertical
+  } = state;
+  const activeIndicatorStyles = useActiveIndicatorStyles();
+  const [lastAnimatedFrom, setLastAnimatedFrom] = react__WEBPACK_IMPORTED_MODULE_0__.useState();
+  const [animationValues, setAnimationValues] = react__WEBPACK_IMPORTED_MODULE_0__.useState({
+    offset: 0,
+    scale: 1
+  });
+  const getRegisteredTabs = (0,_TabList_TabListContext_js__WEBPACK_IMPORTED_MODULE_3__.useTabListContext_unstable)(ctx => ctx.getRegisteredTabs);
+  const [requestAnimationFrame] = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.useAnimationFrame)();
+  if (selected) {
+    const {
+      previousSelectedValue,
+      selectedValue,
+      registeredTabs
+    } = getRegisteredTabs();
+    if (isValueDefined(previousSelectedValue) && lastAnimatedFrom !== previousSelectedValue) {
+      const previousSelectedTabRect = getRegisteredTabRect(registeredTabs, previousSelectedValue);
+      const selectedTabRect = getRegisteredTabRect(registeredTabs, selectedValue);
+      if (selectedTabRect && previousSelectedTabRect) {
+        const offset = vertical ? previousSelectedTabRect.y - selectedTabRect.y : previousSelectedTabRect.x - selectedTabRect.x;
+        const scale = vertical ? previousSelectedTabRect.height / selectedTabRect.height : previousSelectedTabRect.width / selectedTabRect.width;
+        setAnimationValues({
+          offset,
+          scale
+        });
+        setLastAnimatedFrom(previousSelectedValue);
+        // Reset the animation values after the animation is complete
+        requestAnimationFrame(() => setAnimationValues({
+          offset: 0,
+          scale: 1
+        }));
+      }
+    }
+  } else if (isValueDefined(lastAnimatedFrom)) {
+    // need to clear the last animated from so that if this tab is selected again
+    // from the same previous tab as last time, that animation still happens.
+    setLastAnimatedFrom(undefined);
+  }
+  // do not apply any animation if the tab is disabled
+  if (disabled) {
+    return state;
+  }
+  // the animation should only happen as the selection indicator returns to its
+  // original position and not when set at the previous tabs position.
+  const animating = animationValues.offset === 0 && animationValues.scale === 1;
+  // eslint-disable-next-line react-hooks/immutability
+  state.root.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.mergeClasses)(state.root.className, selected && activeIndicatorStyles.base, selected && animating && activeIndicatorStyles.animated, selected && (vertical ? activeIndicatorStyles.vertical : activeIndicatorStyles.horizontal));
+  const rootCssVars = {
+    [tabIndicatorCssVars_unstable.offsetVar]: `${animationValues.offset}px`,
+    [tabIndicatorCssVars_unstable.scaleVar]: `${animationValues.scale}`
+  };
+  // eslint-disable-next-line react-hooks/immutability
+  state.root.style = {
+    ...rootCssVars,
+    ...state.root.style
+  };
+  return state;
+};
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/Tab/useTabStyles.styles.js":
+/*!*************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/Tab/useTabStyles.styles.js ***!
+  \*************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   tabClassNames: function() { return /* binding */ tabClassNames; },
+/* harmony export */   tabReservedSpaceClassNames: function() { return /* binding */ tabReservedSpaceClassNames; },
+/* harmony export */   useTabButtonStyles_unstable: function() { return /* binding */ useTabButtonStyles_unstable; },
+/* harmony export */   useTabContentStyles_unstable: function() { return /* binding */ useTabContentStyles_unstable; },
+/* harmony export */   useTabIndicatorStyles_unstable: function() { return /* binding */ useTabIndicatorStyles_unstable; },
+/* harmony export */   useTabStyles_unstable: function() { return /* binding */ useTabStyles_unstable; }
+/* harmony export */ });
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/core/src/mergeClasses.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/react/src/__styles.js");
+/* harmony import */ var _useTabAnimatedIndicator_styles_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useTabAnimatedIndicator.styles.js */ "./node_modules/@fluentui/react-tabs/lib/components/Tab/useTabAnimatedIndicator.styles.js");
+'use client';
+
+
+
+
+
+const tabClassNames = {
+  root: 'fui-Tab',
+  icon: 'fui-Tab__icon',
+  content: 'fui-Tab__content'
+};
+const tabReservedSpaceClassNames = {
+  content: 'fui-Tab__content--reserved-space'
+};
+// These should match the constants defined in @fluentui/react-icons
+// This package avoids taking a dependency on the icons package for only the constants.
+const iconClassNames = {
+  filled: 'fui-Icon-filled',
+  regular: 'fui-Icon-regular'
+};
+/**
+ * Styles for the root slot
+ */
+const useRootStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  root: {
+    Bt984gj: "f122n59",
+    mc9l5x: "f13qh94s",
+    Bnnss6s: "fi64zpg",
+    Bxotwcr: "f1u07yai",
+    Budl1dq: "frn2hmy",
+    wkccdc: "f1olsevy",
+    oeaueh: "f1s6fcnf",
+    qhf8xq: "f10pi13n"
+  },
+  button: {
+    Bt984gj: "f122n59",
+    Bgfg5da: 0,
+    B9xav0g: 0,
+    oivjwe: 0,
+    Bn0qgzm: 0,
+    B4g9neb: 0,
+    zhjwy3: 0,
+    wvpqe5: 0,
+    ibv6hh: 0,
+    u1mtju: 0,
+    h3c5rm: 0,
+    vrafjx: 0,
+    Bekrc4i: 0,
+    i8vvqc: 0,
+    g2u3we: 0,
+    icvyot: 0,
+    B4j52fo: 0,
+    irswps: "f3bhgqh",
+    Beyfa6y: 0,
+    Bbmb7ep: 0,
+    Btl43ni: 0,
+    B7oj6ja: 0,
+    Dimara: "ft85np5",
+    Bceei9c: "f1k6fduh",
+    mc9l5x: "f13qh94s",
+    Bnnss6s: "fi64zpg",
+    Bxotwcr: "f1u07yai",
+    Budl1dq: "frn2hmy",
+    wkccdc: "f1olsevy",
+    Bahqtrf: "fk6fouc",
+    Bg96gwp: "f1i3iumi",
+    oeaueh: "f1s6fcnf",
+    qhf8xq: "f10pi13n",
+    B68tc82: 0,
+    Bmxbyg5: 0,
+    Bpg54ce: "f1a3p1vp",
+    B9bfxx9: "f1cxpek8"
+  },
+  horizontal: {
+    Brf1p80: "f4d9j23"
+  },
+  vertical: {
+    Brf1p80: "f1s9ku6b"
+  },
+  smallHorizontal: {
+    i8kkvl: "f14mj54c",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "f1wmopi4"
+  },
+  smallVertical: {
+    i8kkvl: "f14mj54c",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "f12or63q"
+  },
+  mediumHorizontal: {
+    i8kkvl: "f1rjii52",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "f1w08f2p"
+  },
+  mediumVertical: {
+    i8kkvl: "f1rjii52",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "fymxs25"
+  },
+  largeHorizontal: {
+    i8kkvl: "f1rjii52",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "f1ssfvub"
+  },
+  largeVertical: {
+    i8kkvl: "f1rjii52",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "fwkd1rq"
+  },
+  transparent: {
+    De3pzq: "f1c21dwh",
+    B95qlz1: "f9rvdkv",
+    B7xitij: "f1051ucx",
+    Bptxc3x: "fmmjozx",
+    Bwqhzpy: "fqhzt5g",
+    iyk698: "f7l5cgy",
+    cl4aha: "fpkze5g",
+    B0q3jbp: "f1iywnoi",
+    Be9ayug: "f9n45c4"
+  },
+  subtle: {
+    De3pzq: "fhovq9v",
+    B95qlz1: "f1bifk9c",
+    B7xitij: "fo6hitd",
+    Bptxc3x: "fmmjozx",
+    Bwqhzpy: "fqhzt5g",
+    iyk698: "f7l5cgy",
+    cl4aha: "fpkze5g",
+    B0q3jbp: "f1iywnoi",
+    Be9ayug: "f9n45c4"
+  },
+  disabledCursor: {
+    Bceei9c: "fdrzuqr"
+  },
+  disabled: {
+    De3pzq: "f1c21dwh",
+    Bptxc3x: "fato7r6",
+    cl4aha: "fao1bnu"
+  },
+  selected: {
+    Bptxc3x: "f1cadz5z",
+    Bwqhzpy: "fwhdxxj",
+    iyk698: "fintccb",
+    cl4aha: "ffplhdr",
+    B0q3jbp: "fjo17wb",
+    Be9ayug: "f148789c"
+  }
+}, {
+  d: [".f122n59{align-items:center;}", ".f13qh94s{display:grid;}", ".fi64zpg{flex-shrink:0;}", ".f1u07yai{grid-auto-flow:column;}", ".frn2hmy{grid-template-columns:auto;}", ".f1olsevy{grid-template-rows:auto;}", ".f1s6fcnf{outline-style:none;}", ".f10pi13n{position:relative;}", [".f3bhgqh{border:none;}", {
+    p: -2
+  }], [".ft85np5{border-radius:var(--borderRadiusMedium);}", {
+    p: -1
+  }], ".f1k6fduh{cursor:pointer;}", ".fk6fouc{font-family:var(--fontFamilyBase);}", ".f1i3iumi{line-height:var(--lineHeightBase300);}", [".f1a3p1vp{overflow:hidden;}", {
+    p: -1
+  }], ".f1cxpek8{text-transform:none;}", ".f4d9j23{justify-content:center;}", ".f1s9ku6b{justify-content:start;}", ".f14mj54c{column-gap:var(--spacingHorizontalXXS);}", [".f1wmopi4{padding:var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);}", {
+    p: -1
+  }], [".f12or63q{padding:var(--spacingVerticalXXS) var(--spacingHorizontalSNudge);}", {
+    p: -1
+  }], ".f1rjii52{column-gap:var(--spacingHorizontalSNudge);}", [".f1w08f2p{padding:var(--spacingVerticalM) var(--spacingHorizontalMNudge);}", {
+    p: -1
+  }], [".fymxs25{padding:var(--spacingVerticalSNudge) var(--spacingHorizontalMNudge);}", {
+    p: -1
+  }], [".f1ssfvub{padding:var(--spacingVerticalL) var(--spacingHorizontalMNudge);}", {
+    p: -1
+  }], [".fwkd1rq{padding:var(--spacingVerticalS) var(--spacingHorizontalMNudge);}", {
+    p: -1
+  }], ".f1c21dwh{background-color:var(--colorTransparentBackground);}", ".f9rvdkv:enabled:hover{background-color:var(--colorTransparentBackgroundHover);}", ".f1051ucx:enabled:active{background-color:var(--colorTransparentBackgroundPressed);}", ".fmmjozx .fui-Tab__icon{color:var(--colorNeutralForeground2);}", ".fqhzt5g:enabled:hover .fui-Tab__icon{color:var(--colorNeutralForeground2Hover);}", ".f7l5cgy:enabled:active .fui-Tab__icon{color:var(--colorNeutralForeground2Pressed);}", ".fpkze5g .fui-Tab__content{color:var(--colorNeutralForeground2);}", ".f1iywnoi:enabled:hover .fui-Tab__content{color:var(--colorNeutralForeground2Hover);}", ".f9n45c4:enabled:active .fui-Tab__content{color:var(--colorNeutralForeground2Pressed);}", ".fhovq9v{background-color:var(--colorSubtleBackground);}", ".f1bifk9c:enabled:hover{background-color:var(--colorSubtleBackgroundHover);}", ".fo6hitd:enabled:active{background-color:var(--colorSubtleBackgroundPressed);}", ".fdrzuqr{cursor:not-allowed;}", ".fato7r6 .fui-Tab__icon{color:var(--colorNeutralForegroundDisabled);}", ".fao1bnu .fui-Tab__content{color:var(--colorNeutralForegroundDisabled);}", ".f1cadz5z .fui-Tab__icon{color:var(--colorCompoundBrandForeground1);}", ".fwhdxxj:enabled:hover .fui-Tab__icon{color:var(--colorCompoundBrandForeground1Hover);}", ".fintccb:enabled:active .fui-Tab__icon{color:var(--colorCompoundBrandForeground1Pressed);}", ".ffplhdr .fui-Tab__content{color:var(--colorNeutralForeground1);}", ".fjo17wb:enabled:hover .fui-Tab__content{color:var(--colorNeutralForeground1Hover);}", ".f148789c:enabled:active .fui-Tab__content{color:var(--colorNeutralForeground1Pressed);}"]
+});
+const useCircularAppearanceStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  base: {
+    Beyfa6y: 0,
+    Bbmb7ep: 0,
+    Btl43ni: 0,
+    B7oj6ja: 0,
+    Dimara: "f44lkw9",
+    Bgfg5da: 0,
+    B9xav0g: 0,
+    oivjwe: 0,
+    Bn0qgzm: 0,
+    B4g9neb: 0,
+    zhjwy3: 0,
+    wvpqe5: 0,
+    ibv6hh: 0,
+    u1mtju: 0,
+    h3c5rm: 0,
+    vrafjx: 0,
+    Bekrc4i: 0,
+    i8vvqc: 0,
+    g2u3we: 0,
+    icvyot: 0,
+    B4j52fo: 0,
+    irswps: "fp7rvkm",
+    Bptxc3x: "ftorr8m",
+    cl4aha: "f16lqpmv"
+  },
+  small: {
+    Dbcxam: 0,
+    rjzwhg: 0,
+    Bblux5w: "fzklhed"
+  },
+  medium: {
+    Dbcxam: 0,
+    rjzwhg: 0,
+    Bblux5w: "f1j721cc"
+  },
+  large: {
+    Dbcxam: 0,
+    rjzwhg: 0,
+    Bblux5w: "frx9knr"
+  },
+  subtle: {
+    De3pzq: "fhovq9v",
+    sj55zd: "fkfq4zb",
+    B95qlz1: "f1bifk9c",
+    Eo63ln: 0,
+    r9osk6: 0,
+    Itrz8y: 0,
+    zeg6vx: 0,
+    l65xgk: 0,
+    Bw4olcx: 0,
+    Folb0i: 0,
+    I2h8y4: 0,
+    Bgxgoyi: 0,
+    Bvlkotb: 0,
+    Fwyncl: 0,
+    Byh5edv: 0,
+    Becqvjq: 0,
+    uumbiq: 0,
+    B73q3dg: 0,
+    Bblwbaf: 0,
+    B0ezav: "ft57sj0",
+    r4wkhp: "f1fcoy83",
+    B7xitij: "fo6hitd",
+    d3wsvi: 0,
+    Hdqn7s: 0,
+    zu5y1p: 0,
+    owqphb: 0,
+    g9c53k: 0,
+    Btmu08z: 0,
+    Bthxvy6: 0,
+    gluvuq: 0,
+    tb88gp: 0,
+    wns6jk: 0,
+    kdfdk4: 0,
+    Bbw008l: 0,
+    Bayi1ib: 0,
+    B1kkfu3: 0,
+    J1oqyp: 0,
+    kem6az: 0,
+    goa3yj: "fhn220o",
+    p743kt: "f15qf7sh",
+    wmvzou: 0,
+    sc4o1m: 0,
+    wymq9i: 0,
+    u9orzk: 0,
+    puiv5t: 0,
+    Bosien3: 0,
+    b2z72d: 0,
+    Beulxaw: 0,
+    B57pkaw: 0,
+    Jcjdmf: 0,
+    B8qgbzl: 0,
+    Bbmb0sr: 0,
+    B14q8qp: 0,
+    Bcq6wej: 0,
+    Byz1pjr: 0,
+    kr9cjb: 0,
+    Ff9ifp: "f1mljprk"
+  },
+  subtleSelected: {
+    De3pzq: "f16xkysk",
+    Bgfg5da: 0,
+    B9xav0g: 0,
+    oivjwe: 0,
+    Bn0qgzm: 0,
+    B4g9neb: 0,
+    zhjwy3: 0,
+    wvpqe5: 0,
+    ibv6hh: 0,
+    u1mtju: 0,
+    h3c5rm: 0,
+    vrafjx: 0,
+    Bekrc4i: 0,
+    i8vvqc: 0,
+    g2u3we: 0,
+    icvyot: 0,
+    B4j52fo: 0,
+    irswps: "f1c2pc3t",
+    sj55zd: "faj9fo0",
+    B95qlz1: "fsm7zmf",
+    Eo63ln: 0,
+    r9osk6: 0,
+    Itrz8y: 0,
+    zeg6vx: 0,
+    l65xgk: 0,
+    Bw4olcx: 0,
+    Folb0i: 0,
+    I2h8y4: 0,
+    Bgxgoyi: 0,
+    Bvlkotb: 0,
+    Fwyncl: 0,
+    Byh5edv: 0,
+    Becqvjq: 0,
+    uumbiq: 0,
+    B73q3dg: 0,
+    Bblwbaf: 0,
+    B0ezav: "f1wo0sfq",
+    r4wkhp: "f1afuynh",
+    B7xitij: "f94ddyl",
+    d3wsvi: 0,
+    Hdqn7s: 0,
+    zu5y1p: 0,
+    owqphb: 0,
+    g9c53k: 0,
+    Btmu08z: 0,
+    Bthxvy6: 0,
+    gluvuq: 0,
+    tb88gp: 0,
+    wns6jk: 0,
+    kdfdk4: 0,
+    Bbw008l: 0,
+    Bayi1ib: 0,
+    B1kkfu3: 0,
+    J1oqyp: 0,
+    kem6az: 0,
+    goa3yj: "fmle6oo",
+    p743kt: "f1d3itm4",
+    wmvzou: 0,
+    sc4o1m: 0,
+    wymq9i: 0,
+    u9orzk: 0,
+    puiv5t: 0,
+    Bosien3: 0,
+    b2z72d: 0,
+    Beulxaw: 0,
+    B57pkaw: 0,
+    Jcjdmf: 0,
+    B8qgbzl: 0,
+    Bbmb0sr: 0,
+    B14q8qp: 0,
+    Bcq6wej: 0,
+    Byz1pjr: 0,
+    kr9cjb: 0,
+    Ff9ifp: "f1e9l2u"
+  },
+  subtleDisabled: {
+    De3pzq: "fhovq9v",
+    sj55zd: "f1s2aq7o"
+  },
+  subtleDisabledSelected: {
+    De3pzq: "f1bg9a2p",
+    Bgfg5da: 0,
+    B9xav0g: 0,
+    oivjwe: 0,
+    Bn0qgzm: 0,
+    B4g9neb: 0,
+    zhjwy3: 0,
+    wvpqe5: 0,
+    ibv6hh: 0,
+    u1mtju: 0,
+    h3c5rm: 0,
+    vrafjx: 0,
+    Bekrc4i: 0,
+    i8vvqc: 0,
+    g2u3we: 0,
+    icvyot: 0,
+    B4j52fo: 0,
+    irswps: "fegtqic",
+    sj55zd: "f1s2aq7o"
+  },
+  filled: {
+    De3pzq: "f16xq7d1",
+    sj55zd: "fkfq4zb",
+    B95qlz1: "fwwxidx",
+    r4wkhp: "f1fcoy83",
+    B7xitij: "f14i52sd",
+    p743kt: "f15qf7sh",
+    Hhssn: "f1cpi5f4",
+    uaurb9: "f6pj1s0",
+    B401qx7: "f12sz5kj",
+    Buyp1jb: "f17588c3",
+    gsp74p: "fnthgdt"
+  },
+  filledSelected: {
+    De3pzq: "ffp7eso",
+    sj55zd: "f1phragk",
+    B95qlz1: "f1lm9dni",
+    r4wkhp: "f1mn5ei1",
+    B7xitij: "f1g6ncd0",
+    p743kt: "fl71aob",
+    Gedr8k: "f14zl92z",
+    Bm69vlq: "f16zy3eu",
+    Bodipah: "f1gdgb7p",
+    B5kpen0: "f1tua9ng"
+  },
+  filledDisabled: {
+    De3pzq: "f1bg9a2p",
+    sj55zd: "f1s2aq7o"
+  },
+  filledDisabledSelected: {
+    De3pzq: "f1bg9a2p",
+    Bgfg5da: 0,
+    B9xav0g: 0,
+    oivjwe: 0,
+    Bn0qgzm: 0,
+    B4g9neb: 0,
+    zhjwy3: 0,
+    wvpqe5: 0,
+    ibv6hh: 0,
+    u1mtju: 0,
+    h3c5rm: 0,
+    vrafjx: 0,
+    Bekrc4i: 0,
+    i8vvqc: 0,
+    g2u3we: 0,
+    icvyot: 0,
+    B4j52fo: 0,
+    irswps: "fegtqic",
+    sj55zd: "f1s2aq7o"
+  }
+}, {
+  d: [[".f44lkw9{border-radius:var(--borderRadiusCircular);}", {
+    p: -1
+  }], [".fp7rvkm{border:solid var(--strokeWidthThin) var(--colorTransparentStroke);}", {
+    p: -2
+  }], ".ftorr8m .fui-Tab__icon{color:inherit;}", ".f16lqpmv .fui-Tab__content{color:inherit;}", [".fzklhed{padding-block:calc(var(--spacingVerticalXXS) - var(--strokeWidthThin));}", {
+    p: -1
+  }], [".f1j721cc{padding-block:calc(var(--spacingVerticalSNudge) - var(--strokeWidthThin));}", {
+    p: -1
+  }], [".frx9knr{padding-block:calc(var(--spacingVerticalS) - var(--strokeWidthThin));}", {
+    p: -1
+  }], ".fhovq9v{background-color:var(--colorSubtleBackground);}", ".fkfq4zb{color:var(--colorNeutralForeground2);}", ".f1bifk9c:enabled:hover{background-color:var(--colorSubtleBackgroundHover);}", [".ft57sj0:enabled:hover{border:solid var(--strokeWidthThin) var(--colorNeutralStroke1Hover);}", {
+    p: -2
+  }], ".f1fcoy83:enabled:hover{color:var(--colorNeutralForeground2Hover);}", ".fo6hitd:enabled:active{background-color:var(--colorSubtleBackgroundPressed);}", [".fhn220o:enabled:active{border:solid var(--strokeWidthThin) var(--colorNeutralStroke1Pressed);}", {
+    p: -2
+  }], ".f15qf7sh:enabled:active{color:var(--colorNeutralForeground2Pressed);}", ".f16xkysk{background-color:var(--colorBrandBackground2);}", [".f1c2pc3t{border:solid var(--strokeWidthThin) var(--colorCompoundBrandStroke);}", {
+    p: -2
+  }], ".faj9fo0{color:var(--colorBrandForeground2);}", ".fsm7zmf:enabled:hover{background-color:var(--colorBrandBackground2Hover);}", [".f1wo0sfq:enabled:hover{border:solid var(--strokeWidthThin) var(--colorCompoundBrandStrokeHover);}", {
+    p: -2
+  }], ".f1afuynh:enabled:hover{color:var(--colorBrandForeground2Hover);}", ".f94ddyl:enabled:active{background-color:var(--colorBrandBackground2Pressed);}", [".fmle6oo:enabled:active{border:solid var(--strokeWidthThin) var(--colorCompoundBrandStrokePressed);}", {
+    p: -2
+  }], ".f1d3itm4:enabled:active{color:var(--colorBrandForeground2Pressed);}", ".f1s2aq7o{color:var(--colorNeutralForegroundDisabled);}", ".f1bg9a2p{background-color:var(--colorNeutralBackgroundDisabled);}", [".fegtqic{border:solid var(--strokeWidthThin) var(--colorNeutralStrokeDisabled);}", {
+    p: -2
+  }], ".f16xq7d1{background-color:var(--colorNeutralBackground3);}", ".fwwxidx:enabled:hover{background-color:var(--colorNeutralBackground3Hover);}", ".f14i52sd:enabled:active{background-color:var(--colorNeutralBackground3Pressed);}", ".ffp7eso{background-color:var(--colorBrandBackground);}", ".f1phragk{color:var(--colorNeutralForegroundOnBrand);}", ".f1lm9dni:enabled:hover{background-color:var(--colorBrandBackgroundHover);}", ".f1mn5ei1:enabled:hover{color:var(--colorNeutralForegroundOnBrand);}", ".f1g6ncd0:enabled:active{background-color:var(--colorBrandBackgroundPressed);}", ".fl71aob:enabled:active{color:var(--colorNeutralForegroundOnBrand);}", [".fegtqic{border:solid var(--strokeWidthThin) var(--colorNeutralStrokeDisabled);}", {
+    p: -2
+  }]],
+  m: [["@media (forced-colors: active){.f1mljprk{border:solid var(--strokeWidthThin) Canvas;}}", {
+    p: -2,
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f1e9l2u{border:solid var(--strokeWidthThin) Highlight;}}", {
+    p: -2,
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f1cpi5f4:enabled:hover{background-color:Highlight;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f6pj1s0:enabled:hover{forced-color-adjust:none;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f12sz5kj:enabled:hover .fui-Tab__content{color:HighlightText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f17588c3:enabled:hover .fui-Icon-filled{color:HighlightText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.fnthgdt:enabled:hover .fui-Icon-regular{color:HighlightText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f14zl92z:enabled{background-color:ButtonText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f16zy3eu:enabled .fui-Tab__content{color:ButtonFace;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f1gdgb7p:enabled .fui-Tab__content{forced-color-adjust:none;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f1tua9ng:enabled .fui-Tab__icon{color:ButtonFace;}}", {
+    m: "(forced-colors: active)"
+  }]]
+});
+/**
+ * Focus styles for the root slot
+ */
+const useFocusStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  base: {
+    B8q5s1w: "f8hki3x",
+    Bci5o5g: ["f1d2448m", "ffh67wi"],
+    n8qw10: "f1bjia2o",
+    Bdrgwmp: ["ffh67wi", "f1d2448m"],
+    Bn4voq9: "f1p7hgxw",
+    Bfpq7zp: "f1way5bb",
+    g9k6zt: "f9znhxp",
+    j6ew2k: ["fqa318h", "fqa318h"],
+    Bhxq17a: "f1vjpng2"
+  },
+  circular: {
+    B8q5s1w: "f8hki3x",
+    Bci5o5g: ["f1d2448m", "ffh67wi"],
+    n8qw10: "f1bjia2o",
+    Bdrgwmp: ["ffh67wi", "f1d2448m"],
+    Bn4voq9: "f1p7hgxw",
+    Bfpq7zp: "f1way5bb",
+    g9k6zt: "f9znhxp",
+    j6ew2k: ["fzgyhws", "fqxug60"],
+    Bhxq17a: "f1vjpng2"
+  }
+}, {
+  d: [".f8hki3x[data-fui-focus-visible]{border-top-color:transparent;}", ".f1d2448m[data-fui-focus-visible]{border-right-color:transparent;}", ".ffh67wi[data-fui-focus-visible]{border-left-color:transparent;}", ".f1bjia2o[data-fui-focus-visible]{border-bottom-color:transparent;}", ".f1p7hgxw[data-fui-focus-visible]{outline-width:var(--strokeWidthThick);}", ".f1way5bb[data-fui-focus-visible]{outline-color:transparent;}", ".f9znhxp[data-fui-focus-visible]{outline-style:solid;}", ".fqa318h[data-fui-focus-visible]{box-shadow:var(--shadow4),0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2);}", ".f1vjpng2[data-fui-focus-visible]{z-index:1;}", ".fzgyhws[data-fui-focus-visible]{box-shadow:var(--shadow4),0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2),0 0 0 var(--strokeWidthThin) var(--colorNeutralStrokeOnBrand) inset;}", ".fqxug60[data-fui-focus-visible]{box-shadow:var(--shadow4),0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2),0 0 0 var(--strokeWidthThin) var(--colorNeutralStrokeOnBrand) inset;}"]
+});
+/** Indicator styles for when pending selection */
+const usePendingIndicatorStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  base: {
+    az7l2e: "fhw179n",
+    vqofr: 0,
+    Bv4n3vi: 0,
+    Bgqb9hq: 0,
+    B0uxbk8: 0,
+    Bf3jju6: "fg9j5n4",
+    amg5m6: "f1kmhr4c",
+    zkfqfm: "fl1ydde",
+    Bkydozb: "f1y7maxz",
+    Bka2azo: 0,
+    vzq8l0: 0,
+    csmgbd: 0,
+    Br4ovkg: 0,
+    aelrif: "fceyvr4",
+    y36c18: "f16cxu0",
+    B1ctymy: "f1nwgacf",
+    xzc5d: "fm6alxz",
+    h5yqg8: "fhx32z1"
+  },
+  disabled: {
+    az7l2e: "f1ut20fw",
+    Bkydozb: "fhrzcfn",
+    xzc5d: "fw15awd",
+    h5yqg8: "faqmq51"
+  },
+  smallHorizontal: {
+    lawp4y: "fchca7p",
+    Baz25je: "f1r53b5e",
+    Fbdkly: ["f1s6rxz5", "fo35v8s"],
+    mdwyqc: ["fo35v8s", "f1s6rxz5"]
+  },
+  smallVertical: {
+    lawp4y: "fze4zud",
+    Fbdkly: ["f1fzr1x6", "f1f351id"],
+    Bciustq: "fdp32p8",
+    Ccq8qp: "f1aij3q"
+  },
+  mediumHorizontal: {
+    lawp4y: "fchca7p",
+    Baz25je: "f1s2r9ax",
+    Fbdkly: ["f1o0nnkk", "fxb7rol"],
+    mdwyqc: ["fxb7rol", "f1o0nnkk"]
+  },
+  mediumVertical: {
+    lawp4y: "f17jracn",
+    Fbdkly: ["f1fzr1x6", "f1f351id"],
+    Bciustq: "f117lcb2",
+    Ccq8qp: "f1aij3q"
+  },
+  largeHorizontal: {
+    lawp4y: "fchca7p",
+    Baz25je: "f1s2r9ax",
+    Fbdkly: ["f1o0nnkk", "fxb7rol"],
+    mdwyqc: ["fxb7rol", "f1o0nnkk"]
+  },
+  largeVertical: {
+    lawp4y: "fel9d3z",
+    Fbdkly: ["f1fzr1x6", "f1f351id"],
+    Bciustq: "f6vqlre",
+    Ccq8qp: "f1aij3q"
+  }
+}, {
+  h: [".fhw179n:hover::before{background-color:var(--colorNeutralStroke1Hover);}", [".fg9j5n4:hover::before{border-radius:var(--borderRadiusCircular);}", {
+    p: -1
+  }], ".f1kmhr4c:hover::before{content:\"\";}", ".fl1ydde:hover::before{position:absolute;}", ".f1ut20fw:hover::before{background-color:var(--colorTransparentStroke);}"],
+  a: [".f1y7maxz:active::before{background-color:var(--colorNeutralStroke1Pressed);}", [".fceyvr4:active::before{border-radius:var(--borderRadiusCircular);}", {
+    p: -1
+  }], ".f16cxu0:active::before{content:\"\";}", ".f1nwgacf:active::before{position:absolute;}", ".fhrzcfn:active::before{background-color:var(--colorTransparentStroke);}"],
+  m: [["@media (forced-colors: active){.fm6alxz:hover::before{background-color:Highlight;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.fhx32z1:active::before{background-color:Highlight;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.fw15awd:hover::before{background-color:transparent;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.faqmq51:active::before{background-color:transparent;}}", {
+    m: "(forced-colors: active)"
+  }]],
+  d: [".fchca7p::before{bottom:0;}", ".f1r53b5e::before{height:var(--strokeWidthThick);}", ".f1s6rxz5::before{left:var(--spacingHorizontalSNudge);}", ".fo35v8s::before{right:var(--spacingHorizontalSNudge);}", ".fze4zud::before{bottom:var(--spacingVerticalXS);}", ".f1fzr1x6::before{left:0;}", ".f1f351id::before{right:0;}", ".fdp32p8::before{top:var(--spacingVerticalXS);}", ".f1aij3q::before{width:var(--strokeWidthThicker);}", ".f1s2r9ax::before{height:var(--strokeWidthThicker);}", ".f1o0nnkk::before{left:var(--spacingHorizontalM);}", ".fxb7rol::before{right:var(--spacingHorizontalM);}", ".f17jracn::before{bottom:var(--spacingVerticalS);}", ".f117lcb2::before{top:var(--spacingVerticalS);}", ".fel9d3z::before{bottom:var(--spacingVerticalMNudge);}", ".f6vqlre::before{top:var(--spacingVerticalMNudge);}"]
+});
+const useActiveIndicatorStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  base: {
+    Bjyk6c5: "f1rp0jgh",
+    d9w3h3: 0,
+    B3778ie: 0,
+    B4j8arr: 0,
+    Bl18szs: 0,
+    Blrzh8d: "f3b9emi",
+    Bsft5z2: "f13zj6fq",
+    E3zdtr: "f1mdlcz9"
+  },
+  selected: {
+    Bjyk6c5: "f1ksivud",
+    Bej4dhw: "f1476jrx",
+    B7wqxwa: "f18q216b",
+    Hwb57: "f1wf6u82",
+    Beg08s0: "f1xwit7m",
+    Bo27r1v: "f1ksfgwi"
+  },
+  disabled: {
+    Bjyk6c5: "f13lkzet"
+  },
+  smallHorizontal: {
+    By385i5: "fo72kxq",
+    Dlnsje: "f9bb2ob",
+    Eqx8gd: ["f1q70ajw", "f18rbzdx"],
+    B1piin3: ["f18rbzdx", "f1q70ajw"]
+  },
+  smallVertical: {
+    By385i5: "fqbue9b",
+    Eqx8gd: ["f1n6gb5g", "f15yvnhg"],
+    bn5sak: "fk1klkt",
+    a2br6o: "f1o25lip"
+  },
+  mediumHorizontal: {
+    By385i5: "fo72kxq",
+    Dlnsje: "f1vx7lu8",
+    Eqx8gd: ["fna7m5n", "f1oxpfwv"],
+    B1piin3: ["f1oxpfwv", "fna7m5n"]
+  },
+  mediumVertical: {
+    By385i5: "fipylg0",
+    Eqx8gd: ["f1n6gb5g", "f15yvnhg"],
+    bn5sak: "fqchiol",
+    a2br6o: "f1o25lip"
+  },
+  largeHorizontal: {
+    By385i5: "fo72kxq",
+    Dlnsje: "f1vx7lu8",
+    Eqx8gd: ["fna7m5n", "f1oxpfwv"],
+    B1piin3: ["f1oxpfwv", "fna7m5n"]
+  },
+  largeVertical: {
+    By385i5: "f1w7dm5g",
+    Eqx8gd: ["f1n6gb5g", "f15yvnhg"],
+    bn5sak: "f1p6em4m",
+    a2br6o: "f1o25lip"
+  }
+}, {
+  d: [".f1rp0jgh::after{background-color:var(--colorTransparentStroke);}", [".f3b9emi::after{border-radius:var(--borderRadiusCircular);}", {
+    p: -1
+  }], ".f13zj6fq::after{content:\"\";}", ".f1mdlcz9::after{position:absolute;}", ".f1ksivud::after{background-color:var(--colorCompoundBrandStroke);}", ".f1476jrx:enabled:hover::after{background-color:var(--colorCompoundBrandStrokeHover);}", ".f18q216b:enabled:active::after{background-color:var(--colorCompoundBrandStrokePressed);}", ".f13lkzet::after{background-color:var(--colorNeutralForegroundDisabled);}", ".fo72kxq::after{bottom:0;}", ".f9bb2ob::after{height:var(--strokeWidthThick);}", ".f1q70ajw::after{left:var(--spacingHorizontalSNudge);}", ".f18rbzdx::after{right:var(--spacingHorizontalSNudge);}", ".fqbue9b::after{bottom:var(--spacingVerticalXS);}", ".f1n6gb5g::after{left:0;}", ".f15yvnhg::after{right:0;}", ".fk1klkt::after{top:var(--spacingVerticalXS);}", ".f1o25lip::after{width:var(--strokeWidthThicker);}", ".f1vx7lu8::after{height:var(--strokeWidthThicker);}", ".fna7m5n::after{left:var(--spacingHorizontalM);}", ".f1oxpfwv::after{right:var(--spacingHorizontalM);}", ".fipylg0::after{bottom:var(--spacingVerticalS);}", ".fqchiol::after{top:var(--spacingVerticalS);}", ".f1w7dm5g::after{bottom:var(--spacingVerticalMNudge);}", ".f1p6em4m::after{top:var(--spacingVerticalMNudge);}"],
+  m: [["@media (forced-colors: active){.f1wf6u82::after{background-color:ButtonText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f1xwit7m:enabled:hover::after{background-color:ButtonText;}}", {
+    m: "(forced-colors: active)"
+  }], ["@media (forced-colors: active){.f1ksfgwi:enabled:active::after{background-color:ButtonText;}}", {
+    m: "(forced-colors: active)"
+  }]]
+});
+/**
+ * Styles for the icon slot.
+ */
+const useIconStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  base: {
+    Br312pm: "fwpfdsa",
+    Ijaq50: "f16hsg94",
+    Bt984gj: "f122n59",
+    mc9l5x: "ftuwxu6",
+    Brf1p80: "f4d9j23",
+    B68tc82: 0,
+    Bmxbyg5: 0,
+    Bpg54ce: "f1a3p1vp",
+    D0sxk3: "f16u1re",
+    t6yez3: "f8bsbmo"
+  },
+  small: {
+    Be2twd7: "fe5j1ua",
+    Bqenvij: "fjamq6b",
+    a9b677: "f64fuq3"
+  },
+  medium: {
+    Be2twd7: "fe5j1ua",
+    Bqenvij: "fjamq6b",
+    a9b677: "f64fuq3"
+  },
+  large: {
+    Be2twd7: "f1rt2boy",
+    Bqenvij: "frvgh55",
+    a9b677: "fq4mcun"
+  },
+  selected: {
+    D0sxk3: "fxoiby5",
+    t6yez3: "f15q0o9g"
+  }
+}, {
+  d: [".fwpfdsa{grid-column-start:1;}", ".f16hsg94{grid-row-start:1;}", ".f122n59{align-items:center;}", ".ftuwxu6{display:inline-flex;}", ".f4d9j23{justify-content:center;}", [".f1a3p1vp{overflow:hidden;}", {
+    p: -1
+  }], ".f16u1re .fui-Icon-filled{display:none;}", ".f8bsbmo .fui-Icon-regular{display:inline;}", ".fe5j1ua{font-size:20px;}", ".fjamq6b{height:20px;}", ".f64fuq3{width:20px;}", ".f1rt2boy{font-size:24px;}", ".frvgh55{height:24px;}", ".fq4mcun{width:24px;}", ".fxoiby5 .fui-Icon-filled{display:inline;}", ".f15q0o9g .fui-Icon-regular{display:none;}"]
+});
+/**
+ * Styles for the content slot (children)
+ */
+const useContentStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  base: {
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fkhj508",
+    Bhrd7zp: "figsok6",
+    Bg96gwp: "f1i3iumi",
+    B68tc82: 0,
+    Bmxbyg5: 0,
+    Bpg54ce: "f1a3p1vp",
+    Byoj8tv: 0,
+    uwmqm3: 0,
+    z189sj: 0,
+    z8tnut: 0,
+    B0ocmuz: "f1bwptpd"
+  },
+  selected: {
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fkhj508",
+    Bhrd7zp: "fl43uef",
+    Bg96gwp: "f1i3iumi"
+  },
+  large: {
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fod5ikn",
+    Bhrd7zp: "figsok6",
+    Bg96gwp: "faaz57k"
+  },
+  largeSelected: {
+    Bahqtrf: "fk6fouc",
+    Be2twd7: "fod5ikn",
+    Bhrd7zp: "fl43uef",
+    Bg96gwp: "faaz57k"
+  },
+  noIconBefore: {
+    Br312pm: "fwpfdsa",
+    Ijaq50: "f16hsg94"
+  },
+  iconBefore: {
+    Br312pm: "fd46tj4",
+    Ijaq50: "f16hsg94"
+  },
+  placeholder: {
+    Bcdw1i0: "fd7fpy0"
+  }
+}, {
+  d: [".fk6fouc{font-family:var(--fontFamilyBase);}", ".fkhj508{font-size:var(--fontSizeBase300);}", ".figsok6{font-weight:var(--fontWeightRegular);}", ".f1i3iumi{line-height:var(--lineHeightBase300);}", [".f1a3p1vp{overflow:hidden;}", {
+    p: -1
+  }], [".f1bwptpd{padding:var(--spacingVerticalNone) var(--spacingHorizontalXXS);}", {
+    p: -1
+  }], ".fl43uef{font-weight:var(--fontWeightSemibold);}", ".fod5ikn{font-size:var(--fontSizeBase400);}", ".faaz57k{line-height:var(--lineHeightBase400);}", ".fwpfdsa{grid-column-start:1;}", ".f16hsg94{grid-row-start:1;}", ".fd46tj4{grid-column-start:2;}", ".fd7fpy0{visibility:hidden;}"]
+});
+/**
+ * Apply styling to the Tab slots based on the state
+ */
+const useTabStyles_unstable = state => {
+  'use no memo';
+
+  // justified: compiler would optimize useTabStyles_unstable — manual opt-out to preserve runtime behavior
+  useTabIndicatorStyles_unstable(state);
+  useTabButtonStyles_unstable(state, state.root);
+  useTabContentStyles_unstable(state);
+  return state;
+};
+/**
+ * Applies styles for the Tab indicator based on its current state.
+ *
+ * This hook is typically used internally by `useTabStyles_unstable`. You should
+ * only use it directly if you're creating a custom `Tab` component.
+ *
+ * @param state - The `Tab` component's current state
+ * @returns The state object with updated button styles
+ */
+const useTabIndicatorStyles_unstable = state => {
+  const rootStyles = useRootStyles();
+  const pendingIndicatorStyles = usePendingIndicatorStyles();
+  const activeIndicatorStyles = useActiveIndicatorStyles();
+  const {
+    appearance,
+    disabled,
+    selected,
+    size,
+    vertical
+  } = state;
+  const classes = [tabClassNames.root, rootStyles.root];
+  if (appearance !== 'subtle-circular' && appearance !== 'filled-circular') {
+    classes.push(
+    // pending indicator (before pseudo element)
+    pendingIndicatorStyles.base, size === 'small' && (vertical ? pendingIndicatorStyles.smallVertical : pendingIndicatorStyles.smallHorizontal), size === 'medium' && (vertical ? pendingIndicatorStyles.mediumVertical : pendingIndicatorStyles.mediumHorizontal), size === 'large' && (vertical ? pendingIndicatorStyles.largeVertical : pendingIndicatorStyles.largeHorizontal), disabled && pendingIndicatorStyles.disabled,
+    // active indicator (after pseudo element)
+    selected && activeIndicatorStyles.base, selected && !disabled && activeIndicatorStyles.selected, selected && size === 'small' && (vertical ? activeIndicatorStyles.smallVertical : activeIndicatorStyles.smallHorizontal), selected && size === 'medium' && (vertical ? activeIndicatorStyles.mediumVertical : activeIndicatorStyles.mediumHorizontal), selected && size === 'large' && (vertical ? activeIndicatorStyles.largeVertical : activeIndicatorStyles.largeHorizontal), selected && disabled && activeIndicatorStyles.disabled);
+  }
+  // eslint-disable-next-line react-hooks/immutability
+  state.root.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(...classes, state.root.className);
+  (0,_useTabAnimatedIndicator_styles_js__WEBPACK_IMPORTED_MODULE_2__.useTabAnimatedIndicatorStyles_unstable)(state);
+  return state;
+};
+/**
+ * Applies styles to the Tab button slot based on its current state.
+ *
+ * This hook is typically used internally by `useTabStyles_unstable`. You should
+ * only use it directly if you're creating a custom `Tab` component.
+ *
+ * @param state - The Tab component's current state
+ * @param slot - The button slot of the Tab component
+ * @returns The state object with updated button styles
+ */
+const useTabButtonStyles_unstable = (state, slot) => {
+  const rootStyles = useRootStyles();
+  const focusStyles = useFocusStyles();
+  const circularStyles = useCircularAppearanceStyles();
+  const {
+    appearance,
+    disabled,
+    selected,
+    size,
+    vertical
+  } = state;
+  const isSubtleCircular = appearance === 'subtle-circular';
+  const isFilledCircular = appearance === 'filled-circular';
+  const isCircular = isSubtleCircular || isFilledCircular;
+  const circularAppearance = [circularStyles.base, focusStyles.circular,
+  // sizes
+  size === 'small' && circularStyles.small, size === 'medium' && circularStyles.medium, size === 'large' && circularStyles.large,
+  // subtle-circular appearance
+  isSubtleCircular && circularStyles.subtle, selected && isSubtleCircular && circularStyles.subtleSelected, disabled && isSubtleCircular && circularStyles.subtleDisabled, selected && disabled && isSubtleCircular && circularStyles.subtleDisabledSelected,
+  // filled-circular appearance
+  isFilledCircular && circularStyles.filled, selected && isFilledCircular && circularStyles.filledSelected, disabled && isFilledCircular && circularStyles.filledDisabled, selected && disabled && isFilledCircular && circularStyles.filledDisabledSelected];
+  const regularAppearance = [focusStyles.base, !disabled && appearance === 'subtle' && rootStyles.subtle, !disabled && appearance === 'transparent' && rootStyles.transparent, !disabled && selected && rootStyles.selected, disabled && rootStyles.disabled];
+  // eslint-disable-next-line react-hooks/immutability
+  slot.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(rootStyles.button,
+  // orientation
+  vertical ? rootStyles.vertical : rootStyles.horizontal,
+  // size
+  size === 'small' && (vertical ? rootStyles.smallVertical : rootStyles.smallHorizontal), size === 'medium' && (vertical ? rootStyles.mediumVertical : rootStyles.mediumHorizontal), size === 'large' && (vertical ? rootStyles.largeVertical : rootStyles.largeHorizontal), ...(isCircular ? circularAppearance : regularAppearance), disabled && rootStyles.disabledCursor, slot.className);
+  return state;
+};
+/**
+ * Applies styles to the Tab content slot based on its current state.
+ *
+ * This hook is typically used internally by `useTabStyles_unstable`. You should
+ * only use it directly if you're creating a custom `Tab` component.
+ *
+ * @param state - The Tab component's current state
+ * @returns The state object with updated content styles
+ */
+const useTabContentStyles_unstable = state => {
+  const iconStyles = useIconStyles();
+  const contentStyles = useContentStyles();
+  const {
+    selected,
+    size
+  } = state;
+  if (state.icon) {
+    // eslint-disable-next-line react-hooks/immutability
+    state.icon.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(tabClassNames.icon, iconStyles.base, iconStyles[size], selected && iconStyles.selected, state.icon.className);
+  }
+  // This needs to be before state.content.className is updated
+  if (state.contentReservedSpace) {
+    // eslint-disable-next-line react-hooks/immutability
+    state.contentReservedSpace.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(tabReservedSpaceClassNames.content, contentStyles.base, size === 'large' ? contentStyles.largeSelected : contentStyles.selected, state.icon ? contentStyles.iconBefore : contentStyles.noIconBefore, contentStyles.placeholder, state.content.className);
+    // FIXME: this is a deprecated API
+    // should be removed in the next major version
+    // eslint-disable-next-line @typescript-eslint/no-deprecated, react-hooks/immutability
+    state.contentReservedSpaceClassName = state.contentReservedSpace.className;
+  }
+  // eslint-disable-next-line react-hooks/immutability
+  state.content.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(tabClassNames.content, contentStyles.base, size === 'large' && contentStyles.large, selected && (size === 'large' ? contentStyles.largeSelected : contentStyles.selected), state.icon ? contentStyles.iconBefore : contentStyles.noIconBefore, state.content.className);
+  return state;
+};
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/TabList/TabList.js":
+/*!*****************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/TabList/TabList.js ***!
+  \*****************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabList: function() { return /* binding */ TabList; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _useTabList_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useTabList.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabList.js");
+/* harmony import */ var _renderTabList_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./renderTabList.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/renderTabList.js");
+/* harmony import */ var _useTabListStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useTabListStyles.styles.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabListStyles.styles.js");
+/* harmony import */ var _useTabListContextValues_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./useTabListContextValues.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabListContextValues.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/CustomStyleHooksContext/CustomStyleHooksContext.js");
+'use client';
+
+
+
+
+
+
+/**
+ * A tab list provides single selection from a set of tabs.
+ */ const TabList = /*#__PURE__*/ react__WEBPACK_IMPORTED_MODULE_0__.forwardRef((props, ref)=>{
+    const state = (0,_useTabList_js__WEBPACK_IMPORTED_MODULE_1__.useTabList_unstable)(props, ref);
+    const contextValues = (0,_useTabListContextValues_js__WEBPACK_IMPORTED_MODULE_4__.useTabListContextValues_unstable)(state);
+    (0,_useTabListStyles_styles_js__WEBPACK_IMPORTED_MODULE_3__.useTabListStyles_unstable)(state);
+    (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_5__.useCustomStyleHook)('useTabListStyles_unstable')(state);
+    return (0,_renderTabList_js__WEBPACK_IMPORTED_MODULE_2__.renderTabList_unstable)(state, contextValues);
+});
+TabList.displayName = 'TabList';
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/TabList/TabListContext.js":
+/*!************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/TabList/TabListContext.js ***!
+  \************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TabListContext: function() { return /* binding */ TabListContext; },
+/* harmony export */   TabListProvider: function() { return /* binding */ TabListProvider; },
+/* harmony export */   useTabListContext_unstable: function() { return /* binding */ useTabListContext_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_context_selector__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-context-selector */ "./node_modules/@fluentui/react-context-selector/lib/createContext.js");
+/* harmony import */ var _fluentui_react_context_selector__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-context-selector */ "./node_modules/@fluentui/react-context-selector/lib/useContextSelector.js");
+'use client';
+
+const tabListContextDefaultValue = {
+    appearance: 'transparent',
+    reserveSelectedTabSpace: true,
+    selectTabOnFocus: false,
+    disabled: false,
+    selectedValue: undefined,
+    onRegister: ()=>{
+    /* noop */ },
+    onUnregister: ()=>{
+    /* noop */ },
+    onSelect: ()=>{
+    /* noop */ },
+    getRegisteredTabs: ()=>{
+        return {
+            registeredTabs: {}
+        };
+    },
+    size: 'medium',
+    vertical: false
+};
+const TabListContext = (0,_fluentui_react_context_selector__WEBPACK_IMPORTED_MODULE_0__.createContext)(undefined);
+const TabListProvider = TabListContext.Provider;
+const useTabListContext_unstable = (selector)=>(0,_fluentui_react_context_selector__WEBPACK_IMPORTED_MODULE_1__.useContextSelector)(TabListContext, (ctx = tabListContextDefaultValue)=>selector(ctx));
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/TabList/renderTabList.js":
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/TabList/renderTabList.js ***!
+  \***********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   renderTabList_unstable: function() { return /* binding */ renderTabList_unstable; }
+/* harmony export */ });
+/* harmony import */ var _fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fluentui/react-jsx-runtime/jsx-runtime */ "./node_modules/@fluentui/react-jsx-runtime/lib/jsx-runtime.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/assertSlots.js");
+/* harmony import */ var _TabListContext_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./TabListContext.js */ "./node_modules/@fluentui/react-tabs/lib/components/TabList/TabListContext.js");
+
+  
+
+/**
+ * Render the final JSX of TabList
+ */ const renderTabList_unstable = (state, contextValues)=>{
+    (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_1__.assertSlots)(state);
+    return /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(state.root, {
+        children: /*#__PURE__*/ (0,_fluentui_react_jsx_runtime_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx)(_TabListContext_js__WEBPACK_IMPORTED_MODULE_2__.TabListProvider, {
+            value: contextValues.tabList,
+            children: state.root.children
+        })
+    });
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabList.js":
+/*!********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabList.js ***!
+  \********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTabListA11yBehavior_unstable: function() { return /* binding */ useTabListA11yBehavior_unstable; },
+/* harmony export */   useTabListBase_unstable: function() { return /* binding */ useTabListBase_unstable; },
+/* harmony export */   useTabList_unstable: function() { return /* binding */ useTabList_unstable; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var _fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-tabster */ "./node_modules/@fluentui/react-tabster/lib/hooks/useArrowNavigationGroup.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/compose/slot.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useControllableState.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useEventCallback.js");
+/* harmony import */ var _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @fluentui/react-utilities */ "./node_modules/@fluentui/react-utilities/lib/hooks/useMergedRefs.js");
+'use client';
+
+
+
+/**
+ * Create the state required to render TabList.
+ *
+ * The returned state can be modified with hooks such as useTabListStyles_unstable,
+ * before being passed to renderTabList_unstable.
+ *
+ * @param props - props from this instance of TabList
+ * @param ref - reference to root HTMLElement of TabList
+ */ const useTabList_unstable = (props, ref)=>{
+    const { appearance = 'transparent', reserveSelectedTabSpace = true, size = 'medium' } = props;
+    const state = useTabListBase_unstable(props, ref);
+    const focusAttributes = useTabListA11yBehavior_unstable({
+        vertical: state.vertical
+    });
+    return {
+        ...state,
+        root: {
+            ...focusAttributes,
+            ...state.root
+        },
+        appearance,
+        reserveSelectedTabSpace,
+        size
+    };
+};
+/**
+ * Create the state required to render TabList.
+ *
+ * The returned state can be modified with hooks such as useTabListStyles_unstable,
+ * before being passed to renderTabList_unstable.
+ *
+ * @param props - props from this instance of TabList
+ * @param ref - reference to root HTMLElement of TabList
+ */ const useTabListBase_unstable = (props, ref)=>{
+    const { disabled = false, onTabSelect, selectTabOnFocus = false, vertical = false, selectedValue: controlledSelectedValue, defaultSelectedValue, ...rest } = props;
+    const innerRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(null);
+    const [selectedValue, setSelectedValue] = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_3__.useControllableState)({
+        state: controlledSelectedValue,
+        defaultState: defaultSelectedValue,
+        initialState: undefined
+    });
+    // considered usePrevious, but it is sensitive to re-renders
+    // this could cause the previous to move to current in the case where the tab list re-renders.
+    // these refs avoid getRegisteredTabs changing when selectedValue changes and causing
+    // renders for tabs that have not changed.
+    const currentSelectedValue = react__WEBPACK_IMPORTED_MODULE_0__.useRef(undefined);
+    const previousSelectedValue = react__WEBPACK_IMPORTED_MODULE_0__.useRef(undefined);
+    react__WEBPACK_IMPORTED_MODULE_0__.useEffect(()=>{
+        previousSelectedValue.current = currentSelectedValue.current;
+        currentSelectedValue.current = selectedValue;
+    }, [
+        selectedValue
+    ]);
+    const onSelect = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.useEventCallback)((event, data)=>{
+        setSelectedValue(data.value);
+        onTabSelect?.(event, data);
+    });
+    const registeredTabs = react__WEBPACK_IMPORTED_MODULE_0__.useRef({});
+    const onRegister = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.useEventCallback)((data)=>{
+        const key = JSON.stringify(data.value);
+        if (!key && "development" !== 'production') {
+            // eslint-disable-next-line no-console
+            console.error([
+                `[@fluentui/react-tabs] The value "${data.value}" cannot be serialized to JSON string.`,
+                'Tab component requires serializable values.',
+                'Please provide a primitive value (string, number, boolean),',
+                `or a plain object/array that doesn't contain functions, symbols, or circular references.`
+            ].join(' '));
+        }
+        registeredTabs.current[key] = data;
+    });
+    const onUnregister = (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_4__.useEventCallback)((data)=>{
+        delete registeredTabs.current[JSON.stringify(data.value)];
+    });
+    const getRegisteredTabs = react__WEBPACK_IMPORTED_MODULE_0__.useCallback(()=>{
+        return {
+            selectedValue: currentSelectedValue.current,
+            previousSelectedValue: previousSelectedValue.current,
+            registeredTabs: registeredTabs.current
+        };
+    }, []);
+    return {
+        components: {
+            root: 'div'
+        },
+        root: _fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_2__.always({
+            ref: (0,_fluentui_react_utilities__WEBPACK_IMPORTED_MODULE_5__.useMergedRefs)(ref, innerRef),
+            role: 'tablist',
+            'aria-orientation': vertical ? 'vertical' : 'horizontal',
+            ...rest
+        }, {
+            elementType: 'div'
+        }),
+        disabled,
+        selectTabOnFocus,
+        selectedValue,
+        onRegister,
+        onUnregister,
+        onSelect,
+        getRegisteredTabs,
+        vertical
+    };
+};
+/**
+ * Hook to get accessibility attributes for TabList component, such as roving tab index.
+ * Based on Tabster's useArrowNavigationGroup.
+ *
+ * @param vertical - whether the TabList is vertical
+ * @returns Tabster DOM attributes
+ */ const useTabListA11yBehavior_unstable = ({ vertical })=>{
+    return (0,_fluentui_react_tabster__WEBPACK_IMPORTED_MODULE_1__.useArrowNavigationGroup)({
+        circular: true,
+        axis: vertical ? 'vertical' : 'horizontal',
+        memorizeCurrent: false,
+        // eslint-disable-next-line @typescript-eslint/naming-convention
+        unstable_hasDefault: true
+    });
+};
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabListContextValues.js":
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabListContextValues.js ***!
+  \*********************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useTabListContextValues_unstable: function() { return /* binding */ useTabListContextValues_unstable; }
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+'use client';
+
+function useTabListContextValues_unstable(state) {
+    const { appearance, reserveSelectedTabSpace, disabled, selectTabOnFocus, selectedValue: selectedKey, onRegister, onUnregister, onSelect, getRegisteredTabs, size, vertical } = state;
+    const tabList = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(()=>({
+            appearance,
+            reserveSelectedTabSpace,
+            disabled,
+            selectTabOnFocus,
+            selectedValue: selectedKey,
+            onSelect,
+            onRegister,
+            onUnregister,
+            getRegisteredTabs,
+            size,
+            vertical
+        }), [
+        appearance,
+        reserveSelectedTabSpace,
+        disabled,
+        selectTabOnFocus,
+        selectedKey,
+        onSelect,
+        onRegister,
+        onUnregister,
+        getRegisteredTabs,
+        size,
+        vertical
+    ]);
+    return {
+        tabList
+    };
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabListStyles.styles.js":
+/*!*********************************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabs/lib/components/TabList/useTabListStyles.styles.js ***!
+  \*********************************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   tabListClassNames: function() { return /* binding */ tabListClassNames; },
+/* harmony export */   useTabListStyles_unstable: function() { return /* binding */ useTabListStyles_unstable; }
+/* harmony export */ });
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/core/src/mergeClasses.js");
+/* harmony import */ var _griffel_react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @griffel/react */ "./node_modules/@griffel/react/src/__styles.js");
+'use client';
+
+
+
+const tabListClassNames = {
+  root: 'fui-TabList'
+};
+/**
+ * Styles for the root slot
+ */
+const useStyles = /*#__PURE__*/(0,_griffel_react__WEBPACK_IMPORTED_MODULE_1__.__styles)({
+  root: {
+    mc9l5x: "f22iagw",
+    Beiy3e4: "f1063pyq",
+    Bnnss6s: "fi64zpg",
+    Eh141a: "flvyvdh",
+    qhf8xq: "f10pi13n"
+  },
+  horizontal: {
+    Bt984gj: "f1q9h2pe",
+    Beiy3e4: "f1063pyq"
+  },
+  vertical: {
+    Bt984gj: "f1q9h2pe",
+    Beiy3e4: "f1vx9l62"
+  },
+  roundedSmall: {
+    i8kkvl: 0,
+    Belr9w4: 0,
+    rmohyg: "f1eyhf9v"
+  },
+  rounded: {
+    i8kkvl: 0,
+    Belr9w4: 0,
+    rmohyg: "faqewft"
+  }
+}, {
+  d: [".f22iagw{display:flex;}", ".f1063pyq{flex-direction:row;}", ".fi64zpg{flex-shrink:0;}", ".flvyvdh{flex-wrap:nowrap;}", ".f10pi13n{position:relative;}", ".f1q9h2pe{align-items:stretch;}", ".f1vx9l62{flex-direction:column;}", [".f1eyhf9v{gap:var(--spacingHorizontalSNudge);}", {
+    p: -1
+  }], [".faqewft{gap:var(--spacingHorizontalS);}", {
+    p: -1
+  }]]
+});
+/**
+ * Apply styling to the TabList slots based on the state
+ */
+const useTabListStyles_unstable = state => {
+  const {
+    appearance,
+    vertical,
+    size
+  } = state;
+  const styles = useStyles();
+  const isRounded = appearance === 'subtle-circular' || appearance === 'filled-circular';
+  // eslint-disable-next-line react-hooks/immutability
+  state.root.className = (0,_griffel_react__WEBPACK_IMPORTED_MODULE_0__.mergeClasses)(tabListClassNames.root, styles.root, vertical ? styles.vertical : styles.horizontal, isRounded && (size === 'small' ? styles.roundedSmall : styles.rounded), state.root.className);
+  return state;
+};
+
+/***/ }),
+
 /***/ "./node_modules/@fluentui/react-tabster/lib/focus/constants.js":
 /*!*********************************************************************!*\
   !*** ./node_modules/@fluentui/react-tabster/lib/focus/constants.js ***!
@@ -55575,6 +57983,65 @@ function isHTMLElement(target) {
         return false;
     }
     return Boolean(target && typeof target === 'object' && 'classList' in target && 'contains' in target);
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-tabster/lib/hooks/useArrowNavigationGroup.js":
+/*!***********************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-tabster/lib/hooks/useArrowNavigationGroup.js ***!
+  \***********************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useArrowNavigationGroup: function() { return /* binding */ useArrowNavigationGroup; }
+/* harmony export */ });
+/* harmony import */ var tabster__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! tabster */ "./node_modules/tabster/dist/esm/get/getMover.js");
+/* harmony import */ var tabster__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! tabster */ "./node_modules/tabster/dist/esm/Consts.js");
+/* harmony import */ var _useTabsterAttributes_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useTabsterAttributes.js */ "./node_modules/@fluentui/react-tabster/lib/hooks/useTabsterAttributes.js");
+/* harmony import */ var _useTabster_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useTabster.js */ "./node_modules/@fluentui/react-tabster/lib/hooks/useTabster.js");
+'use client';
+
+
+
+/**
+ * A hook that returns the necessary tabster attributes to support arrow key navigation
+ * @param options - Options to configure keyboard navigation
+ */ const useArrowNavigationGroup = (options = {})=>{
+    const { circular, axis, memorizeCurrent = true, tabbable, ignoreDefaultKeydown, // eslint-disable-next-line @typescript-eslint/naming-convention
+    unstable_hasDefault } = options;
+    (0,_useTabster_js__WEBPACK_IMPORTED_MODULE_3__.useTabster)(tabster__WEBPACK_IMPORTED_MODULE_0__.getMover);
+    return (0,_useTabsterAttributes_js__WEBPACK_IMPORTED_MODULE_2__.useTabsterAttributes)({
+        mover: {
+            cyclic: !!circular,
+            direction: axisToMoverDirection(axis ?? 'vertical'),
+            memorizeCurrent,
+            tabbable,
+            hasDefault: unstable_hasDefault
+        },
+        ...ignoreDefaultKeydown && {
+            focusable: {
+                ignoreKeydown: ignoreDefaultKeydown
+            }
+        }
+    });
+};
+function axisToMoverDirection(axis) {
+    switch(axis){
+        case 'horizontal':
+            return tabster__WEBPACK_IMPORTED_MODULE_1__.MoverDirections.Horizontal;
+        case 'grid':
+            return tabster__WEBPACK_IMPORTED_MODULE_1__.MoverDirections.Grid;
+        case 'grid-linear':
+            return tabster__WEBPACK_IMPORTED_MODULE_1__.MoverDirections.GridLinear;
+        case 'both':
+            return tabster__WEBPACK_IMPORTED_MODULE_1__.MoverDirections.Both;
+        case 'vertical':
+        default:
+            return tabster__WEBPACK_IMPORTED_MODULE_1__.MoverDirections.Vertical;
+    }
 }
 
 
@@ -57201,6 +59668,44 @@ const isIterable = (value)=>typeof value === 'object' && value !== null && Symbo
 
 /***/ }),
 
+/***/ "./node_modules/@fluentui/react-utilities/lib/hooks/useAnimationFrame.js":
+/*!*******************************************************************************!*\
+  !*** ./node_modules/@fluentui/react-utilities/lib/hooks/useAnimationFrame.js ***!
+  \*******************************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAnimationFrame: function() { return /* binding */ useAnimationFrame; }
+/* harmony export */ });
+/* harmony import */ var _useBrowserTimer_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useBrowserTimer.js */ "./node_modules/@fluentui/react-utilities/lib/hooks/useBrowserTimer.js");
+/* harmony import */ var _fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fluentui/react-shared-contexts */ "./node_modules/@fluentui/react-shared-contexts/lib/ProviderContext/ProviderContext.js");
+'use client';
+
+
+const setAnimationFrameNoop = (callback)=>{
+    callback(0);
+    return 0;
+};
+const cancelAnimationFrameNoop = (handle)=>handle;
+/**
+ * Helper to manage a browser requestAnimationFrame.
+ * Ensures that the requestAnimationFrame isn't set multiple times at once and is cleaned up
+ * when the component is unloaded.
+ *
+ * @internal
+ * @returns A pair of [requestAnimationFrame, cancelAnimationFrame] that are stable between renders.
+ */ function useAnimationFrame() {
+    const { targetDocument } = (0,_fluentui_react_shared_contexts__WEBPACK_IMPORTED_MODULE_1__.useFluent)();
+    const win = targetDocument?.defaultView;
+    const setAnimationFrame = win ? win.requestAnimationFrame : setAnimationFrameNoop;
+    const clearAnimationFrame = win ? win.cancelAnimationFrame : cancelAnimationFrameNoop;
+    return (0,_useBrowserTimer_js__WEBPACK_IMPORTED_MODULE_0__.useBrowserTimer)(setAnimationFrame, clearAnimationFrame);
+}
+
+
+/***/ }),
+
 /***/ "./node_modules/@fluentui/react-utilities/lib/hooks/useBrowserTimer.js":
 /*!*****************************************************************************!*\
   !*** ./node_modules/@fluentui/react-utilities/lib/hooks/useBrowserTimer.js ***!
@@ -58228,6 +60733,43 @@ __webpack_require__.r(__webpack_exports__);
             callback2(...args);
         }
     };
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@fluentui/react-utilities/lib/utils/omit.js":
+/*!******************************************************************!*\
+  !*** ./node_modules/@fluentui/react-utilities/lib/utils/omit.js ***!
+  \******************************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   omit: function() { return /* binding */ omit; }
+/* harmony export */ });
+/**
+ * Tiny helper to do the minimal amount of work in duplicating an object but omitting some
+ * props. This ends up faster than using object ...rest or reduce to filter.
+ *
+ * This behaves very much like filteredAssign, but does not merge many objects together,
+ * uses an exclusion object map, and avoids spreads all for optimal performance.
+ *
+ * See perf test for background:
+ * https://jsperf.com/omit-vs-rest-vs-reduce/1
+ *
+ * @param obj - The object to clone
+ * @param exclusions - The array of keys to exclude
+ */ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+function omit(obj, exclusions) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const result = {};
+    for(const key in obj){
+        if (exclusions.indexOf(key) === -1 && obj.hasOwnProperty(key)) {
+            result[key] = obj[key];
+        }
+    }
+    return result;
 }
 
 
@@ -67306,6 +69848,1067 @@ const Keys = {
 
 /***/ }),
 
+/***/ "./node_modules/tabster/dist/esm/Mover.js":
+/*!************************************************!*\
+  !*** ./node_modules/tabster/dist/esm/Mover.js ***!
+  \************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Mover: function() { return /* binding */ Mover; },
+/* harmony export */   MoverAPI: function() { return /* binding */ MoverAPI; }
+/* harmony export */ });
+/* harmony import */ var keyborg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! keyborg */ "./node_modules/keyborg/dist/index.js");
+/* harmony import */ var _State_FocusedElement_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./State/FocusedElement.js */ "./node_modules/tabster/dist/esm/State/FocusedElement.js");
+/* harmony import */ var _Instance_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Instance.js */ "./node_modules/tabster/dist/esm/Instance.js");
+/* harmony import */ var _Keys_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Keys.js */ "./node_modules/tabster/dist/esm/Keys.js");
+/* harmony import */ var _Root_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Root.js */ "./node_modules/tabster/dist/esm/Root.js");
+/* harmony import */ var _Consts_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Consts.js */ "./node_modules/tabster/dist/esm/Consts.js");
+/* harmony import */ var _Events_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Events.js */ "./node_modules/tabster/dist/esm/Events.js");
+/* harmony import */ var _DummyInput_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./DummyInput.js */ "./node_modules/tabster/dist/esm/DummyInput.js");
+/* harmony import */ var _Utils_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Utils.js */ "./node_modules/tabster/dist/esm/Utils.js");
+/* harmony import */ var _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./DOMAPI.js */ "./node_modules/tabster/dist/esm/DOMAPI.js");
+/*!
+ * Copyright (c) Microsoft Corporation. All rights reserved.
+ * Licensed under the MIT License.
+ */
+
+
+
+
+
+
+
+
+
+
+const _inputSelector = ["input", "textarea", "*[contenteditable]"].join(", ");
+class MoverDummyManager extends _DummyInput_js__WEBPACK_IMPORTED_MODULE_7__.DummyInputManager {
+    constructor(element, tabster, getMemorized, sys) {
+        super(tabster, element, _DummyInput_js__WEBPACK_IMPORTED_MODULE_7__.DummyInputManagerPriorities.Mover, sys);
+        this._onFocusDummyInput = (dummyInput) => {
+            const container = this._element.get();
+            const input = dummyInput.input;
+            if (container && input) {
+                const ctx = _Root_js__WEBPACK_IMPORTED_MODULE_4__.RootAPI.getTabsterContext(this._tabster, container);
+                let toFocus;
+                if (ctx) {
+                    toFocus = _State_FocusedElement_js__WEBPACK_IMPORTED_MODULE_1__.FocusedElementState.findNextTabbable(this._tabster, ctx, undefined, input, undefined, !dummyInput.isFirst, true)?.element;
+                }
+                const memorized = this._getMemorized()?.get();
+                if (memorized && this._tabster.focusable.isFocusable(memorized)) {
+                    toFocus = memorized;
+                }
+                if (toFocus) {
+                    (0,keyborg__WEBPACK_IMPORTED_MODULE_0__.nativeFocus)(toFocus);
+                }
+            }
+        };
+        this._tabster = tabster;
+        this._getMemorized = getMemorized;
+        this._setHandlers(this._onFocusDummyInput);
+    }
+}
+// TypeScript enums produce depressing JavaScript code, so, we're just using
+// a few old style constants here.
+const _moverUpdateAdd = 1;
+const _moverUpdateAttr = 2;
+const _moverUpdateRemove = 3;
+class Mover extends _Utils_js__WEBPACK_IMPORTED_MODULE_8__.TabsterPart {
+    constructor(tabster, element, onDispose, props, sys) {
+        super(tabster, element, props);
+        this._visible = {};
+        this._onIntersection = (entries) => {
+            for (const entry of entries) {
+                const el = entry.target;
+                const id = (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.getElementUId)(this._win, el);
+                let newVisibility;
+                let fullyVisible = this._fullyVisible;
+                if (entry.intersectionRatio >= 0.25) {
+                    newVisibility =
+                        entry.intersectionRatio >= 0.75
+                            ? _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.Visible
+                            : _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.PartiallyVisible;
+                    if (newVisibility === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.Visible) {
+                        fullyVisible = id;
+                    }
+                }
+                else {
+                    newVisibility = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.Invisible;
+                }
+                if (this._visible[id] !== newVisibility) {
+                    if (newVisibility === undefined) {
+                        delete this._visible[id];
+                        if (fullyVisible === id) {
+                            delete this._fullyVisible;
+                        }
+                    }
+                    else {
+                        this._visible[id] = newVisibility;
+                        this._fullyVisible = fullyVisible;
+                    }
+                    const state = this.getState(el);
+                    if (state) {
+                        (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.dispatchEvent)(el, new _Events_js__WEBPACK_IMPORTED_MODULE_6__.MoverStateEvent(state));
+                    }
+                }
+            }
+        };
+        this._win = tabster.getWindow;
+        this.visibilityTolerance = props.visibilityTolerance ?? 0.8;
+        if (this._props.trackState || this._props.visibilityAware) {
+            this._intersectionObserver = new IntersectionObserver(this._onIntersection, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+            this._observeState();
+        }
+        this._onDispose = onDispose;
+        const getMemorized = () => props.memorizeCurrent ? this._current : undefined;
+        if (!tabster.controlTab) {
+            this.dummyManager = new MoverDummyManager(this._element, tabster, getMemorized, sys);
+        }
+    }
+    dispose() {
+        this._onDispose(this);
+        if (this._intersectionObserver) {
+            this._intersectionObserver.disconnect();
+            delete this._intersectionObserver;
+        }
+        delete this._current;
+        delete this._fullyVisible;
+        delete this._allElements;
+        delete this._updateQueue;
+        if (this._unobserve) {
+            this._unobserve();
+            delete this._unobserve;
+        }
+        const win = this._win();
+        if (this._setCurrentTimer) {
+            win.clearTimeout(this._setCurrentTimer);
+            delete this._setCurrentTimer;
+        }
+        if (this._updateTimer) {
+            win.clearTimeout(this._updateTimer);
+            delete this._updateTimer;
+        }
+        this.dummyManager?.dispose();
+        delete this.dummyManager;
+    }
+    setCurrent(element) {
+        if (element) {
+            this._current = new _Utils_js__WEBPACK_IMPORTED_MODULE_8__.WeakHTMLElement(element);
+        }
+        else {
+            this._current = undefined;
+        }
+        if ((this._props.trackState || this._props.visibilityAware) &&
+            !this._setCurrentTimer) {
+            this._setCurrentTimer = this._win().setTimeout(() => {
+                delete this._setCurrentTimer;
+                const changed = [];
+                if (this._current !== this._prevCurrent) {
+                    changed.push(this._current);
+                    changed.push(this._prevCurrent);
+                    this._prevCurrent = this._current;
+                }
+                for (const weak of changed) {
+                    const el = weak?.get();
+                    if (el && this._allElements?.get(el) === this) {
+                        const props = this._props;
+                        if (el &&
+                            (props.visibilityAware !== undefined ||
+                                props.trackState)) {
+                            const state = this.getState(el);
+                            if (state) {
+                                (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.dispatchEvent)(el, new _Events_js__WEBPACK_IMPORTED_MODULE_6__.MoverStateEvent(state));
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+    getCurrent() {
+        return this._current?.get() || null;
+    }
+    findNextTabbable(currentElement, referenceElement, isBackward, ignoreAccessibility) {
+        const container = this.getElement();
+        const currentIsDummy = container && (0,_DummyInput_js__WEBPACK_IMPORTED_MODULE_7__.getDummyInputContainer)(currentElement) === container;
+        if (!container) {
+            return null;
+        }
+        let next = null;
+        let outOfDOMOrder = false;
+        let uncontrolled;
+        if (this._props.tabbable ||
+            currentIsDummy ||
+            (currentElement && !_DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.nodeContains(container, currentElement))) {
+            const findProps = {
+                currentElement,
+                referenceElement,
+                container,
+                ignoreAccessibility,
+                useActiveModalizer: true,
+            };
+            const findPropsOut = {};
+            next = this._tabster.focusable[isBackward ? "findPrev" : "findNext"](findProps, findPropsOut);
+            outOfDOMOrder = !!findPropsOut.outOfDOMOrder;
+            uncontrolled = findPropsOut.uncontrolled;
+        }
+        return {
+            element: next,
+            uncontrolled,
+            outOfDOMOrder,
+        };
+    }
+    acceptElement(element, state) {
+        if (!_State_FocusedElement_js__WEBPACK_IMPORTED_MODULE_1__.FocusedElementState.isTabbing) {
+            return state.currentCtx?.excludedFromMover
+                ? NodeFilter.FILTER_REJECT
+                : undefined;
+        }
+        const { memorizeCurrent, visibilityAware, hasDefault = true, } = this._props;
+        const moverElement = this.getElement();
+        if (moverElement &&
+            (memorizeCurrent || visibilityAware || hasDefault) &&
+            (!_DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.nodeContains(moverElement, state.from) ||
+                (0,_DummyInput_js__WEBPACK_IMPORTED_MODULE_7__.getDummyInputContainer)(state.from) === moverElement)) {
+            let found;
+            if (memorizeCurrent) {
+                const current = this._current?.get();
+                if (current && state.acceptCondition(current)) {
+                    found = current;
+                }
+            }
+            if (!found && hasDefault) {
+                found = this._tabster.focusable.findDefault({
+                    container: moverElement,
+                    useActiveModalizer: true,
+                });
+            }
+            if (!found && visibilityAware) {
+                found = this._tabster.focusable.findElement({
+                    container: moverElement,
+                    useActiveModalizer: true,
+                    isBackward: state.isBackward,
+                    acceptCondition: (el) => {
+                        const id = (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.getElementUId)(this._win, el);
+                        const visibility = this._visible[id];
+                        return (moverElement !== el &&
+                            !!this._allElements?.get(el) &&
+                            state.acceptCondition(el) &&
+                            (visibility === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.Visible ||
+                                (visibility === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.PartiallyVisible &&
+                                    (visibilityAware ===
+                                        _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.PartiallyVisible ||
+                                        !this._fullyVisible))));
+                    },
+                });
+            }
+            if (found) {
+                state.found = true;
+                state.foundElement = found;
+                state.rejectElementsFrom = moverElement;
+                state.skippedFocusable = true;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        }
+        return undefined;
+    }
+    _observeState() {
+        const element = this.getElement();
+        if (this._unobserve ||
+            !element ||
+            typeof MutationObserver === "undefined") {
+            return;
+        }
+        const win = this._win();
+        const allElements = (this._allElements = new WeakMap());
+        const tabsterFocusable = this._tabster.focusable;
+        let updateQueue = (this._updateQueue = []);
+        const observer = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.createMutationObserver((mutations) => {
+            for (const mutation of mutations) {
+                const target = mutation.target;
+                const removed = mutation.removedNodes;
+                const added = mutation.addedNodes;
+                if (mutation.type === "attributes") {
+                    if (mutation.attributeName === "tabindex") {
+                        updateQueue.push({
+                            element: target,
+                            type: _moverUpdateAttr,
+                        });
+                    }
+                }
+                else {
+                    for (let i = 0; i < removed.length; i++) {
+                        updateQueue.push({
+                            element: removed[i],
+                            type: _moverUpdateRemove,
+                        });
+                    }
+                    for (let i = 0; i < added.length; i++) {
+                        updateQueue.push({
+                            element: added[i],
+                            type: _moverUpdateAdd,
+                        });
+                    }
+                }
+            }
+            requestUpdate();
+        });
+        const setElement = (element, remove) => {
+            const current = allElements.get(element);
+            if (current && remove) {
+                this._intersectionObserver?.unobserve(element);
+                allElements.delete(element);
+            }
+            if (!current && !remove) {
+                allElements.set(element, this);
+                this._intersectionObserver?.observe(element);
+            }
+        };
+        const updateElement = (element) => {
+            const isFocusable = tabsterFocusable.isFocusable(element);
+            const current = allElements.get(element);
+            if (current) {
+                if (!isFocusable) {
+                    setElement(element, true);
+                }
+            }
+            else {
+                if (isFocusable) {
+                    setElement(element);
+                }
+            }
+        };
+        const addNewElements = (element) => {
+            const { mover } = getMoverGroupper(element);
+            if (mover && mover !== this) {
+                if (mover.getElement() === element &&
+                    tabsterFocusable.isFocusable(element)) {
+                    setElement(element);
+                }
+                else {
+                    return;
+                }
+            }
+            const walker = (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.createElementTreeWalker)(win.document, element, (node) => {
+                const { mover, groupper } = getMoverGroupper(node);
+                if (mover && mover !== this) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                const groupperFirstFocusable = groupper?.getFirst(true);
+                if (groupper &&
+                    groupper.getElement() !== node &&
+                    groupperFirstFocusable &&
+                    groupperFirstFocusable !== node) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                if (tabsterFocusable.isFocusable(node)) {
+                    setElement(node);
+                }
+                return NodeFilter.FILTER_SKIP;
+            });
+            if (walker) {
+                walker.currentNode = element;
+                while (walker.nextNode()) {
+                    /* Iterating for the sake of calling processNode() callback. */
+                }
+            }
+        };
+        const removeWalk = (element) => {
+            const current = allElements.get(element);
+            if (current) {
+                setElement(element, true);
+            }
+            for (let el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getFirstElementChild(element); el; el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getNextElementSibling(el)) {
+                removeWalk(el);
+            }
+        };
+        const requestUpdate = () => {
+            if (!this._updateTimer && updateQueue.length) {
+                this._updateTimer = win.setTimeout(() => {
+                    delete this._updateTimer;
+                    for (const { element, type } of updateQueue) {
+                        switch (type) {
+                            case _moverUpdateAttr:
+                                updateElement(element);
+                                break;
+                            case _moverUpdateAdd:
+                                addNewElements(element);
+                                break;
+                            case _moverUpdateRemove:
+                                removeWalk(element);
+                                break;
+                        }
+                    }
+                    updateQueue = this._updateQueue = [];
+                }, 0);
+            }
+        };
+        const getMoverGroupper = (element) => {
+            const ret = {};
+            for (let el = element; el; el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getParentElement(el)) {
+                const toe = (0,_Instance_js__WEBPACK_IMPORTED_MODULE_2__.getTabsterOnElement)(this._tabster, el);
+                if (toe) {
+                    if (toe.groupper && !ret.groupper) {
+                        ret.groupper = toe.groupper;
+                    }
+                    if (toe.mover) {
+                        ret.mover = toe.mover;
+                        break;
+                    }
+                }
+            }
+            return ret;
+        };
+        updateQueue.push({ element, type: _moverUpdateAdd });
+        requestUpdate();
+        observer.observe(element, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["tabindex"],
+        });
+        this._unobserve = () => {
+            observer.disconnect();
+        };
+    }
+    getState(element) {
+        const id = (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.getElementUId)(this._win, element);
+        if (id in this._visible) {
+            const visibility = this._visible[id] || _Consts_js__WEBPACK_IMPORTED_MODULE_5__.Visibilities.Invisible;
+            const isCurrent = this._current
+                ? this._current.get() === element
+                : undefined;
+            return {
+                isCurrent,
+                visibility,
+            };
+        }
+        return undefined;
+    }
+}
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function validateMoverProps(props) {
+    // TODO: Implement validation.
+}
+/**
+ * Calculates distance between two rectangles.
+ *
+ * @param ax1 first rectangle left
+ * @param ay1 first rectangle top
+ * @param ax2 first rectangle right
+ * @param ay2 first rectangle bottom
+ * @param bx1 second rectangle left
+ * @param by1 second rectangle top
+ * @param bx2 second rectangle right
+ * @param by2 second rectangle bottom
+ * @returns number, shortest distance between the rectangles.
+ */
+function getDistance(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+    const xDistance = ax2 < bx1 ? bx1 - ax2 : bx2 < ax1 ? ax1 - bx2 : 0;
+    const yDistance = ay2 < by1 ? by1 - ay2 : by2 < ay1 ? ay1 - by2 : 0;
+    return xDistance === 0
+        ? yDistance
+        : yDistance === 0
+            ? xDistance
+            : Math.sqrt(xDistance * xDistance + yDistance * yDistance);
+}
+class MoverAPI {
+    constructor(tabster, getWindow) {
+        this._init = () => {
+            const win = this._win();
+            (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.addListener)(win, "keydown", this._onKeyDown, true);
+            (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.addListener)(win, _Events_js__WEBPACK_IMPORTED_MODULE_6__.MoverMoveFocusEventName, this._onMoveFocus);
+            (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.addListener)(win, _Events_js__WEBPACK_IMPORTED_MODULE_6__.MoverMemorizedElementEventName, this._onMemorizedElement);
+            this._tabster.focusedElement.subscribe(this._onFocus);
+        };
+        this._onMoverDispose = (mover) => {
+            delete this._movers[mover.id];
+        };
+        this._onFocus = (element) => {
+            // When something in the app gets focused, we are making sure that
+            // the relevant context Mover is aware of it.
+            // Looking for the relevant context Mover from the currently
+            // focused element parent, not from the element itself, because the
+            // Mover element itself cannot be its own current (but might be
+            // current for its parent Mover).
+            let currentFocusableElement = element;
+            let deepestFocusableElement = element;
+            for (let el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getParentElement(element); el; el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getParentElement(el)) {
+                // We go through all Movers up from the focused element and
+                // set their current element to the deepest focusable of that
+                // Mover.
+                const mover = (0,_Instance_js__WEBPACK_IMPORTED_MODULE_2__.getTabsterOnElement)(this._tabster, el)?.mover;
+                if (mover) {
+                    mover.setCurrent(deepestFocusableElement);
+                    currentFocusableElement = undefined;
+                }
+                if (!currentFocusableElement &&
+                    this._tabster.focusable.isFocusable(el)) {
+                    currentFocusableElement = deepestFocusableElement = el;
+                }
+            }
+        };
+        this._onKeyDown = async (event) => {
+            if (this._ignoredInputTimer) {
+                this._win().clearTimeout(this._ignoredInputTimer);
+                delete this._ignoredInputTimer;
+            }
+            this._ignoredInputResolve?.(false);
+            // Give a chance to other listeners to handle the event (for example,
+            // to scroll instead of moving focus).
+            if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) {
+                return;
+            }
+            const key = event.key;
+            let moverKey;
+            if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowDown) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowDown;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowRight) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowRight;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowUp) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowUp;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowLeft) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowLeft;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.PageDown) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.PageDown;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.PageUp) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.PageUp;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.Home) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.Home;
+            }
+            else if (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.End) {
+                moverKey = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.End;
+            }
+            if (!moverKey) {
+                return;
+            }
+            const focused = this._tabster.focusedElement.getFocusedElement();
+            if (!focused || (await this._isIgnoredInput(focused, key))) {
+                return;
+            }
+            this._moveFocus(focused, moverKey, event);
+        };
+        this._onMoveFocus = (e) => {
+            const element = e.composedPath()[0];
+            const key = e.detail?.key;
+            if (element && key !== undefined && !e.defaultPrevented) {
+                this._moveFocus(element, key);
+                e.stopImmediatePropagation();
+            }
+        };
+        this._onMemorizedElement = (e) => {
+            const target = e.composedPath()[0];
+            let memorizedElement = e.detail?.memorizedElement;
+            if (target) {
+                const ctx = _Root_js__WEBPACK_IMPORTED_MODULE_4__.RootAPI.getTabsterContext(this._tabster, target);
+                const mover = ctx?.mover;
+                if (mover) {
+                    if (memorizedElement &&
+                        !_DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.nodeContains(mover.getElement(), memorizedElement)) {
+                        memorizedElement = undefined;
+                    }
+                    mover.setCurrent(memorizedElement);
+                    e.stopImmediatePropagation();
+                }
+            }
+        };
+        this._tabster = tabster;
+        this._win = getWindow;
+        this._movers = {};
+        tabster.queueInit(this._init);
+    }
+    dispose() {
+        const win = this._win();
+        this._tabster.focusedElement.unsubscribe(this._onFocus);
+        this._ignoredInputResolve?.(false);
+        if (this._ignoredInputTimer) {
+            win.clearTimeout(this._ignoredInputTimer);
+            delete this._ignoredInputTimer;
+        }
+        (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.removeListener)(win, "keydown", this._onKeyDown, true);
+        (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.removeListener)(win, _Events_js__WEBPACK_IMPORTED_MODULE_6__.MoverMoveFocusEventName, this._onMoveFocus);
+        (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.removeListener)(win, _Events_js__WEBPACK_IMPORTED_MODULE_6__.MoverMemorizedElementEventName, this._onMemorizedElement);
+        Object.keys(this._movers).forEach((moverId) => {
+            if (this._movers[moverId]) {
+                this._movers[moverId].dispose();
+                delete this._movers[moverId];
+            }
+        });
+    }
+    createMover(element, props, sys) {
+        if ((true)) {
+            validateMoverProps(props);
+        }
+        const newMover = new Mover(this._tabster, element, this._onMoverDispose, props, sys);
+        this._movers[newMover.id] = newMover;
+        return newMover;
+    }
+    moveFocus(fromElement, key) {
+        return this._moveFocus(fromElement, key);
+    }
+    _moveFocus(fromElement, key, relatedEvent) {
+        const tabster = this._tabster;
+        const ctx = _Root_js__WEBPACK_IMPORTED_MODULE_4__.RootAPI.getTabsterContext(tabster, fromElement, {
+            checkRtl: true,
+        });
+        if (!ctx ||
+            !ctx.mover ||
+            ctx.excludedFromMover ||
+            (relatedEvent && ctx.ignoreKeydown(relatedEvent))) {
+            return null;
+        }
+        const mover = ctx.mover;
+        const container = mover.getElement();
+        if (ctx.groupperBeforeMover) {
+            const groupper = ctx.groupper;
+            if (groupper && !groupper.isActive(true)) {
+                // For the cases when we have Mover/Active Groupper/Inactive Groupper, we need to check
+                // the grouppers between the current element and the current mover.
+                for (let el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getParentElement(groupper.getElement()); el && el !== container; el = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getParentElement(el)) {
+                    if ((0,_Instance_js__WEBPACK_IMPORTED_MODULE_2__.getTabsterOnElement)(tabster, el)?.groupper?.isActive(true)) {
+                        return null;
+                    }
+                }
+            }
+            else {
+                return null;
+            }
+        }
+        if (!container) {
+            return null;
+        }
+        const focusable = tabster.focusable;
+        const moverProps = mover.getProps();
+        const direction = moverProps.direction || _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverDirections.Both;
+        const isBoth = direction === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverDirections.Both;
+        const isVertical = isBoth || direction === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverDirections.Vertical;
+        const isHorizontal = isBoth || direction === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverDirections.Horizontal;
+        const isGridLinear = direction === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverDirections.GridLinear;
+        const isGrid = isGridLinear || direction === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverDirections.Grid;
+        const isCyclic = moverProps.cyclic;
+        let next;
+        let scrollIntoViewArg;
+        let focusedElementRect;
+        let focusedElementX1 = 0;
+        let focusedElementX2 = 0;
+        if (isGrid) {
+            focusedElementRect = fromElement.getBoundingClientRect();
+            focusedElementX1 = Math.ceil(focusedElementRect.left);
+            focusedElementX2 = Math.floor(focusedElementRect.right);
+        }
+        if (ctx.rtl) {
+            if (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowRight) {
+                key = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowLeft;
+            }
+            else if (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowLeft) {
+                key = _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowRight;
+            }
+        }
+        if ((key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowDown && isVertical) ||
+            (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowRight && (isHorizontal || isGrid))) {
+            next = focusable.findNext({
+                currentElement: fromElement,
+                container,
+                useActiveModalizer: true,
+            });
+            if (next && isGrid) {
+                const nextElementX1 = Math.ceil(next.getBoundingClientRect().left);
+                if (!isGridLinear && focusedElementX2 > nextElementX1) {
+                    next = undefined;
+                }
+            }
+            else if (!next && isCyclic) {
+                next = focusable.findFirst({
+                    container,
+                    useActiveModalizer: true,
+                });
+            }
+        }
+        else if ((key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowUp && isVertical) ||
+            (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowLeft && (isHorizontal || isGrid))) {
+            next = focusable.findPrev({
+                currentElement: fromElement,
+                container,
+                useActiveModalizer: true,
+            });
+            if (next && isGrid) {
+                const nextElementX2 = Math.floor(next.getBoundingClientRect().right);
+                if (!isGridLinear && nextElementX2 > focusedElementX1) {
+                    next = undefined;
+                }
+            }
+            else if (!next && isCyclic) {
+                next = focusable.findLast({
+                    container,
+                    useActiveModalizer: true,
+                });
+            }
+        }
+        else if (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.Home) {
+            if (isGrid) {
+                focusable.findElement({
+                    container,
+                    currentElement: fromElement,
+                    useActiveModalizer: true,
+                    isBackward: true,
+                    acceptCondition: (el) => {
+                        if (!focusable.isFocusable(el)) {
+                            return false;
+                        }
+                        const nextElementX1 = Math.ceil(el.getBoundingClientRect().left ?? 0);
+                        if (el !== fromElement &&
+                            focusedElementX1 <= nextElementX1) {
+                            return true;
+                        }
+                        next = el;
+                        return false;
+                    },
+                });
+            }
+            else {
+                next = focusable.findFirst({
+                    container,
+                    useActiveModalizer: true,
+                });
+            }
+        }
+        else if (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.End) {
+            if (isGrid) {
+                focusable.findElement({
+                    container,
+                    currentElement: fromElement,
+                    useActiveModalizer: true,
+                    acceptCondition: (el) => {
+                        if (!focusable.isFocusable(el)) {
+                            return false;
+                        }
+                        const nextElementX1 = Math.ceil(el.getBoundingClientRect().left ?? 0);
+                        if (el !== fromElement &&
+                            focusedElementX1 >= nextElementX1) {
+                            return true;
+                        }
+                        next = el;
+                        return false;
+                    },
+                });
+            }
+            else {
+                next = focusable.findLast({
+                    container,
+                    useActiveModalizer: true,
+                });
+            }
+        }
+        else if (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.PageUp) {
+            focusable.findElement({
+                currentElement: fromElement,
+                container,
+                useActiveModalizer: true,
+                isBackward: true,
+                acceptCondition: (el) => {
+                    if (!focusable.isFocusable(el)) {
+                        return false;
+                    }
+                    if ((0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.isElementVerticallyVisibleInContainer)(this._win, el, mover.visibilityTolerance)) {
+                        next = el;
+                        return false;
+                    }
+                    return true;
+                },
+            });
+            // will be on the first column move forward and preserve previous column
+            if (isGrid && next) {
+                const firstColumnX1 = Math.ceil(next.getBoundingClientRect().left);
+                focusable.findElement({
+                    currentElement: next,
+                    container,
+                    useActiveModalizer: true,
+                    acceptCondition: (el) => {
+                        if (!focusable.isFocusable(el)) {
+                            return false;
+                        }
+                        const nextElementX1 = Math.ceil(el.getBoundingClientRect().left);
+                        if (focusedElementX1 < nextElementX1 ||
+                            firstColumnX1 >= nextElementX1) {
+                            return true;
+                        }
+                        next = el;
+                        return false;
+                    },
+                });
+            }
+            scrollIntoViewArg = false;
+        }
+        else if (key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.PageDown) {
+            focusable.findElement({
+                currentElement: fromElement,
+                container,
+                useActiveModalizer: true,
+                acceptCondition: (el) => {
+                    if (!focusable.isFocusable(el)) {
+                        return false;
+                    }
+                    if ((0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.isElementVerticallyVisibleInContainer)(this._win, el, mover.visibilityTolerance)) {
+                        next = el;
+                        return false;
+                    }
+                    return true;
+                },
+            });
+            // will be on the last column move backwards and preserve previous column
+            if (isGrid && next) {
+                const lastColumnX1 = Math.ceil(next.getBoundingClientRect().left);
+                focusable.findElement({
+                    currentElement: next,
+                    container,
+                    useActiveModalizer: true,
+                    isBackward: true,
+                    acceptCondition: (el) => {
+                        if (!focusable.isFocusable(el)) {
+                            return false;
+                        }
+                        const nextElementX1 = Math.ceil(el.getBoundingClientRect().left);
+                        if (focusedElementX1 > nextElementX1 ||
+                            lastColumnX1 <= nextElementX1) {
+                            return true;
+                        }
+                        next = el;
+                        return false;
+                    },
+                });
+            }
+            scrollIntoViewArg = true;
+        }
+        else if (isGrid) {
+            const isBackward = key === _Consts_js__WEBPACK_IMPORTED_MODULE_5__.MoverKeys.ArrowUp;
+            const ax1 = focusedElementX1;
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+            const ay1 = Math.ceil(focusedElementRect.top);
+            const ax2 = focusedElementX2;
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+            const ay2 = Math.floor(focusedElementRect.bottom);
+            let targetElement;
+            let lastDistance;
+            let lastIntersection = 0;
+            focusable.findAll({
+                container,
+                currentElement: fromElement,
+                isBackward,
+                onElement: (el) => {
+                    // Find element which has maximal intersection with the focused element horizontally,
+                    // or the closest one.
+                    const rect = el.getBoundingClientRect();
+                    const bx1 = Math.ceil(rect.left);
+                    const by1 = Math.ceil(rect.top);
+                    const bx2 = Math.floor(rect.right);
+                    const by2 = Math.floor(rect.bottom);
+                    if ((isBackward && ay1 < by2) ||
+                        (!isBackward && ay2 > by1)) {
+                        // Only consider elements which are below/above curretly focused.
+                        return true;
+                    }
+                    const xIntersectionWidth = Math.ceil(Math.min(ax2, bx2)) -
+                        Math.floor(Math.max(ax1, bx1));
+                    const minWidth = Math.ceil(Math.min(ax2 - ax1, bx2 - bx1));
+                    if (xIntersectionWidth > 0 &&
+                        minWidth >= xIntersectionWidth) {
+                        // Element intersects with the focused element on X axis.
+                        const intersection = xIntersectionWidth / minWidth;
+                        if (intersection > lastIntersection) {
+                            targetElement = el;
+                            lastIntersection = intersection;
+                        }
+                    }
+                    else if (lastIntersection === 0) {
+                        // If we didn't have intersection, try just the closest one.
+                        const distance = getDistance(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2);
+                        if (lastDistance === undefined ||
+                            distance < lastDistance) {
+                            lastDistance = distance;
+                            targetElement = el;
+                        }
+                    }
+                    else if (lastIntersection > 0) {
+                        // Element doesn't intersect, but we had intersection already, stop search.
+                        return false;
+                    }
+                    return true;
+                },
+            });
+            next = targetElement;
+        }
+        if (next &&
+            (!relatedEvent ||
+                (relatedEvent &&
+                    (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.dispatchEvent)(container, new _Events_js__WEBPACK_IMPORTED_MODULE_6__.TabsterMoveFocusEvent({
+                        by: "mover",
+                        owner: container,
+                        next,
+                        relatedEvent,
+                    }))))) {
+            if (scrollIntoViewArg !== undefined) {
+                (0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.scrollIntoView)(this._win, next, scrollIntoViewArg);
+            }
+            if (relatedEvent) {
+                relatedEvent.preventDefault();
+                relatedEvent.stopImmediatePropagation();
+            }
+            (0,keyborg__WEBPACK_IMPORTED_MODULE_0__.nativeFocus)(next);
+            return next;
+        }
+        return null;
+    }
+    async _isIgnoredInput(element, key) {
+        if (element.getAttribute("aria-expanded") === "true" &&
+            (element.hasAttribute("aria-activedescendant") ||
+                element.getAttribute("role") === "combobox")) {
+            // It is likely a combobox with expanded options and arrow keys are
+            // controlled by it.
+            return true;
+        }
+        if ((0,_Utils_js__WEBPACK_IMPORTED_MODULE_8__.matchesSelector)(element, _inputSelector)) {
+            let selectionStart = 0;
+            let selectionEnd = 0;
+            let textLength = 0;
+            let asyncRet;
+            if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+                const type = element.type;
+                const value = element.value;
+                textLength = (value || "").length;
+                if (type === "email" || type === "number") {
+                    // For these types Chromium doesn't provide selectionStart and selectionEnd.
+                    // Hence the ugly workaround to find if the caret position is changed with
+                    // the keypress.
+                    // TODO: Have a look at range, week, time, time, date, datetime-local.
+                    if (textLength) {
+                        const selection = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getSelection(element);
+                        if (selection) {
+                            const initialLength = selection.toString().length;
+                            const isBackward = key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowLeft || key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowUp;
+                            selection.modify("extend", isBackward ? "backward" : "forward", "character");
+                            if (initialLength !== selection.toString().length) {
+                                // The caret is moved, so, we're not on the edge of the value.
+                                // Restore original selection.
+                                selection.modify("extend", isBackward ? "forward" : "backward", "character");
+                                return true;
+                            }
+                            else {
+                                textLength = 0;
+                            }
+                        }
+                    }
+                }
+                else {
+                    const selStart = element
+                        .selectionStart;
+                    if (selStart === null) {
+                        // Do not ignore not text editable inputs like checkboxes and radios (but ignore hidden).
+                        return type === "hidden";
+                    }
+                    selectionStart = selStart || 0;
+                    selectionEnd =
+                        element.selectionEnd || 0;
+                }
+            }
+            else if (element.contentEditable === "true") {
+                asyncRet = new Promise((resolve) => {
+                    this._ignoredInputResolve = (value) => {
+                        delete this._ignoredInputResolve;
+                        resolve(value);
+                    };
+                    const win = this._win();
+                    if (this._ignoredInputTimer) {
+                        win.clearTimeout(this._ignoredInputTimer);
+                    }
+                    const { anchorNode: prevAnchorNode, focusNode: prevFocusNode, anchorOffset: prevAnchorOffset, focusOffset: prevFocusOffset, } = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getSelection(element) || {};
+                    // Get selection gives incorrect value if we call it syncronously onKeyDown.
+                    this._ignoredInputTimer = win.setTimeout(() => {
+                        delete this._ignoredInputTimer;
+                        const { anchorNode, focusNode, anchorOffset, focusOffset, } = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getSelection(element) || {};
+                        if (anchorNode !== prevAnchorNode ||
+                            focusNode !== prevFocusNode ||
+                            anchorOffset !== prevAnchorOffset ||
+                            focusOffset !== prevFocusOffset) {
+                            this._ignoredInputResolve?.(false);
+                            return;
+                        }
+                        selectionStart = anchorOffset || 0;
+                        selectionEnd = focusOffset || 0;
+                        textLength = element.textContent?.length || 0;
+                        if (anchorNode && focusNode) {
+                            if (_DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.nodeContains(element, anchorNode) &&
+                                _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.nodeContains(element, focusNode)) {
+                                if (anchorNode !== element) {
+                                    let anchorFound = false;
+                                    const addOffsets = (node) => {
+                                        if (node === anchorNode) {
+                                            anchorFound = true;
+                                        }
+                                        else if (node === focusNode) {
+                                            return true;
+                                        }
+                                        const nodeText = node.textContent;
+                                        if (nodeText &&
+                                            !_DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getFirstChild(node)) {
+                                            const len = nodeText.length;
+                                            if (anchorFound) {
+                                                if (focusNode !== anchorNode) {
+                                                    selectionEnd += len;
+                                                }
+                                            }
+                                            else {
+                                                selectionStart += len;
+                                                selectionEnd += len;
+                                            }
+                                        }
+                                        let stop = false;
+                                        for (let e = _DOMAPI_js__WEBPACK_IMPORTED_MODULE_9__.dom.getFirstChild(node); e && !stop; e = e.nextSibling) {
+                                            stop = addOffsets(e);
+                                        }
+                                        return stop;
+                                    };
+                                    addOffsets(element);
+                                }
+                            }
+                        }
+                        this._ignoredInputResolve?.(true);
+                    }, 0);
+                });
+            }
+            if (asyncRet && !(await asyncRet)) {
+                return true;
+            }
+            if (selectionStart !== selectionEnd) {
+                return true;
+            }
+            if (selectionStart > 0 &&
+                (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowLeft ||
+                    key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowUp ||
+                    key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.Home)) {
+                return true;
+            }
+            if (selectionStart < textLength &&
+                (key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowRight ||
+                    key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.ArrowDown ||
+                    key === _Keys_js__WEBPACK_IMPORTED_MODULE_3__.Keys.End)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+//# sourceMappingURL=Mover.js.map
+
+/***/ }),
+
 /***/ "./node_modules/tabster/dist/esm/MutationEvent.js":
 /*!********************************************************!*\
   !*** ./node_modules/tabster/dist/esm/MutationEvent.js ***!
@@ -69845,6 +73448,45 @@ function dispatchEvent(target, event) {
  * @returns Dummy input container element (if the passed element is a dummy input) or null.
  */
 //# sourceMappingURL=Utils.js.map
+
+/***/ }),
+
+/***/ "./node_modules/tabster/dist/esm/get/getMover.js":
+/*!*******************************************************!*\
+  !*** ./node_modules/tabster/dist/esm/get/getMover.js ***!
+  \*******************************************************/
+/***/ (function(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getMover: function() { return /* binding */ getMover; }
+/* harmony export */ });
+/* harmony import */ var _Mover_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../Mover.js */ "./node_modules/tabster/dist/esm/Mover.js");
+/*!
+ * Copyright (c) Microsoft Corporation. All rights reserved.
+ * Licensed under the MIT License.
+ */
+
+/**
+ * Creates a new mover instance or returns an existing one
+ * @param tabster Tabster instance
+ */
+function getMover(tabster) {
+    const tabsterCore = tabster.core;
+    if (!tabsterCore.mover) {
+        const api = new _Mover_js__WEBPACK_IMPORTED_MODULE_0__.MoverAPI(tabsterCore, tabsterCore.getWindow);
+        tabsterCore.mover = api;
+        tabsterCore.attrHandlers.set("mover", (element, existingMover, newProps, _oldProps, sys) => {
+            if (existingMover) {
+                existingMover.setProps(newProps);
+                return existingMover;
+            }
+            return api.createMover(element, newProps, sys);
+        });
+    }
+    return tabsterCore.mover;
+}
+//# sourceMappingURL=getMover.js.map
 
 /***/ })
 

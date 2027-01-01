@@ -1,3 +1,5 @@
+import { generateScript, type ScriptOption, type ScriptTableData } from "./scriptGenerators";
+
 export type WorksheetVisibility = "Visible" | "Hidden" | "VeryHidden";
 
 export interface WorksheetInfo {
@@ -9,6 +11,72 @@ export interface WorksheetInfo {
 }
 
 const cleanedCellColor = "#87CEEB";
+
+export async function generateSelectedTableScript(option: ScriptOption): Promise<string> {
+  return Excel.run(async (context) => {
+    const activeCell = context.workbook.getActiveCell();
+    activeCell.load("rowIndex,columnIndex");
+    const tables = activeCell.getTables();
+    tables.load("items/name");
+    await context.sync();
+
+    const candidates = tables.items.map((table) => {
+      const range = table.getRange();
+      range.load("rowIndex,columnIndex,rowCount,columnCount");
+      table.rows.load("count");
+      return { table, range };
+    });
+    await context.sync();
+
+    const selected = candidates.find(
+      ({ range }) =>
+        activeCell.rowIndex >= range.rowIndex &&
+        activeCell.rowIndex < range.rowIndex + range.rowCount &&
+        activeCell.columnIndex >= range.columnIndex &&
+        activeCell.columnIndex < range.columnIndex + range.columnCount
+    );
+    if (!selected) {
+      throw new Error("Select a cell inside an Excel table before generating a script.");
+    }
+    if (selected.table.rows.count === 0) {
+      throw new Error("The selected table has no data rows.");
+    }
+
+    const headerRange = selected.table.getHeaderRowRange();
+    const bodyRange = selected.table.getDataBodyRange();
+    headerRange.load("values");
+    bodyRange.load("values");
+    await context.sync();
+
+    const headers = headerRange.values[0].map((value) => String(value ?? ""));
+    const sourceIndexes = headers
+      .map((header, index) => ({ header, index }))
+      .filter(({ header }) => !isGeneratedScriptColumn(header));
+    const tableData: ScriptTableData = {
+      headers: sourceIndexes.map(({ header }) => header),
+      rows: bodyRange.values.map((row) =>
+        sourceIndexes.map(({ index }) => toScriptCellValue(row[index]))
+      ),
+    };
+
+    return generateScript(option, tableData);
+  });
+}
+
+function isGeneratedScriptColumn(header: string): boolean {
+  return (
+    /^SCRIPT$/i.test(header.trim()) ||
+    /^DAX DATATABLE SCRIPT$/i.test(header.trim()) ||
+    /^SELECT .* FROM \(VALUES$/i.test(header.trim())
+  );
+}
+
+function toScriptCellValue(value: unknown): string | number | boolean | null {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value === "string" || typeof value === "boolean") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  return String(value);
+}
 
 export async function listWorksheets(): Promise<WorksheetInfo[]> {
   return Excel.run(async (context) => {

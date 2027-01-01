@@ -1,14 +1,14 @@
 # Excel Script Tools Web Add-in
 
-`ExcelScriptToolsWeb` is the modern Office.js migration project for the existing Script Help Excel VSTO add-in. It is developed alongside the .NET Framework 4.8 VSTO project; the VSTO project and the repository-root README are intentionally unchanged.
+`ExcelScriptToolsWeb` is the modern Office.js migration project for the existing Script Tools Excel VSTO add-in. It is developed alongside the .NET Framework 4.8 VSTO project; the VSTO project and the repository-root README are intentionally unchanged.
 
-This is an incremental migration, not a feature-complete replacement. The current web add-in includes worksheet management and table data cleaning/formatting tools. The feature inventory, compatibility decisions, and remaining work are tracked in [FEATURE-PARITY.md](FEATURE-PARITY.md).
+This is an incremental migration, not a feature-complete replacement. The current web add-in includes worksheet management, table data cleaning/formatting, and 22 script-generation options. Formula options render copyable script text from the active table; they do not write generated formulas into workbook cells. The feature inventory, compatibility decisions, and remaining work are tracked in [FEATURE-PARITY.md](FEATURE-PARITY.md).
 
 ## Architecture
 
-- `manifest.xml` is the Excel add-in-only XML manifest. It declares a Script Help custom Ribbon tab and opens the React task pane.
-- `src/taskpane/components/App.tsx` contains worksheet management and table data-tool UI, built with React and Fluent UI.
-- `src/taskpane/taskpane.ts` contains worksheet and table operations through the Excel JavaScript API, isolated from the UI.
+- `manifest.xml` is the Excel add-in-only XML manifest. It declares a Script Tools custom Ribbon tab and opens the React task pane.
+- `src/taskpane/components/App.tsx` contains worksheet management, data-tool, and script-generation UI, built with React and Fluent UI.
+- `src/taskpane/taskpane.ts` contains worksheet/table operations and reads the active table for script generation through the Excel JavaScript API.
 - `webpack.config.js` builds the task pane and copies manifest/assets. HTTPS is used for local development. A production build requires an explicit HTTPS hosting URL.
 - No API/backend is included: the current features operate directly on the workbook. Add a C# API or shared .NET library only if later migrations require capabilities that cannot safely or practically run in Office.js.
 
