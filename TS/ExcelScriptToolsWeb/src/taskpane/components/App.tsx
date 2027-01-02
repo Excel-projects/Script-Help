@@ -58,10 +58,11 @@ const useStyles = makeStyles({
     display: "grid",
     gridTemplateColumns: "minmax(150px, 1fr) minmax(110px, auto) minmax(0, 1fr)",
     alignItems: "center",
-    gap: "12px",
+    columnGap: 0,
+    rowGap: "12px",
   },
   toolButton: { width: "100%" },
-  toolInputLabel: { whiteSpace: "nowrap" },
+  toolInputLabel: { marginLeft: "12px", whiteSpace: "nowrap" },
   formulaSelectionRow: { display: "flex", gap: "12px", alignItems: "center" },
   formulaDropdown: { flexGrow: 1 },
   scriptPreview: {
@@ -78,6 +79,12 @@ const useStyles = makeStyles({
   },
   input: { backgroundColor: tokens.colorNeutralBackground2 },
   table: { width: "100%", tableLayout: "fixed" },
+  worksheetNameCell: {
+    minWidth: 0,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
   activeRow: { backgroundColor: tokens.colorNeutralBackground1Hover },
   visibilityCell: { width: "160px", boxSizing: "border-box" },
   visibilityDropdown: { width: "100%", minWidth: 0 },
@@ -116,7 +123,7 @@ const formulaOptions: Array<{ label: string; value: ScriptOption }> = [
 
 export default function App(): React.JSX.Element {
   const styles = useStyles();
-  const [view, setView] = React.useState<View>("worksheets");
+  const [view, setView] = React.useState<View>("data");
   const [worksheets, setWorksheets] = React.useState<WorksheetInfo[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [busy, setBusy] = React.useState(false);
@@ -219,9 +226,9 @@ export default function App(): React.JSX.Element {
           }
         }}
       >
-        <Tab className={styles.navigationTab} value="worksheets">Manage</Tab>
         <Tab className={styles.navigationTab} value="data">Transform</Tab>
         <Tab className={styles.navigationTab} value="formulas">Code</Tab>
+        <Tab className={styles.navigationTab} value="worksheets">Manage</Tab>
       </TabList>
       {error && (
         <MessageBar intent="error">
@@ -282,7 +289,10 @@ export default function App(): React.JSX.Element {
                     key={worksheet.id}
                     className={worksheet.isActive ? styles.activeRow : undefined}
                   >
-                    <TableCell>
+                    <TableCell
+                      className={styles.worksheetNameCell}
+                      title={`${worksheet.name}${worksheet.isActive ? " (active)" : ""}`}
+                    >
                       {worksheet.name}
                       {worksheet.isActive ? " (active)" : ""}
                     </TableCell>

@@ -23,7 +23,7 @@ The Office.js requirement set in the manifest is ExcelApi 1.9. Listing, activati
 
 ## Install and validate
 
-From `CS\ExcelScriptToolsWeb`:
+From `TS\ExcelScriptToolsWeb`:
 
 ```powershell
 npm install
@@ -42,7 +42,7 @@ npm run build:dev
 npm start
 ```
 
-The Office add-in debugging tool starts the HTTPS dev server and sideloads `manifest.xml` into Excel. In Visual Studio, open `CS\ExcelScriptTools.sln`, select `ExcelScriptToolsWeb` as the startup project, and start debugging. `ExcelScriptToolsWeb.esproj` uses the same npm start command and a development build command.
+The Office add-in debugging tool starts the HTTPS dev server and sideloads `manifest.xml` into Excel. In Visual Studio, open `TS\ExcelScriptToolsWeb\ExcelScriptToolsWeb.slnx`, select `ExcelScriptToolsWeb` as the startup project, and start debugging. `ExcelScriptToolsWeb.esproj` uses the same npm start command and a development build command.
 
 Stop the sideloaded add-in with:
 
