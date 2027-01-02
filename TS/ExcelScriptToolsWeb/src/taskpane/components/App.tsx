@@ -1,6 +1,7 @@
 import * as React from "react";
 import {
   Button,
+  Combobox,
   Dropdown,
   Field,
   Input,
@@ -38,7 +39,21 @@ import {
   type WorksheetVisibility,
 } from "../taskpane";
 import type { ScriptOption } from "../scriptGenerators";
-import { BookInformationRegular, BugRegular } from "@fluentui/react-icons";
+import {
+  ArrowEnterRegular,
+  ArrowSortUpLinesRegular,
+  ArrowSyncRegular,
+  ArrowSplitRegular,
+  ArrowSwapRegular,
+  BookInformationRegular,
+  BugRegular,
+  BroomRegular,
+  CalendarDateRegular,
+  ClockRegular,
+  CopyRegular,
+  EraserRegular,
+  PlayRegular,
+} from "@fluentui/react-icons";
 import { highlightScript } from "../syntaxHighlighting";
 
 declare const __APP_METADATA__: {
@@ -62,29 +77,40 @@ const useStyles = makeStyles({
     fontSize: "16px",
     fontWeight: tokens.fontWeightBold,
   },
-  helpSection: { display: "grid", gap: "20px", minWidth: 0 },
+  helpSection: { display: "grid", gap: "12px", minWidth: 0 },
   helpDescription: {
     display: "block",
     marginTop: "4px",
     color: tokens.colorNeutralForeground2,
     overflowWrap: "anywhere",
   },
+  helpInformation: {
+    display: "grid",
+    gridTemplateColumns: "64px minmax(0, 1fr)",
+    alignItems: "center",
+    gap: "12px",
+    padding: "12px",
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: "#E3F3DD",
+  },
+  helpLogo: { width: "64px", height: "64px", objectFit: "contain" },
   appMetadata: {
     display: "grid",
     gridTemplateColumns: "max-content minmax(0, 1fr)",
     gap: "8px 16px",
     padding: "16px",
     borderRadius: tokens.borderRadiusMedium,
-    backgroundColor: tokens.colorNeutralBackground2,
+    backgroundColor: "#E3F3DD",
   },
   metadataLabel: { color: tokens.colorNeutralForeground2 },
   metadataValue: { fontWeight: tokens.fontWeightMedium, overflowWrap: "anywhere" },
-  copyright: { display: "block", marginTop: "8px", color: tokens.colorNeutralForeground2 },
+  copyright: { display: "block", marginTop: 0, color: tokens.colorNeutralForeground2 },
   helpActions: { display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "12px" },
   helpAction: { flex: "1 1 140px", minWidth: 0 },
   settingsSection: {
     display: "grid",
-    gap: "8px",
+    gap: "4px",
     borderTop: `1px solid ${tokens.colorNeutralStroke2}`,
     paddingTop: "16px",
   },
@@ -99,22 +125,27 @@ const useStyles = makeStyles({
   },
   settingsRowLast: { borderBottom: 0 },
   settingsSwitch: { justifySelf: "end" },
-  toolbar: { display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" },
+  toolbar: { display: "flex", gap: "8px", marginBottom: "12px", paddingTop: "12px", flexWrap: "wrap" },
   section: { display: "grid", gap: "16px" },
   scriptResult: { display: "grid", gap: 0 },
   scriptActions: { display: "flex", gap: "8px" },
   toolRows: { display: "grid", gap: "12px" },
   toolRow: {
     display: "grid",
-    gridTemplateColumns: "minmax(150px, 1fr) minmax(110px, auto) minmax(0, 1fr)",
+    gridTemplateColumns: "minmax(150px, 1fr) minmax(0, 1fr)",
     alignItems: "center",
-    columnGap: 0,
+    columnGap: "12px",
     rowGap: "12px",
   },
   toolButton: { width: "100%" },
-  toolInputLabel: { marginLeft: "12px", whiteSpace: "nowrap" },
   formulaSelectionRow: { display: "flex", gap: "12px", alignItems: "center", flexWrap: "wrap" },
-  formulaDropdown: { flex: "1 1 180px", minWidth: 0 },
+  formulaDropdown: {
+    flex: "0 1 220px",
+    width: "220px",
+    maxWidth: "100%",
+    minWidth: 0,
+    boxSizing: "border-box",
+  },
   tableAliasInput: { flex: "0 1 140px", minWidth: "100px" },
   scriptPreview: {
     whiteSpace: "pre-wrap",
@@ -128,7 +159,7 @@ const useStyles = makeStyles({
     fontFamily: "monospace",
     fontSize: "12px",
   },
-  input: { backgroundColor: tokens.colorNeutralBackground2 },
+  input: { width: "100%", minWidth: 0, backgroundColor: tokens.colorNeutralBackground2 },
   table: { width: "100%", tableLayout: "fixed" },
   worksheetNameCell: {
     minWidth: 0,
@@ -143,6 +174,7 @@ const useStyles = makeStyles({
   activateButton: { marginRight: "8px" },
   empty: { marginTop: "16px" },
   hint: { color: tokens.colorNeutralForeground2 },
+  manageDescription: { display: "block", color: tokens.colorNeutralForeground2 },
 });
 
 type View = "worksheets" | "data" | "formulas" | "help";
@@ -157,6 +189,17 @@ const defaultScriptTypeSettings: ScriptTypeSettings = {
   Code: true,
 };
 const scriptTypeCategories: ScriptTypeCategory[] = ["DQL", "T-SQL", "PL/SQL", "Code"];
+
+const dateFormatOptions = [
+  "d-mmm",
+  "d-mmm-yy",
+  "d/mm/yyyy",
+  "dd-mmm-yyyy",
+  "dd-mmm-yyyy hh:mm",
+  "mmm-yy",
+  "yyyy-mm-dd",
+];
+const timeFormatOptions = ["h:mm:ss AM/PM", "hh:mm", "hh:mm:ss", "hh:mm:ss.s"];
 
 const formulaOptions: Array<{ label: string; value: ScriptOption }> = [
   { label: "DQL Append", value: "dql-append" },
@@ -332,7 +375,7 @@ export default function App(): React.JSX.Element {
         }}
       >
         <Tab className={styles.navigationTab} value="data">Transform</Tab>
-        <Tab className={styles.navigationTab} value="formulas">Code</Tab>
+        <Tab className={styles.navigationTab} value="formulas">Script</Tab>
         <Tab className={styles.navigationTab} value="worksheets">Manage</Tab>
         <Tab className={styles.navigationTab} value="help">Help</Tab>
       </TabList>
@@ -349,17 +392,25 @@ export default function App(): React.JSX.Element {
 
       {showWorksheets ? (
         <>
+          <Text className={styles.manageDescription}>
+            View, sort, activate, and manage worksheet visibility.
+          </Text>
           <div className={styles.toolbar}>
             <VstoTooltip
               title="Refresh"
               description="Refresh the list of sheets and visibility type"
             >
-              <Button onClick={() => void refresh()} disabled={working}>
+              <Button
+                icon={<ArrowSyncRegular />}
+                onClick={() => void refresh()}
+                disabled={working}
+              >
                 Refresh
               </Button>
             </VstoTooltip>
             <VstoTooltip title="A-Z" description="Sort the sheets by name in A-Z order">
               <Button
+                icon={<ArrowSortUpLinesRegular />}
                 onClick={() => void runWorksheetAction(sortWorksheetsAscending)}
                 disabled={working || hasHiddenWorksheets}
               >
@@ -368,6 +419,7 @@ export default function App(): React.JSX.Element {
             </VstoTooltip>
             <VstoTooltip title="Z-A" description="Sort the sheets by name in Z-A order">
               <Button
+                icon={<ArrowSortUpLinesRegular style={{ transform: "scaleY(-1)" }} />}
                 onClick={() => void runWorksheetAction(sortWorksheetsDescending)}
                 disabled={working || hasHiddenWorksheets}
               >
@@ -431,6 +483,7 @@ export default function App(): React.JSX.Element {
                       >
                         <Button
                           className={styles.activateButton}
+                          icon={<ArrowEnterRegular />}
                           disabled={worksheet.isActive || working || hasHiddenWorksheets}
                           onClick={() =>
                             void runWorksheetAction(() => activateWorksheet(worksheet.id))
@@ -460,6 +513,7 @@ export default function App(): React.JSX.Element {
               >
                 <Button
                   className={styles.toolButton}
+                  icon={<BroomRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(async () => `Cleaned ${await cleanTableData()} cell(s).`)
@@ -476,6 +530,7 @@ export default function App(): React.JSX.Element {
               >
                 <Button
                   className={styles.toolButton}
+                  icon={<ArrowSwapRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(
@@ -487,16 +542,19 @@ export default function App(): React.JSX.Element {
                   Update Blanks
                 </Button>
               </VstoTooltip>
-              <label className={styles.toolInputLabel} htmlFor="replacement-value">
-                Replacement:
-              </label>
-              <Input
-                id="replacement-value"
-                className={styles.input}
-                value={replacement}
-                onChange={(_, data) => setReplacement(data.value)}
-                disabled={working}
-              />
+              <VstoTooltip
+                title="Replacement value"
+                description="Text to insert into blank table cells. The default value is NULL."
+              >
+                <Input
+                  id="replacement-value"
+                  aria-label="Replacement value"
+                  className={styles.input}
+                  value={replacement}
+                  onChange={(_, data) => setReplacement(data.value)}
+                  disabled={working}
+                />
+              </VstoTooltip>
             </div>
             <div className={styles.toolRow}>
               <VstoTooltip
@@ -505,6 +563,7 @@ export default function App(): React.JSX.Element {
               >
                 <Button
                   className={styles.toolButton}
+                  icon={<ArrowSplitRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(
@@ -516,17 +575,20 @@ export default function App(): React.JSX.Element {
                   Separate Values
                 </Button>
               </VstoTooltip>
-              <label className={styles.toolInputLabel} htmlFor="value-delimiter">
-                Delimiter:
-              </label>
-              <Input
-                id="value-delimiter"
-                className={styles.input}
-                value={delimiter}
-                onChange={(_, data) => setDelimiter(data.value)}
-                disabled={working}
-                maxLength={1}
-              />
+              <VstoTooltip
+                title="Delimiter"
+                description="Single character used to split values from the selected table column into separate rows."
+              >
+                <Input
+                  id="value-delimiter"
+                  aria-label="Delimiter"
+                  className={styles.input}
+                  value={delimiter}
+                  onChange={(_, data) => setDelimiter(data.value)}
+                  disabled={working}
+                  maxLength={1}
+                />
+              </VstoTooltip>
             </div>
             <div className={styles.toolRow}>
               <VstoTooltip
@@ -535,6 +597,7 @@ export default function App(): React.JSX.Element {
               >
                 <Button
                   className={styles.toolButton}
+                  icon={<CalendarDateRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(async () => {
@@ -546,16 +609,29 @@ export default function App(): React.JSX.Element {
                   Format Date
                 </Button>
               </VstoTooltip>
-              <label className={styles.toolInputLabel} htmlFor="date-number-format">
-                Format:
-              </label>
-              <Input
-                id="date-number-format"
-                className={styles.input}
-                value={dateFormat}
-                onChange={(_, data) => setDateFormat(data.value)}
-                disabled={working}
-              />
+              <VstoTooltip
+                title="Date format"
+                description="Choose an Excel number format to apply to the selected table column."
+              >
+                <Combobox
+                  id="date-number-format"
+                  aria-label="Date format"
+                  className={styles.input}
+                  freeform
+                  value={dateFormat}
+                  onChange={(event) => setDateFormat(event.currentTarget.value)}
+                  onOptionSelect={(_, data) => {
+                    if (data.optionValue) setDateFormat(data.optionValue);
+                  }}
+                  disabled={working}
+                >
+                  {dateFormatOptions.map((format) => (
+                    <Option key={format} value={format}>
+                      {format}
+                    </Option>
+                  ))}
+                </Combobox>
+              </VstoTooltip>
             </div>
             <div className={styles.toolRow}>
               <VstoTooltip
@@ -564,6 +640,7 @@ export default function App(): React.JSX.Element {
               >
                 <Button
                   className={styles.toolButton}
+                  icon={<ClockRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(async () => {
@@ -575,16 +652,29 @@ export default function App(): React.JSX.Element {
                   Format Time
                 </Button>
               </VstoTooltip>
-              <label className={styles.toolInputLabel} htmlFor="time-number-format">
-                Format:
-              </label>
-              <Input
-                id="time-number-format"
-                className={styles.input}
-                value={timeFormat}
-                onChange={(_, data) => setTimeFormat(data.value)}
-                disabled={working}
-              />
+              <VstoTooltip
+                title="Time format"
+                description="Choose an Excel number format to apply to the selected table column."
+              >
+                <Combobox
+                  id="time-number-format"
+                  aria-label="Time format"
+                  className={styles.input}
+                  freeform
+                  value={timeFormat}
+                  onChange={(event) => setTimeFormat(event.currentTarget.value)}
+                  onOptionSelect={(_, data) => {
+                    if (data.optionValue) setTimeFormat(data.optionValue);
+                  }}
+                  disabled={working}
+                >
+                  {timeFormatOptions.map((format) => (
+                    <Option key={format} value={format}>
+                      {format}
+                    </Option>
+                  ))}
+                </Combobox>
+              </VstoTooltip>
             </div>
             <div className={styles.toolRow}>
               <VstoTooltip
@@ -593,6 +683,7 @@ export default function App(): React.JSX.Element {
               >
                 <Button
                   className={styles.toolButton}
+                  icon={<EraserRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(async () => {
@@ -649,6 +740,7 @@ export default function App(): React.JSX.Element {
             </VstoTooltip>
             <Button
               appearance="primary"
+              icon={<PlayRegular />}
               disabled={working || !selectedFormula || !availableFormulaOptions.some((option) => option.value === selectedFormula)}
               onClick={() => {
                 const option = availableFormulaOptions.find((item) => item.value === selectedFormula);
@@ -663,6 +755,7 @@ export default function App(): React.JSX.Element {
             <div className={styles.scriptResult}>
               <div className={styles.scriptActions}>
                 <Button
+                  icon={<CopyRegular />}
                   disabled={working}
                   onClick={() =>
                     void runDataAction(async () => {
@@ -686,7 +779,8 @@ export default function App(): React.JSX.Element {
         </section>
       ) : (
         <section className={styles.helpSection} aria-label="Help and settings">
-          <div>
+          <div className={styles.helpInformation}>
+            <img className={styles.helpLogo} src="assets/logo-filled.png" alt="Script Tools logo" />
             <div className={styles.appMetadata} aria-label="Add-in information">
               <Text className={styles.metadataLabel}>Add-in</Text>
               <Text className={styles.metadataValue}>{applicationMetadata.name}</Text>
@@ -695,6 +789,8 @@ export default function App(): React.JSX.Element {
               <Text className={styles.metadataLabel}>Release Date</Text>
               <Text className={styles.metadataValue}>{applicationMetadata.releaseDate}</Text>
             </div>
+          </div>
+          <div>
             <Text className={styles.copyright} size={200}>
               © {new Date().getFullYear()} Anthony Duguid. All rights reserved.
             </Text>
@@ -728,7 +824,7 @@ export default function App(): React.JSX.Element {
               Settings
             </Text>
             <Text className={styles.settingsDescription}>
-              Choose which script types appear in the Code tab.
+              Choose which script types appear in the Script tab.
             </Text>
             <div className={styles.settingsRows}>
               {scriptTypeCategories.map((category, index) => (
