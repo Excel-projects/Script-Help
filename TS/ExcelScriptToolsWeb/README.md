@@ -2,7 +2,7 @@
 
 `ExcelScriptToolsWeb` is the modern Office.js migration project for the existing Script Tools Excel VSTO add-in. It is developed alongside the .NET Framework 4.8 VSTO project; the VSTO project and the repository-root README are intentionally unchanged.
 
-This is an incremental migration, not a feature-complete replacement. The current web add-in includes worksheet management, table data cleaning/formatting, and 22 script-generation options. Formula options render copyable script text from the active table; they do not write generated formulas into workbook cells. The feature inventory, compatibility decisions, and remaining work are tracked in [FEATURE-PARITY.md](FEATURE-PARITY.md).
+This is an incremental migration, not a feature-complete replacement. The current web add-in includes worksheet management, table data cleaning/formatting, and 22 script-generation options. Formula options render copyable script text from the active table; they do not write generated formulas into workbook cells. Date-formatted cells are generated as ISO 8601 values in SQL, DQL, and markup outputs, and as DAX `DATETIME` values. The feature inventory, compatibility decisions, and remaining work are tracked in [FEATURE-PARITY.md](FEATURE-PARITY.md).
 
 ## Architecture
 

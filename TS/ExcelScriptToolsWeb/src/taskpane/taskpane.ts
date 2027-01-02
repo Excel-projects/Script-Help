@@ -46,16 +46,20 @@ export async function generateSelectedTableScript(option: ScriptOption): Promise
     const bodyRange = selected.table.getDataBodyRange();
     headerRange.load("values");
     bodyRange.load("values");
+    bodyRange.load("numberFormat");
     await context.sync();
 
     const headers = headerRange.values[0].map((value) => String(value ?? ""));
     const sourceIndexes = headers
       .map((header, index) => ({ header, index }))
       .filter(({ header }) => !isGeneratedScriptColumn(header));
+    const numberFormats = bodyRange.numberFormat;
     const tableData: ScriptTableData = {
       headers: sourceIndexes.map(({ header }) => header),
-      rows: bodyRange.values.map((row) =>
-        sourceIndexes.map(({ index }) => toScriptCellValue(row[index]))
+      rows: bodyRange.values.map((row, rowIndex) =>
+        sourceIndexes.map(({ index }) =>
+          toScriptCellValue(row[index], numberFormats[rowIndex][index])
+        )
       ),
     };
 
@@ -71,11 +75,28 @@ function isGeneratedScriptColumn(header: string): boolean {
   );
 }
 
-function toScriptCellValue(value: unknown): string | number | boolean | null {
+function toScriptCellValue(
+  value: unknown,
+  numberFormat: unknown
+): string | number | boolean | Date | null {
   if (value === null || value === undefined || value === "") return null;
   if (typeof value === "string" || typeof value === "boolean") return value;
-  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return isDateNumberFormat(numberFormat) ? excelSerialToDate(value) : value;
+  }
   return String(value);
+}
+
+function isDateNumberFormat(numberFormat: unknown): boolean {
+  if (typeof numberFormat !== "string") return false;
+  const tokens = numberFormat.replace(/"(?:""|[^"])*"/g, "").replace(/\\.|_.|\*./g, "");
+  const formatCodes = tokens.replace(/\[[^\]]*\]/g, "");
+  return /[yd]/i.test(formatCodes) || (/[m]/i.test(formatCodes) && !/[hs]/i.test(formatCodes));
+}
+
+function excelSerialToDate(serial: number): Date {
+  const adjustedSerial = serial < 60 ? serial + 1 : serial;
+  return new Date(Date.UTC(1899, 11, 30) + adjustedSerial * 24 * 60 * 60 * 1000);
 }
 
 export async function listWorksheets(): Promise<WorksheetInfo[]> {

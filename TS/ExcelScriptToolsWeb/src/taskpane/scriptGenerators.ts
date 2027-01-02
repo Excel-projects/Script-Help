@@ -22,9 +22,11 @@ export type ScriptOption =
   | "xml-values"
   | "dax-data-table";
 
+export type ScriptCellValue = string | number | boolean | Date | null;
+
 export interface ScriptTableData {
   headers: string[];
-  rows: Array<Array<string | number | boolean | null>>;
+  rows: Array<ScriptCellValue[]>;
 }
 
 const tableAlias = "tbl";
@@ -215,8 +217,8 @@ function generateSql(table: ScriptTableData, dialect: SqlDialect, mode: SqlMode)
 }
 
 function generateMarkdown(table: ScriptTableData): string {
-  const escape = (value: string | number | boolean | null) =>
-    String(value ?? "")
+  const escape = (value: ScriptCellValue) =>
+    formatTextValue(value)
       .replace(/\|/g, "\\|")
       .replace(/[\r\n]+/g, " ");
   return [
@@ -229,8 +231,8 @@ function generateMarkdown(table: ScriptTableData): string {
 }
 
 function generateHtml(table: ScriptTableData): string {
-  const escape = (value: string | number | boolean | null) =>
-    String(value ?? "")
+  const escape = (value: ScriptCellValue) =>
+    formatTextValue(value)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -263,8 +265,8 @@ function generateXml(table: ScriptTableData): string {
       .replace(/^[^\p{L}_]+/u, "_");
     return normalized || "column";
   };
-  const escape = (value: string | number | boolean | null) =>
-    String(value ?? "")
+  const escape = (value: ScriptCellValue) =>
+    formatTextValue(value)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -293,34 +295,49 @@ function generateDax(table: ScriptTableData): string {
 }
 
 function inferDaxType(
-  values: Array<string | number | boolean | null>
-): "STRING" | "BOOLEAN" | "INTEGER" | "DOUBLE" {
+  values: ScriptCellValue[]
+): "STRING" | "BOOLEAN" | "INTEGER" | "DOUBLE" | "DATETIME" {
   const nonBlank = values.filter((value) => value !== null && value !== "");
   if (nonBlank.length === 0 || nonBlank.some((value) => typeof value === "string")) return "STRING";
+  if (nonBlank.every((value) => value instanceof Date)) return "DATETIME";
+  if (nonBlank.some((value) => value instanceof Date)) return "STRING";
   if (nonBlank.every((value) => typeof value === "boolean")) return "BOOLEAN";
   if (nonBlank.every((value) => typeof value === "number" && Number.isInteger(value)))
     return "INTEGER";
   return "DOUBLE";
 }
 
-function formatDaxValue(value: string | number | boolean | null, type: string): string {
+function formatDaxValue(value: ScriptCellValue, type: string): string {
   if (value === null || value === "") return "BLANK()";
+  if (value instanceof Date) return `dt"${formatIsoDateTime(value, true)}"`;
   if (type === "STRING") return `"${String(value).replace(/"/g, '""')}"`;
   if (type === "BOOLEAN") return value ? "TRUE" : "FALSE";
   return String(value).replace(",", ".");
 }
 
-function formatDqlValue(value: string | number | boolean | null): string {
+function formatDqlValue(value: ScriptCellValue): string {
   if (value === null || value === "") return nullToken.toLowerCase();
   if (typeof value === "number")
     return Number.isFinite(value) ? String(value) : nullToken.toLowerCase();
   if (typeof value === "boolean") return value ? "true" : "false";
+  if (value instanceof Date) return `'${formatIsoDateTime(value)}'`;
   return `'${value.replace(/'/g, "''")}'`;
 }
 
-function formatSqlValue(value: string | number | boolean | null): string {
+function formatSqlValue(value: ScriptCellValue): string {
   if (value === null || value === "") return nullToken;
   if (typeof value === "number") return Number.isFinite(value) ? String(value) : nullToken;
   if (typeof value === "boolean") return value ? "1" : "0";
+  if (value instanceof Date) return `'${formatIsoDateTime(value)}'`;
   return `'${value.replace(/'/g, "''")}'`;
+}
+
+function formatTextValue(value: ScriptCellValue): string {
+  return value instanceof Date ? formatIsoDateTime(value) : String(value ?? "");
+}
+
+function formatIsoDateTime(value: Date, includeTime = false): string {
+  const date = value.toISOString();
+  if (!includeTime && date.endsWith("T00:00:00.000Z")) return date.slice(0, 10);
+  return date.replace(/\.000Z$/, "").replace(/Z$/, "");
 }

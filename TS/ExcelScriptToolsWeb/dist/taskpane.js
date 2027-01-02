@@ -33167,7 +33167,7 @@ function generateSql(table, dialect, mode) {
     return `MERGE INTO ${tableName} T\nUSING (\n${source}\n) S\nON (/* TODO: set the match key */)\nWHEN NOT MATCHED THEN\n    INSERT (${columnNames.join(", ")})\n    VALUES (${table.headers.map((header) => `S.${quoteIdentifier(header)}`).join(", ")})\nWHEN MATCHED THEN\n    UPDATE SET ${table.headers.map((header) => `T.${quoteIdentifier(header)} = S.${quoteIdentifier(header)}`).join(", ")};`;
 }
 function generateMarkdown(table) {
-    const escape = (value) => String(value ?? "")
+    const escape = (value) => formatTextValue(value)
         .replace(/\|/g, "\\|")
         .replace(/[\r\n]+/g, " ");
     return [
@@ -33177,7 +33177,7 @@ function generateMarkdown(table) {
     ].join("\n");
 }
 function generateHtml(table) {
-    const escape = (value) => String(value ?? "")
+    const escape = (value) => formatTextValue(value)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -33206,7 +33206,7 @@ function generateXml(table) {
             .replace(/^[^\p{L}_]+/u, "_");
         return normalized || "column";
     };
-    const escape = (value) => String(value ?? "")
+    const escape = (value) => formatTextValue(value)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -33226,6 +33226,10 @@ function inferDaxType(values) {
     const nonBlank = values.filter((value) => value !== null && value !== "");
     if (nonBlank.length === 0 || nonBlank.some((value) => typeof value === "string"))
         return "STRING";
+    if (nonBlank.every((value) => value instanceof Date))
+        return "DATETIME";
+    if (nonBlank.some((value) => value instanceof Date))
+        return "STRING";
     if (nonBlank.every((value) => typeof value === "boolean"))
         return "BOOLEAN";
     if (nonBlank.every((value) => typeof value === "number" && Number.isInteger(value)))
@@ -33235,6 +33239,8 @@ function inferDaxType(values) {
 function formatDaxValue(value, type) {
     if (value === null || value === "")
         return "BLANK()";
+    if (value instanceof Date)
+        return `dt"${formatIsoDateTime(value, true)}"`;
     if (type === "STRING")
         return `"${String(value).replace(/"/g, '""')}"`;
     if (type === "BOOLEAN")
@@ -33248,6 +33254,8 @@ function formatDqlValue(value) {
         return Number.isFinite(value) ? String(value) : nullToken.toLowerCase();
     if (typeof value === "boolean")
         return value ? "true" : "false";
+    if (value instanceof Date)
+        return `'${formatIsoDateTime(value)}'`;
     return `'${value.replace(/'/g, "''")}'`;
 }
 function formatSqlValue(value) {
@@ -33257,7 +33265,18 @@ function formatSqlValue(value) {
         return Number.isFinite(value) ? String(value) : nullToken;
     if (typeof value === "boolean")
         return value ? "1" : "0";
+    if (value instanceof Date)
+        return `'${formatIsoDateTime(value)}'`;
     return `'${value.replace(/'/g, "''")}'`;
+}
+function formatTextValue(value) {
+    return value instanceof Date ? formatIsoDateTime(value) : String(value ?? "");
+}
+function formatIsoDateTime(value, includeTime = false) {
+    const date = value.toISOString();
+    if (!includeTime && date.endsWith("T00:00:00.000Z"))
+        return date.slice(0, 10);
+    return date.replace(/\.000Z$/, "").replace(/Z$/, "");
 }
 
 
@@ -33670,14 +33689,16 @@ async function generateSelectedTableScript(option) {
         const bodyRange = selected.table.getDataBodyRange();
         headerRange.load("values");
         bodyRange.load("values");
+        bodyRange.load("numberFormat");
         await context.sync();
         const headers = headerRange.values[0].map((value) => String(value ?? ""));
         const sourceIndexes = headers
             .map((header, index) => ({ header, index }))
             .filter(({ header }) => !isGeneratedScriptColumn(header));
+        const numberFormats = bodyRange.numberFormat;
         const tableData = {
             headers: sourceIndexes.map(({ header }) => header),
-            rows: bodyRange.values.map((row) => sourceIndexes.map(({ index }) => toScriptCellValue(row[index]))),
+            rows: bodyRange.values.map((row, rowIndex) => sourceIndexes.map(({ index }) => toScriptCellValue(row[index], numberFormats[rowIndex][index]))),
         };
         return (0,_scriptGenerators__WEBPACK_IMPORTED_MODULE_0__.generateScript)(option, tableData);
     });
@@ -33687,14 +33708,26 @@ function isGeneratedScriptColumn(header) {
         /^DAX DATATABLE SCRIPT$/i.test(header.trim()) ||
         /^SELECT .* FROM \(VALUES$/i.test(header.trim()));
 }
-function toScriptCellValue(value) {
+function toScriptCellValue(value, numberFormat) {
     if (value === null || value === undefined || value === "")
         return null;
     if (typeof value === "string" || typeof value === "boolean")
         return value;
-    if (typeof value === "number" && Number.isFinite(value))
-        return value;
+    if (typeof value === "number" && Number.isFinite(value)) {
+        return isDateNumberFormat(numberFormat) ? excelSerialToDate(value) : value;
+    }
     return String(value);
+}
+function isDateNumberFormat(numberFormat) {
+    if (typeof numberFormat !== "string")
+        return false;
+    const tokens = numberFormat.replace(/"(?:""|[^"])*"/g, "").replace(/\\.|_.|\*./g, "");
+    const formatCodes = tokens.replace(/\[[^\]]*\]/g, "");
+    return /[yd]/i.test(formatCodes) || (/[m]/i.test(formatCodes) && !/[hs]/i.test(formatCodes));
+}
+function excelSerialToDate(serial) {
+    const adjustedSerial = serial < 60 ? serial + 1 : serial;
+    return new Date(Date.UTC(1899, 11, 30) + adjustedSerial * 24 * 60 * 60 * 1000);
 }
 async function listWorksheets() {
     return Excel.run(async (context) => {
