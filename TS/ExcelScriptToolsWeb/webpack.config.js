@@ -1,9 +1,42 @@
 /* eslint-disable no-undef */
 
+const fs = require("node:fs");
+const path = require("node:path");
+const webpack = require("webpack");
 const devCerts = require("office-addin-dev-certs");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 const urlDev = "https://localhost:3000/";
+
+function getApplicationMetadata() {
+  const manifest = fs.readFileSync(path.resolve(__dirname, "manifest.xml"), "utf8");
+  const settings = fs.readFileSync(
+    path.resolve(__dirname, "../../CS/Properties/Settings.settings"),
+    "utf8"
+  );
+  const name = /<DisplayName\s+DefaultValue="([^"]+)"\s*\/>/.exec(manifest)?.[1];
+  const description = /<Description\s+DefaultValue="([^"]+)"\s*\/>/.exec(manifest)?.[1];
+  const version = /<Version>([^<]+)<\/Version>/.exec(manifest)?.[1];
+  const releaseDateValue = /<Setting Name="App_ReleaseDate"[\s\S]*?<Value Profile="\(Default\)">([^<]+)<\/Value>/.exec(settings)?.[1];
+  const releaseDateParts = releaseDateValue && /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(releaseDateValue);
+
+  if (!name || !description || !version || !releaseDateParts) {
+    throw new Error("Unable to read the add-in name, description, version, or release date from project metadata.");
+  }
+
+  const [, month, day, year] = releaseDateParts;
+  const monthName = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(month) - 1];
+  if (!monthName) {
+    throw new Error("The configured add-in release date contains an invalid month.");
+  }
+
+  return {
+    name,
+    description,
+    version,
+    releaseDate: `${day.padStart(2, "0")}-${monthName}-${year}`,
+  };
+}
 
 function getProductionBaseUrl() {
   const configuredUrl = process.env.EXCELTOOLS_WEB_PRODUCTION_URL;
@@ -60,6 +93,9 @@ module.exports = async (env, options) => {
       ],
     },
     plugins: [
+      new webpack.DefinePlugin({
+        __APP_METADATA__: JSON.stringify(getApplicationMetadata()),
+      }),
       new CopyWebpackPlugin({
         patterns: [
           {

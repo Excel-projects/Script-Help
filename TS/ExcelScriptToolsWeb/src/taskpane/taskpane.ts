@@ -12,7 +12,10 @@ export interface WorksheetInfo {
 
 const cleanedCellColor = "#87CEEB";
 
-export async function generateSelectedTableScript(option: ScriptOption): Promise<string> {
+export async function generateSelectedTableScript(
+  option: ScriptOption,
+  tableAlias: string
+): Promise<string> {
   return Excel.run(async (context) => {
     const activeCell = context.workbook.getActiveCell();
     activeCell.load("rowIndex,columnIndex");
@@ -63,7 +66,7 @@ export async function generateSelectedTableScript(option: ScriptOption): Promise
       ),
     };
 
-    return generateScript(option, tableData);
+    return generateScript(option, tableData, tableAlias);
   });
 }
 

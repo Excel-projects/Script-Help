@@ -8,6 +8,7 @@ import {
   MessageBarBody,
   Option,
   Spinner,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -37,7 +38,19 @@ import {
   type WorksheetVisibility,
 } from "../taskpane";
 import type { ScriptOption } from "../scriptGenerators";
+import { BookInformationRegular, BugRegular } from "@fluentui/react-icons";
 import { highlightScript } from "../syntaxHighlighting";
+
+declare const __APP_METADATA__: {
+  name: string;
+  version: string;
+  releaseDate: string;
+};
+
+const applicationMetadata =
+  typeof __APP_METADATA__ === "undefined"
+    ? { name: "Script Tools", version: "1.0.0.0", releaseDate: "07-Dec-2026" }
+    : __APP_METADATA__;
 
 const useStyles = makeStyles({
   root: { padding: "16px", minHeight: "100vh", boxSizing: "border-box" },
@@ -49,6 +62,43 @@ const useStyles = makeStyles({
     fontSize: "16px",
     fontWeight: tokens.fontWeightBold,
   },
+  helpSection: { display: "grid", gap: "20px", minWidth: 0 },
+  helpDescription: {
+    display: "block",
+    marginTop: "4px",
+    color: tokens.colorNeutralForeground2,
+    overflowWrap: "anywhere",
+  },
+  appMetadata: {
+    display: "grid",
+    gridTemplateColumns: "max-content minmax(0, 1fr)",
+    gap: "8px 16px",
+    padding: "16px",
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: tokens.colorNeutralBackground2,
+  },
+  metadataLabel: { color: tokens.colorNeutralForeground2 },
+  metadataValue: { fontWeight: tokens.fontWeightMedium, overflowWrap: "anywhere" },
+  copyright: { display: "block", marginTop: "8px", color: tokens.colorNeutralForeground2 },
+  helpActions: { display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "12px" },
+  helpAction: { flex: "1 1 140px", minWidth: 0 },
+  settingsSection: {
+    display: "grid",
+    gap: "8px",
+    borderTop: `1px solid ${tokens.colorNeutralStroke2}`,
+    paddingTop: "16px",
+  },
+  settingsDescription: { color: tokens.colorNeutralForeground2 },
+  settingsRows: { display: "grid", marginTop: "4px" },
+  settingsRow: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+    alignItems: "center",
+    minHeight: "40px",
+    borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
+  },
+  settingsRowLast: { borderBottom: 0 },
+  settingsSwitch: { justifySelf: "end" },
   toolbar: { display: "flex", gap: "8px", marginBottom: "12px", flexWrap: "wrap" },
   section: { display: "grid", gap: "16px" },
   scriptResult: { display: "grid", gap: 0 },
@@ -63,8 +113,9 @@ const useStyles = makeStyles({
   },
   toolButton: { width: "100%" },
   toolInputLabel: { marginLeft: "12px", whiteSpace: "nowrap" },
-  formulaSelectionRow: { display: "flex", gap: "12px", alignItems: "center" },
-  formulaDropdown: { flexGrow: 1 },
+  formulaSelectionRow: { display: "flex", gap: "12px", alignItems: "center", flexWrap: "wrap" },
+  formulaDropdown: { flex: "1 1 180px", minWidth: 0 },
+  tableAliasInput: { flex: "0 1 140px", minWidth: "100px" },
   scriptPreview: {
     whiteSpace: "pre-wrap",
     overflowWrap: "anywhere",
@@ -94,7 +145,18 @@ const useStyles = makeStyles({
   hint: { color: tokens.colorNeutralForeground2 },
 });
 
-type View = "worksheets" | "data" | "formulas";
+type View = "worksheets" | "data" | "formulas" | "help";
+type ScriptTypeCategory = "DQL" | "T-SQL" | "PL/SQL" | "Code";
+type ScriptTypeSettings = Record<ScriptTypeCategory, boolean>;
+
+const scriptTypeStorageKey = "scriptTools.scriptTypeSettings";
+const defaultScriptTypeSettings: ScriptTypeSettings = {
+  DQL: false,
+  "T-SQL": true,
+  "PL/SQL": false,
+  Code: true,
+};
+const scriptTypeCategories: ScriptTypeCategory[] = ["DQL", "T-SQL", "PL/SQL", "Code"];
 
 const formulaOptions: Array<{ label: string; value: ScriptOption }> = [
   { label: "DQL Append", value: "dql-append" },
@@ -137,7 +199,10 @@ export default function App(): React.JSX.Element {
   const [generatedScriptOption, setGeneratedScriptOption] = React.useState<
     ScriptOption | undefined
   >();
+  const [tableAlias, setTableAlias] = React.useState("tbl");
   const [selectedFormula, setSelectedFormula] = React.useState<ScriptOption | undefined>();
+  const [scriptTypeSettings, setScriptTypeSettings] =
+    React.useState<ScriptTypeSettings>(defaultScriptTypeSettings);
   const working = loading || busy;
   const hasHiddenWorksheets = worksheets.some((worksheet) => worksheet.visibility !== "Visible");
 
@@ -158,6 +223,21 @@ export default function App(): React.JSX.Element {
   React.useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  React.useEffect(() => {
+    try {
+      const savedSettings = window.localStorage.getItem(scriptTypeStorageKey);
+      if (savedSettings === null) return;
+
+      const parsed: unknown = JSON.parse(savedSettings);
+      if (!isScriptTypeSettings(parsed)) {
+        throw new Error("Saved script type settings have an invalid format.");
+      }
+      setScriptTypeSettings(parsed);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Unable to load script type settings.");
+    }
+  }, []);
 
   const runWorksheetAction = async (action: () => Promise<void>): Promise<void> => {
     setLoading(true);
@@ -186,11 +266,17 @@ export default function App(): React.JSX.Element {
   };
 
   const runFormulaAction = async (option: ScriptOption, label: string): Promise<void> => {
+    if (!tableAlias.trim() || /\s/.test(tableAlias)) {
+      setError("Enter a table alias that is not blank and contains no spaces.");
+      setNotice(null);
+      return;
+    }
+
     setBusy(true);
     setError(null);
     setNotice(null);
     try {
-      setGeneratedScript(await generateSelectedTableScript(option));
+      setGeneratedScript(await generateSelectedTableScript(option, tableAlias));
       setGeneratedScriptOption(option);
       setNotice(`${label} script generated.`);
     } catch (caught) {
@@ -206,6 +292,24 @@ export default function App(): React.JSX.Element {
     setView(nextView);
   };
 
+  const updateScriptTypeSetting = (category: ScriptTypeCategory, enabled: boolean): void => {
+    const updatedSettings = { ...scriptTypeSettings, [category]: enabled };
+    setScriptTypeSettings(updatedSettings);
+    if (!enabled && selectedFormula && getScriptTypeCategory(selectedFormula) === category) {
+      setSelectedFormula(undefined);
+    }
+    try {
+      window.localStorage.setItem(scriptTypeStorageKey, JSON.stringify(updatedSettings));
+      setError(null);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Unable to save script type settings.");
+    }
+  };
+
+  const availableFormulaOptions = formulaOptions.filter(
+    (option) => scriptTypeSettings[getScriptTypeCategory(option.value)]
+  );
+
   const showWorksheets = view === "worksheets";
   const showDataTools = view === "data";
   const showFormulaTools = view === "formulas";
@@ -220,7 +324,8 @@ export default function App(): React.JSX.Element {
           if (
             data.value === "worksheets" ||
             data.value === "data" ||
-            data.value === "formulas"
+            data.value === "formulas" ||
+            data.value === "help"
           ) {
             changeView(data.value);
           }
@@ -229,6 +334,7 @@ export default function App(): React.JSX.Element {
         <Tab className={styles.navigationTab} value="data">Transform</Tab>
         <Tab className={styles.navigationTab} value="formulas">Code</Tab>
         <Tab className={styles.navigationTab} value="worksheets">Manage</Tab>
+        <Tab className={styles.navigationTab} value="help">Help</Tab>
       </TabList>
       {error && (
         <MessageBar intent="error">
@@ -502,7 +608,7 @@ export default function App(): React.JSX.Element {
           </div>
           {busy && <Spinner label="Updating table" />}
         </section>
-      ) : (
+      ) : view === "formulas" ? (
         <section className={styles.section} aria-label="Script and formula generation">
           <Text className={styles.hint}>
             Select a cell in an Excel table, choose a script type, then generate it. Output is shown
@@ -514,25 +620,38 @@ export default function App(): React.JSX.Element {
               className={styles.formulaDropdown}
               aria-label="Script type"
               placeholder="Select a script type"
-              value={formulaOptions.find((option) => option.value === selectedFormula)?.label ?? ""}
+              value={availableFormulaOptions.find((option) => option.value === selectedFormula)?.label ?? ""}
               selectedOptions={selectedFormula ? [selectedFormula] : []}
               onOptionSelect={(_, data) => {
-                const option = formulaOptions.find((item) => item.value === data.optionValue);
+                const option = availableFormulaOptions.find((item) => item.value === data.optionValue);
                 setSelectedFormula(option?.value);
               }}
-              disabled={working}
+              disabled={working || availableFormulaOptions.length === 0}
             >
-              {formulaOptions.map((option) => (
+              {availableFormulaOptions.map((option) => (
                 <Option key={option.value} value={option.value}>
                   {option.label}
                 </Option>
               ))}
             </Dropdown>
+            <VstoTooltip
+              title="Table Alias"
+              description="Used as the table name in generated scripts. It cannot be blank or contain spaces."
+            >
+              <Input
+                className={styles.tableAliasInput}
+                aria-label="Table alias"
+                value={tableAlias}
+                onChange={(_, data) => setTableAlias(data.value)}
+                placeholder="Table alias"
+                disabled={working}
+              />
+            </VstoTooltip>
             <Button
               appearance="primary"
-              disabled={working || !selectedFormula}
+              disabled={working || !selectedFormula || !availableFormulaOptions.some((option) => option.value === selectedFormula)}
               onClick={() => {
-                const option = formulaOptions.find((item) => item.value === selectedFormula);
+                const option = availableFormulaOptions.find((item) => item.value === selectedFormula);
                 if (option) void runFormulaAction(option.value, option.label);
               }}
             >
@@ -564,6 +683,70 @@ export default function App(): React.JSX.Element {
               </pre>
             </div>
           )}
+        </section>
+      ) : (
+        <section className={styles.helpSection} aria-label="Help and settings">
+          <div>
+            <div className={styles.appMetadata} aria-label="Add-in information">
+              <Text className={styles.metadataLabel}>Add-in</Text>
+              <Text className={styles.metadataValue}>{applicationMetadata.name}</Text>
+              <Text className={styles.metadataLabel}>Version</Text>
+              <Text className={styles.metadataValue}>{applicationMetadata.version}</Text>
+              <Text className={styles.metadataLabel}>Release Date</Text>
+              <Text className={styles.metadataValue}>{applicationMetadata.releaseDate}</Text>
+            </div>
+            <Text className={styles.copyright} size={200}>
+              © {new Date().getFullYear()} Anthony Duguid. All rights reserved.
+            </Text>
+            <div className={styles.helpActions}>
+              <Button
+                as="a"
+                className={styles.helpAction}
+                icon={<BookInformationRegular aria-hidden="true" />}
+                href="https://github.com/Excel-projects/Script-Help/blob/master/README.md"
+                target="_blank"
+                rel="noreferrer"
+                appearance="secondary"
+              >
+                How To
+              </Button>
+              <Button
+                as="a"
+                className={styles.helpAction}
+                icon={<BugRegular aria-hidden="true" />}
+                href="https://github.com/Excel-projects/Script-Help/issues/new"
+                target="_blank"
+                rel="noreferrer"
+                appearance="secondary"
+              >
+                Report Issue
+              </Button>
+            </div>
+          </div>
+          <section className={styles.settingsSection} aria-label="Settings">
+            <Text as="h2" size={500} weight="semibold">
+              Settings
+            </Text>
+            <Text className={styles.settingsDescription}>
+              Choose which script types appear in the Code tab.
+            </Text>
+            <div className={styles.settingsRows}>
+              {scriptTypeCategories.map((category, index) => (
+                <div
+                  className={`${styles.settingsRow} ${index === scriptTypeCategories.length - 1 ? styles.settingsRowLast : ""}`}
+                  key={category}
+                >
+                  <Text>{category === "Code" ? "Markup" : category}</Text>
+                  <Switch
+                    className={styles.settingsSwitch}
+                    aria-label={`${category === "Code" ? "Markup" : category} script types`}
+                    checked={scriptTypeSettings[category]}
+                    onChange={(_, data) => updateScriptTypeSetting(category, data.checked)}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
         </section>
       )}
     </main>
@@ -597,4 +780,18 @@ function VstoTooltip({
 
 function isWorksheetVisibility(value: string | undefined): value is WorksheetVisibility {
   return value === "Visible" || value === "Hidden" || value === "VeryHidden";
+}
+
+function getScriptTypeCategory(option: ScriptOption): ScriptTypeCategory {
+  if (option.startsWith("dql-")) return "DQL";
+  if (option.startsWith("tsql-")) return "T-SQL";
+  if (option.startsWith("plsql-")) return "PL/SQL";
+  return "Code";
+}
+
+function isScriptTypeSettings(value: unknown): value is ScriptTypeSettings {
+  if (typeof value !== "object" || value === null) return false;
+  return scriptTypeCategories.every(
+    (category) => typeof (value as Record<string, unknown>)[category] === "boolean"
+  );
 }
