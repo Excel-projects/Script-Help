@@ -38,7 +38,7 @@ import {
   type WorksheetInfo,
   type WorksheetVisibility,
 } from "../taskpane";
-import type { ScriptOption } from "../scriptGenerators";
+import { isValidTableAlias, type ScriptOption } from "../scriptGenerators";
 import {
   ArrowEnterRegular,
   ArrowSortUpLinesRegular,
@@ -309,8 +309,8 @@ export default function App(): React.JSX.Element {
   };
 
   const runFormulaAction = async (option: ScriptOption, label: string): Promise<void> => {
-    if (!tableAlias.trim() || /\s/.test(tableAlias)) {
-      setError("Enter a table alias that is not blank and contains no spaces.");
+    if (!isValidTableAlias(tableAlias)) {
+      setError("Table alias must start with a letter or underscore and contain only letters, numbers, and underscores.");
       setNotice(null);
       return;
     }
@@ -727,7 +727,7 @@ export default function App(): React.JSX.Element {
             </Dropdown>
             <VstoTooltip
               title="Table Alias"
-              description="Used as the table name in generated scripts. It cannot be blank or contain spaces."
+              description="Used as the table name in generated scripts. Start with a letter or underscore and use only letters, numbers, and underscores."
             >
               <Input
                 className={styles.tableAliasInput}

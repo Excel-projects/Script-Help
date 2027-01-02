@@ -147,41 +147,6 @@ export async function sortWorksheetsAscending(): Promise<void> {
   await sortWorksheets(true);
 }
 
-export async function calculateNow(): Promise<void> {
-  await Excel.run(async (context) => {
-    context.workbook.application.calculate(Excel.CalculationType.recalculate);
-    await context.sync();
-  });
-}
-
-export async function getShowFormulas(): Promise<boolean> {
-  ensureShowFormulasSupported();
-  return Excel.run(async (context) => {
-    const window = context.workbook.application.windows.getItemAt(0);
-    window.load("showFormulas");
-    await context.sync();
-    return window.showFormulas;
-  });
-}
-
-export async function toggleShowFormulas(): Promise<boolean> {
-  ensureShowFormulasSupported();
-  return Excel.run(async (context) => {
-    const window = context.workbook.application.windows.getItemAt(0);
-    window.load("showFormulas");
-    await context.sync();
-    window.showFormulas = !window.showFormulas;
-    await context.sync();
-    return window.showFormulas;
-  });
-}
-
-function ensureShowFormulasSupported(): void {
-  if (!Office.context.requirements.isSetSupported("ExcelApiDesktop", "1.1")) {
-    throw new Error("Show Formulas is available only in Excel desktop.");
-  }
-}
-
 export async function cleanTableData(): Promise<number> {
   return withActiveTable(async (context, table, _activeColumn, rowCount) => {
     if (rowCount === 0) {
