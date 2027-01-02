@@ -17,6 +17,7 @@ import {
   ArrowEnterRegular,
   ArrowSortUpLinesRegular,
   ArrowSyncRegular,
+  CheckmarkCircle16Regular,
   Eye24Regular,
   EyeOff24Regular,
   LockClosed24Regular,
@@ -103,7 +104,13 @@ export function ManageSection({
                   title={`${worksheet.name}${worksheet.isActive ? " (active)" : ""}`}
                 >
                   {worksheet.name}
-                  {worksheet.isActive ? " (active)" : ""}
+                  {worksheet.isActive && (
+                    <CheckmarkCircle16Regular
+                      className={styles.activeWorksheetIcon}
+                      aria-label="Active worksheet"
+                      role="img"
+                    />
+                  )}
                 </TableCell>
                 <TableCell className={styles.visibilityCell}>
                   <Field>

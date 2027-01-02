@@ -110,6 +110,11 @@ export const useStyles = makeStyles({
     whiteSpace: "nowrap",
   },
   activeRow: { backgroundColor: tokens.colorNeutralBackground1Hover },
+  activeWorksheetIcon: {
+    marginLeft: "4px",
+    verticalAlign: "middle",
+    color: tokens.colorPaletteGreenForeground1,
+  },
   visibilityCell: { width: "160px", boxSizing: "border-box" },
   visibilityDropdown: { width: "100%", minWidth: 0 },
   visibilityOptionContent: {
@@ -132,7 +137,7 @@ export const useStyles = makeStyles({
   hint: {
     color: tokens.colorNeutralForeground2,
     padding: "12px",
-    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    border: `1px solid ${tokens.colorNeutralStrokeAccessible}`,
     borderRadius: tokens.borderRadiusMedium,
     backgroundColor: "#FFFFDD",
   },
@@ -140,7 +145,7 @@ export const useStyles = makeStyles({
     display: "block",
     color: tokens.colorNeutralForeground2,
     padding: "12px",
-    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    border: `1px solid ${tokens.colorNeutralStrokeAccessible}`,
     borderRadius: tokens.borderRadiusMedium,
     backgroundColor: "#FFFFDD",
   },
