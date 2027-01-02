@@ -1,0 +1,40 @@
+name: Excel Script Tools Web CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-web-add-in:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: TS/ExcelScriptToolsWeb
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: TS/ExcelScriptToolsWeb/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Office add-in manifest
+        run: npm run validate
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test script generation and formatting
+        run: npm test
+
+      - name: Build development bundle
+        run: npm run build:dev

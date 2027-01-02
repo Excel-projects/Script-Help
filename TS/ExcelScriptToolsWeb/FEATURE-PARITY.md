@@ -53,7 +53,7 @@ No item is marked as fully parity-tested. Keep this file updated as each behavio
 | Worksheet list and refresh | `TaskPane\WorksheetList.cs` | List all worksheets, show active/visibility state, refresh, and activate a selected worksheet. | `worksheets` collection, `getActiveWorksheet`, `activate`; ExcelApi 1.1. Workbook host interaction must be tested. | Implemented, host verification pending. |
 | Worksheet visibility | `WorksheetList.cs` supports Visible, Hidden, Very Hidden | Fluent UI selector sets all three states and surfaces host errors. | Read is ExcelApi 1.1; write is ExcelApi 1.2. Hiding the final visible sheet or an unsupported host state may fail in Excel and is reported. | Implemented, host verification pending. |
 | Alphabetical sheet ordering | `WorksheetList.cs` ascending/descending sort | Sort names and update worksheet positions using Excel.js. | Worksheet position is available in ExcelApi 1.1. Confirm that batch position updates match VSTO ordering for mixed-case/localized names in Excel. | Implemented, host verification pending. |
-| Script formula generation | `DialectScriptGenerators.cs`, `Formula\*.cs`, helper classes; 22 actions listed above | Formulas tab exposes all 22 DQL, T-SQL, PL/SQL, markup, and DAX generators. It reads the active table's values and shows copyable script output in the pane without modifying workbook cells. The `tbl` alias is fixed; update/merge generators require the user to supply a WHERE key or replace a TODO match-key placeholder. | These generators produce script text rather than VSTO's generated Excel formula column; dialect semantics, date handling, filtered rows, and parity still need validation in Excel. | Partial: all generator options are available; formula-column write-back and VSTO parity are not implemented. |
+| Script formula generation | `DialectScriptGenerators.cs`, `Formula\*.cs`, helper classes; 22 actions listed above | Script tab exposes all 22 DQL, T-SQL, PL/SQL, markup, and DAX generators. It reads the active table's values and shows copyable script output in the pane without modifying workbook cells. The table alias is configurable and validated; update/merge generators require the user to supply a WHERE key or replace a TODO match-key placeholder. | These generators produce script text rather than VSTO's generated Excel formula column; dialect semantics, date handling, filtered rows, and parity still need validation in Excel. | Partial: all generator options are available; formula-column write-back and VSTO parity are not implemented. |
 | Script/table task pane | `TaskPane\Script.cs`, `TableData.cs` | React task-pane/editor and table tools, preserving user input, validation, and selection behavior. | Task panes and range/table APIs are supported; WinForms controls and modal interactions are not. | Not started. |
 | Data cleaning | `Ribbon.cs` `CleanData`; Ribbon and context-menu commands | Data Tools cleans and trims text in the active table's data rows, skips formulas, and colors changed cells sky blue. | Range values/formulas are batched; Excel's prefix apostrophe metadata is not exposed in the same way as VSTO. | Implemented, host verification pending. |
 | Blank/zero replacement | `ZeroStringToNull` and configurable replacement | Data Tools replaces truly blank cells in the active table's data rows; the default replacement is `NULL`. | Formulas and numeric zero values are preserved; the default is not yet persisted as a user preference. | Implemented, host verification pending. |
@@ -73,13 +73,65 @@ No item is marked as fully parity-tested. Keep this file updated as each behavio
 | External services/authentication | GitHub help/issue URLs and deployment metadata; no database or authenticated API found | Keep GitHub links as external links. Add Entra ID/API auth only if a future server-side capability requires it. | No secrets or API tokens belong in frontend code; current add-in has no backend or authentication requirement. | Links not migrated; no API required currently. |
 | Windows/other Office integration | Windows Forms, COM interop, filesystem, clipboard, registry, process/deployment APIs | Replace only where a supported browser/Office API exists; otherwise document a manual or backend alternative. | No general COM, Windows-only API, process launch, Snipping Tool, or cross-application Office automation in Office.js. | Alternative required. |
 
-## Verification checklist
+## Excel host verification checklist
 
-- [ ] `npm run validate`, `npm run lint`, and development/production builds pass.
-- [ ] In Excel desktop and Excel on the web, exercise clean, blank replacement, delimiter splitting, date/time formatting, duplicate removal, calculation, and table fill clearing; verify formulas, filtered/protected tables, and empty tables.
-- [ ] In Excel desktop, verify Show Formulas toggles on and off; confirm it is unavailable in Excel on the web.
-- [ ] In Excel desktop, list/activate worksheets; change each visibility state; refresh; sort both ways; verify Excel's active-sheet and last-visible-sheet rules.
-- [ ] Repeat the supported worksheet tests in Excel on the web and record host/build versions.
-- [ ] Compare every migrated formula and transformation with VSTO using representative data, edge cases, culture/date values, formulas, blanks, hidden rows, and protected sheets.
-- [ ] Verify custom Ribbon rendering and sideload/uninstall on each supported host.
-- [ ] Add automated unit tests for pure generator/validation logic and host integration tests for Office.js behavior before changing any row to parity-tested.
+Run this checklist in both Excel desktop and Excel on the web before marking an Office.js feature as host-verified. Run the web steps in a supported Microsoft 365 tenant with the development server reachable over HTTPS. Record failures rather than treating a successful build or manifest validation as host verification.
+
+### Test setup and result record
+
+1. Record the date, tester, Excel client (desktop/web), Excel version/build or web channel, operating system/browser, and add-in commit or build under test.
+2. Follow the corresponding sideload instructions in the README and confirm the task pane opens without an error MessageBar or browser console exception.
+3. Make a fresh copy of a test workbook for each host run. Create three worksheets named `Alpha`, `bravo`, and `Charlie`; keep all three visible initially.
+4. On `Alpha`, create an Excel table named `HostTest` with these columns and sample rows:
+
+   | ID | Name | where ID | Split | Date | Time | Formula | Blank |
+   |---:|---|---:|---|---|---|---|---|
+   | 1 | `  Ada` followed by a trailing space | 1 | `red;blue` | 2027-01-02 | 08:15:00 | `=1+1` | *(leave empty)* |
+   | 2 | `O'Reilly` | 2 | `green` | 2027-02-03 | 16:30:00 | `=2+2` | 0 |
+   | 2 | `O'Reilly` | 2 | `green` | 2027-02-03 | 16:30:00 | `=2+2` | 0 |
+
+   Apply date number format `dd-mmm-yyyy` to Date and time format `hh:mm` to Time. Include a string containing a leading/trailing space and a nonprinting character in a disposable copy when checking Clean Data. Save a pristine copy; several checks intentionally mutate the workbook.
+5. For each case below, restore the pristine copy or recreate the affected table before continuing. Record **Pass**, **Fail**, **Blocked**, or **Not supported**, and include the observed result/error. Do not mark unsupported host behavior as a pass.
+
+### Worksheet management (desktop and web)
+
+- [ ] Manage lists all three sheets, identifies `Alpha` as active, and shows each visibility state correctly; Refresh reflects a name or visibility change made in Excel.
+- [ ] Activate `bravo`; Excel makes it active and the task pane updates the active marker after refresh/action completion.
+- [ ] Set `Charlie` to Hidden, then Very Hidden, then Visible. Each selection is reflected in Excel and after Refresh.
+- [ ] Sort A-Z and Z-A; verify visible sheet order is alphabetical in each direction, including the mixed-case name. Confirm the action is disabled when any sheet is not visible.
+- [ ] Attempt to hide the last visible worksheet in a disposable workbook. Excel must retain its required visible sheet and the task pane must surface any host error without claiming success.
+
+### Table operations (desktop and web)
+
+- [ ] Clean Data trims leading/trailing whitespace and removes nonprinting characters from text data rows, leaves formulas unchanged, and reports the changed-cell count. Check the changed-cell fill color if it is part of the current implementation.
+- [ ] Update Blanks replaces genuinely empty data cells with `NULL` (or the entered replacement); numeric zero and formula cells remain unchanged.
+- [ ] Separate Values with delimiter `;` splits `red;blue` into two table rows, preserves the other row values as implemented, and reports the number of added rows.
+- [ ] Format Date and Format Time apply a chosen listed or custom number format to the selected table column. Reopen the pane and check whether formats reset, as currently documented.
+- [ ] Remove Duplicates removes only the duplicate row whose values match across every table column; verify distinct rows remain.
+- [ ] Calculate Now recalculates formulas and updates their displayed results.
+- [ ] Clear Interior Color removes fill from the table header and data rows without changing values or number formats.
+- [ ] Repeat relevant operations with a formula-containing table, an empty table, filtered rows, and a protected worksheet. Confirm formulas/zero values are preserved where expected and any unsupported operation produces a visible error.
+
+### Script generation (desktop and web)
+
+- [ ] Enable DQL, T-SQL, PL/SQL, and Markup in Help > Settings so all 22 options are available; verify each toggle immediately filters the Script dropdown and persists after closing/reopening the pane.
+- [ ] Select a cell inside `HostTest`, generate each option, and confirm output appears in the pane without adding or changing workbook cells. Verify no-table selection and empty-table cases show an actionable error.
+- [ ] Enter alias `host_test`; confirm DQL, SQL, and DAX outputs use it. Try blank, whitespace, punctuation, and SQL-injection-like aliases; generation must be blocked with a validation message. Check SQL create-table output uses the alias for both CREATE and generated INSERT statements.
+- [ ] Check SQL/DQL output for quoted strings, apostrophes, booleans, blanks, and numeric values; check date values are emitted as ISO dates/timestamps without changing ordinary numbers.
+- [ ] Check DAX output infers date, integer, decimal, boolean, and string columns and emits the expected `DATATABLE` values.
+- [ ] Check Markdown escaping, HTML entity escaping, and XML tag/value escaping. Confirm generated output is copyable and clipboard permission failures are surfaced.
+- [ ] Repeat with a date-formatted numeric cell, an ordinary numeric cell, a formula column, and a hidden/filtered row; record any difference from expected table contents and from VSTO behavior.
+
+### Desktop-only and release checks
+
+- [ ] In Excel desktop, verify Show Formulas toggles on and off. Confirm the control is unavailable in Excel on the web and that the rest of the pane remains usable.
+- [ ] Verify Ribbon rendering, task-pane open/close/reopen, and add-in sideload/uninstall in each host.
+- [ ] Compare behavior with the VSTO reference for each feature being promoted to parity-tested. Update the feature matrix only after both host runs pass; include host/build details and link the issue for any blocked or failing case.
+- [ ] Automated checks pass: `npm run validate`, `npm run lint`, `npm test`, and `npm run build:dev`. These checks do not replace the live-host steps above.
+
+### Host run record
+
+| Date | Tester | Host/version | Browser/OS | Commit/build | Result or issue |
+|---|---|---|---|---|---|
+| | | Excel desktop | | | |
+| | | Excel on the web | | | |

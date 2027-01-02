@@ -1,0 +1,112 @@
+name: Excel Script Tools Web release validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_url:
+        description: HTTPS base URL where the production add-in assets are hosted
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate-release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: TS/ExcelScriptToolsWeb
+    env:
+      EXCELTOOLS_WEB_PRODUCTION_URL: ${{ inputs.production_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: TS/ExcelScriptToolsWeb/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Validate production manifest
+        run: npx office-addin-manifest validate dist/manifest.xml
+
+      - name: Upload production bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: excel-script-tools-web-production
+          path: TS/ExcelScriptToolsWeb/dist/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Check production manifest URLs and hosted assets
+        shell: pwsh
+        run: |
+          $configuredUrl = [Uri]::new($env:EXCELTOOLS_WEB_PRODUCTION_URL)
+          if (-not $configuredUrl.IsAbsoluteUri -or $configuredUrl.Scheme -ne 'https' -or $configuredUrl.UserInfo -or $configuredUrl.Query -or $configuredUrl.Fragment) {
+            throw 'EXCELTOOLS_WEB_PRODUCTION_URL must be an HTTPS base URL without credentials, query, or fragment.'
+          }
+
+          $baseUrl = $configuredUrl.AbsoluteUri
+          if (-not $baseUrl.EndsWith('/')) { $baseUrl += '/' }
+          $manifestPath = Join-Path $PWD 'dist\manifest.xml'
+          [xml]$manifest = Get-Content -LiteralPath $manifestPath -Raw
+          $manifestUrls = @($manifest.SelectNodes('//@DefaultValue') | ForEach-Object { $_.Value } | Where-Object { $_ -match '^https://' })
+
+          if ($manifestUrls | Where-Object { $_ -match '^https://localhost(?::|/)' }) {
+            throw 'The production manifest still contains a localhost URL.'
+          }
+
+          $urlsToCheck = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+          foreach ($url in $manifestUrls) {
+            if ($url.StartsWith($baseUrl, [System.StringComparison]::OrdinalIgnoreCase)) {
+              [void]$urlsToCheck.Add($url)
+            }
+          }
+
+          foreach ($asset in @('taskpane.html', 'react.js', 'taskpane.js', 'assets/logo-filled.png')) {
+            [void]$urlsToCheck.Add([Uri]::new([Uri]$baseUrl, $asset).AbsoluteUri)
+          }
+
+          if ($urlsToCheck.Count -eq 0) {
+            throw 'No production-hosted URLs were found in the built manifest.'
+          }
+
+          $handler = [System.Net.Http.HttpClientHandler]::new()
+          $handler.AllowAutoRedirect = $true
+          $client = [System.Net.Http.HttpClient]::new($handler)
+          $client.Timeout = [TimeSpan]::FromSeconds(45)
+          try {
+            foreach ($url in $urlsToCheck) {
+              $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Head, $url)
+              $response = $client.SendAsync($request, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+              if ($response.StatusCode -eq [System.Net.HttpStatusCode]::MethodNotAllowed -or [int]$response.StatusCode -eq 501) {
+                $response.Dispose()
+                $request.Dispose()
+                $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Get, $url)
+                $request.Headers.Range = [System.Net.Http.Headers.RangeHeaderValue]::new(0, 0)
+                $response = $client.SendAsync($request, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+              }
+
+              try {
+                if (-not $response.IsSuccessStatusCode) {
+                  throw "Hosted URL returned HTTP $([int]$response.StatusCode): $url"
+                }
+                Write-Host "Reachable (HTTP $([int]$response.StatusCode)): $url"
+              } finally {
+                $response.Dispose()
+                $request.Dispose()
+              }
+            }
+          } finally {
+            $client.Dispose()
+            $handler.Dispose()
+          }

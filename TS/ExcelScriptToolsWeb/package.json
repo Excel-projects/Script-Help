@@ -17,6 +17,7 @@
     "dev-server": "webpack serve --mode development",
     "lint": "office-addin-lint check",
     "lint:fix": "office-addin-lint fix",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test",
     "prettier": "office-addin-lint prettier",
     "start": "office-addin-debugging start manifest.xml",
     "stop": "office-addin-debugging stop manifest.xml",
@@ -47,7 +48,7 @@
     "typescript": "^5.9.3",
     "webpack": "^5.114.5",
     "webpack-cli": "^8.0.0",
-    "webpack-dev-server": "^6.4.1"
+    "webpack-dev-server": "^6.5.0"
   },
   "prettier": "office-addin-prettier-config",
   "browserslist": [

@@ -29,10 +29,11 @@ From `TS\ExcelScriptToolsWeb`:
 npm install
 npm run validate
 npm run lint
+npm test
 npm run build:dev
 ```
 
-`npm run validate` checks the XML manifest. `npm run lint` checks the TypeScript/React project. `npm run build:dev` compiles a local development bundle.
+`npm run validate` checks the XML manifest. `npm run lint` checks the TypeScript/React project. `npm test` runs the Node.js built-in tests for script generation and Excel value formatting. `npm run build:dev` compiles a local development bundle. The **Excel Script Tools Web CI** workflow runs these checks after `npm ci` on every pull request.
 
 ## Run and debug
 
@@ -57,7 +58,7 @@ npm stop
 3. Keep the local server running and ensure the browser can trust/reach the development HTTPS endpoint. Use a supported Microsoft 365 test tenant.
 4. Remove the sideloaded add-in in Excel when finished.
 
-The web-host sideload flow and worksheet/data operations have not yet been exercised in a live Excel host in this repository; see the test checklist in `FEATURE-PARITY.md`.
+The web-host sideload flow and worksheet/data operations have not yet been exercised in a live Excel host in this repository. Use the repeatable desktop and web host verification runbook in [FEATURE-PARITY.md](FEATURE-PARITY.md) to record results before claiming host verification.
 
 ## Build and deployment
 
@@ -68,7 +69,7 @@ $env:EXCELTOOLS_WEB_PRODUCTION_URL = "https://your-host.example/"
 npm run build
 ```
 
-The build replaces the local development origin in the copied manifest. It fails if the variable is missing or does not use HTTPS; no fictitious production URL is embedded. Hosting, tenant deployment, production icons, privacy/support pages, and production manifest validation remain deployment tasks.
+The build replaces the local development origin in the copied manifest. It fails if the variable is missing or does not use HTTPS; no fictitious production URL is embedded. To prepare and validate a release, run the **Excel Script Tools Web release validation** workflow from GitHub Actions and provide the production asset base URL. It builds and validates `dist/manifest.xml`, uploads the production bundle as an artifact, and checks that the manifest's hosted URLs and required task-pane assets are reachable at the supplied URL. The workflow does not publish files to a hosting provider; for a new release, deploy the artifact using your approved hosting process and run the workflow again to verify the deployed files. Tenant deployment, production icons, and privacy/support pages remain release tasks.
 
 ## Security and data handling
 
@@ -80,7 +81,7 @@ The build replaces the local development origin in the copied manifest. It fails
 
 ## Dependency advisories
 
-At this dependency-lock snapshot, `npm audit --omit=dev` reports zero vulnerabilities. The full audit still reports 9 advisories (2 moderate, 7 high) in transitive Office development/sideload tooling dependencies; a non-forced `npm audit fix` did not resolve them. These packages are not included in the production add-in bundle, but affect local development tooling. Recheck upstream fixes before release or toolchain upgrades; do not use forced upgrades without compatibility testing.
+Checked 2027-01-02: `npm audit --omit=dev` reports zero vulnerabilities. The full audit still reports 9 advisories (2 moderate, 7 high) in transitive Office development/sideload tooling dependencies. A non-forced `npm audit fix` did not update those dependencies, so no overrides or forced upgrades were applied. `webpack-dev-server` was updated from 6.4.1 to 6.5.0 within its existing major version; lint, tests, manifest validation, and the development build pass. These advisories affect local development tooling, not the production add-in bundle. Recheck for upstream fixes before release or toolchain upgrades.
 
 ## Migration and known limitations
 
